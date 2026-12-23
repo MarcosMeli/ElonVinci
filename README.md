@@ -23,12 +23,19 @@ The Future button shows or hides what is only planned. It is on by default.
 
 The page is dark unless the device asks for light. Page colours are at the top of `src/app.css`, and the 3D colours are in `src/world.js` and `src/models.js`.
 
+## Languages
+
+English, Spanish, German and French. The page takes the first of these in the browser's language list, and English if there is none. Add `?lang=es` (or `de`, `fr`, `en`) to the address to see one directly.
+
+English entries stay in `src/milestones.json` and `src/leonardo.json`, and the rest of the English text is in `src/i18n/en.json`. Each other language is one file in `src/i18n/` with the same ids, and anything missing there shows in English. After adding or changing English text, update the three files; `npm run check-i18n` lists what is missing.
+
 ## Where things are
 
 - `src/milestones.json`: every entry, with dates, text, importance (`imp`: 3 defining, 2 major, 1 minor, 0 idea) and sources. `kind` is `milestone`, `failure`, `idea` or `future` (planned, drawn see-through, with `dateText` for the stated date)
+- `src/i18n.js`: picks the language and formats dates
 - `src/leonardo.json`: the Leonardo and Musk comparison on the landing page
 - `src/models.js`: one simple 3D object per entry, and Musk on his Starship
 - `src/world.js`: the line, the falls, the camera and the ride
 - `src/motion.js`: how each object moves when you arrive at it
-- `src/scene2008.js`: the 2008 scene, with its captions and timing
-- `src/main.js`: page state, filters, quotes, timeline and full stories
+- `src/scene2008.js`: the 2008 scene and its timing
+- `src/main.js`: page state, filters, timeline and full stories

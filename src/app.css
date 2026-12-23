@@ -1,6 +1,8 @@
 /* Dark unless the device asks for light. main.js gives the 3D view the same choice. */
 :root{--bg:#121212;--fg:#f4f4f4;--panel:#262626}
 @media(prefers-color-scheme:light){:root{--bg:#fff;--fg:#000;--panel:#000}}
+/* Shown anyway after 3 seconds, if the script never arrives */
+.waiting body{visibility:hidden;animation:show 0s 3s forwards}@keyframes show{to{visibility:visible}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:16px/1.45 Archivo,system-ui,sans-serif;overflow:hidden;color-scheme:light dark}
@@ -96,3 +98,7 @@ body.sheet:not(.over):not(.riding):not(.reading) #view{flex:none;height:auto}.sh
 /* short windows: keep the landing buttons in view */
 @media(min-width:621px) and (max-height:860px){.over #mini{display:none}.over #hero{top:20px}.over #hero h1{font-size:clamp(44px,8vh,64px)}.over #hero .sub{font-size:18px;margin:8px 0 0}.over #hero .sub+p{font-size:15px;line-height:1.4;max-width:34em;margin:6px 0 12px}.over #hero .cta button{min-height:46px;font-size:16px}}
 @media(min-width:621px) and (max-width:1000px){.over #flt{display:none}.over #screen{margin-left:auto}}
+/* Translations run longer than English: a taller entry panel and smaller big titles */
+@media(min-width:1001px){html:not(:lang(en)) #panel{height:clamp(250px,36vh,316px);padding-block:16px;column-gap:2.4vw}html:not(:lang(en)) .more{font-size:14px;line-height:1.36;column-gap:18px}html:not(:lang(en)) .more h3{font-size:14px}}
+@media(min-width:1250px){.over:lang(es) #hero h1{font-size:clamp(54px,5.4vw,96px)}}
+@media(max-width:620px){#hero h1:lang(es){font-size:min(10.4vw,54px)}#hero h1:lang(de){font-size:min(11.6vw,60px)}#hero h1:lang(fr){font-size:min(15vw,62px)}}

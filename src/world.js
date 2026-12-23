@@ -2,6 +2,7 @@ import * as T from 'three';
 import { build, mats, rider, shade, RED } from './models.js';
 import { MOTION, pose } from './motion.js';
 import { Scene2008 } from './scene2008.js';
+import { t as say } from './i18n.js';
 
 // How fast the journey travels. Object movements and the 2008 scene keep their own timing.
 const PACE = 1 / 3;
@@ -60,8 +61,8 @@ export class World {
     stops.forEach((s, i) => { const o = build(s.m); o.position.set(s.x, s.y, 0); o.userData.i = i; g.add(o); s.obj = o;
       const h = s.y + .6 - TH; if (h > .3) { const p = new T.Mesh(new T.CylinderGeometry(.07, .07, h, 8), pillar); p.position.set(s.x, h / 2 - .6, -.2); g.add(p); }
       const y = s.m.date.slice(0, 4); if (y !== yr && s.x - yx > 15) { yr = y; yx = s.x; const t = text(y, { color: '#e6e6e6', h: 5.4 }); t.position.set(s.x + 2, s.level + 4.2, -9); g.add(t); this.years.push(t.material); }
-      if (s.m.kind === 'failure' && s.m.imp === 3) { const t = text('Out of money', { color: '#e4002b', h: 1.5 }); t.rotation.x = -Math.PI / 2; t.position.set(s.x + .6, -.55, 4.2); if (s.m.id !== 'falcon1-failures') g.add(t); } });
-    const last = stops.findLast(s => s.m.kind !== 'future'); this.now = null; if (last && stops[last.i + 1]) { const x = last.x + SHELF + .4, t = text('Today', { h: 1.5 }), p = new T.Mesh(new T.BoxGeometry(.07, 3, .07), this.now = new T.MeshBasicMaterial()); t.material.color = this.now.color; t.position.set(x + 1.95, last.y + 3.1, -1.75); p.position.set(x - .2, last.y + 1.75, -1.75); p.scale.y = 1.2; g.add(t, p); }
+      if (s.m.kind === 'failure' && s.m.imp === 3) { const t = text(say('signMoney'), { color: '#e4002b', h: 1.5 }); t.rotation.x = -Math.PI / 2; t.position.set(s.x + .6, -.55, 4.2); if (s.m.id !== 'falcon1-failures') g.add(t); } });
+    const last = stops.findLast(s => s.m.kind !== 'future'); this.now = null; if (last && stops[last.i + 1]) { const x = last.x + SHELF + .4, t = text(say('signToday'), { h: 1.5 }), p = new T.Mesh(new T.BoxGeometry(.07, 3, .07), this.now = new T.MeshBasicMaterial()); t.material.color = this.now.color; t.position.set(x + .05 + t.geometry.parameters.width / 2, last.y + 3.1, -1.75); p.position.set(x - .2, last.y + 1.75, -1.75); p.scale.y = 1.2; g.add(t, p); }
     // an arc from each idea to the day it became real
     this.arcs = []; stops.forEach(s => { if (s.m.kind !== 'idea') return; const e = stops.find(o => o.m.id === s.m.relatedTo); if (!e) return; const w = e.x - s.x, c = new T.CubicBezierCurve3(new T.Vector3(s.x, s.y + 2.6, 0), new T.Vector3(s.x + w * .18, Math.max(s.y, e.y) + 4 + w * .1, -1), new T.Vector3(e.x - w * .18, Math.max(s.y, e.y) + 4 + w * .1, -1), new T.Vector3(e.x, e.y + 4.3, 0));
       const l = new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(160)), new T.LineDashedMaterial({ color: this.theme.arc, dashSize: .5, gapSize: .35 })); l.computeLineDistances(); g.add(l); this.arcs.push({ l, c, a: s, b: e, ids: [s.m.id, e.m.id] }); });

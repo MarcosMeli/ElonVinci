@@ -1,11 +1,12 @@
 // The lowest point of the line: three launches fail, the money runs out, and the fourth flight works.
 import * as T from 'three';
 import { falconOne, mats } from './models.js';
+import { BEATS as TEXT } from './i18n.js';
 
 const cl = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), io = q => q * q * (3 - 2 * q);
 export const LENGTH = 25;
-// start, title, line. Everything said here is in the researched entries for 2006 and 2008.
-const BEATS = [[0, 'First flight', 'A fuel leak and fire end it in under a minute.'], [4.6, 'Second flight', 'It shuts down early.'], [8.8, 'Third flight', 'The two stages collide.'], [13, 'Almost out of money', 'Tesla is losing heavily too. Musk says a fourth failure would have ended SpaceX.'], [17, '28 September 2008', 'The fourth flight reaches orbit.'], [21.4, '23 December 2008', 'NASA signs a cargo contract. Tesla gets new money a day later.']];
+// start, title, line. The text is in src/i18n; everything it says is in the researched entries for 2006 and 2008.
+const BEATS = [0, 4.6, 8.8, 13, 17, 21.4].map((at, i) => [at, ...TEXT[i]]);
 const FLIGHTS = [{ at: .7, up: 1.7, h: 3.6 }, { at: 5.1, up: 1.9, h: 5 }, { at: 9.3, up: 2, h: 6.2 }];
 
 export class Scene2008 {
