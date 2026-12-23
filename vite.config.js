@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 
-// Relative paths, so the build works at the root of a custom domain and under /ElonVinci/
+// Relative paths, so the build works under /ElonVinci/ on GitHub Pages and anywhere else
 export default defineConfig({
   base: './',
   build: { chunkSizeWarningLimit: 900 },
