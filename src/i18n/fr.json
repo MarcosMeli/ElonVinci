@@ -8,7 +8,7 @@
     "heroText": "Tous deux ont imaginé des machines qui n’existaient pas encore, et tous deux ont vu échouer de grands projets. Les voici comparés ci-dessous, avant de suivre la ligne de Musk. Elle monte avec ce qui est devenu réalité et chute avec ce qui a échoué. La fin en pointillés est seulement prévue. La hauteur est dessinée, pas mesurée.",
     "start": "Commencer en 2002", "ride": "Parcourir le voyage d’Elon",
     "zoomIn": "Zoomer", "zoomOut": "Dézoomer", "reset": "Réinitialiser la vue",
-    "hintMouse": "Molette pour zoomer, glisser pour tourner, clic droit pour réinitialiser", "hintTouch": "Pincer pour zoomer, glisser pour tourner",
+    "hintMouse": "Molette pour zoomer, glisser pour tourner, Maj et glisser pour déplacer, clic droit pour réinitialiser", "hintTouch": "Pincer pour zoomer, glisser pour tourner",
     "timeline": "Frise", "compared": "Comparaison entre Léonard et Musk", "move": "Se déplacer sur la ligne",
     "pause": "Pause", "resume": "Reprendre", "again": "Recommencer", "speed": "Vitesse 2×", "full": "Toute l’histoire", "endRide": "Quitter le voyage",
     "prev": "Précédent", "next": "Suivant", "closeStory": "Fermer l’histoire complète",

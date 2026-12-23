@@ -8,7 +8,7 @@
     "heroText": "Beide erdachten Maschinen, die es noch nicht gab, und beide sahen große Pläne scheitern. Unten stehen sie im Vergleich, danach geht es Musks Linie entlang. Sie steigt mit dem, was Wirklichkeit wurde, und fällt mit dem, was scheiterte. Das gestrichelte Ende ist nur geplant. Die Höhe ist gezeichnet, nicht gemessen.",
     "start": "Im Jahr 2002 starten", "ride": "Elons Reise abfahren",
     "zoomIn": "Vergrößern", "zoomOut": "Verkleinern", "reset": "Ansicht zurücksetzen",
-    "hintMouse": "Scrollen zum Zoomen, Ziehen zum Drehen, Rechtsklick zum Zurücksetzen", "hintTouch": "Mit zwei Fingern zoomen, Ziehen zum Drehen",
+    "hintMouse": "Scrollen zum Zoomen, Ziehen zum Drehen, Umschalttaste und Ziehen zum Verschieben, Rechtsklick zum Zurücksetzen", "hintTouch": "Mit zwei Fingern zoomen, Ziehen zum Drehen",
     "timeline": "Zeitleiste", "compared": "Leonardo und Musk im Vergleich", "move": "Auf der Linie bewegen",
     "pause": "Pause", "resume": "Fortsetzen", "again": "Nochmal fahren", "speed": "Tempo 2×", "full": "Ganze Geschichte", "endRide": "Fahrt beenden",
     "prev": "Zurück", "next": "Weiter", "closeStory": "Ganze Geschichte schließen",

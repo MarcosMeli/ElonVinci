@@ -8,7 +8,7 @@
     "heroText": "Los dos imaginaron máquinas que aún no existían, y los dos vieron fracasar grandes planes. Aquí abajo se comparan; después sigue la línea de Musk. Sube con lo que se hizo realidad y cae con lo que fracasó. El tramo punteado del final solo está planeado. La altura es un dibujo, no una medida.",
     "start": "Empezar en 2002", "ride": "Recorrer el viaje de Elon",
     "zoomIn": "Acercar", "zoomOut": "Alejar", "reset": "Restablecer vista",
-    "hintMouse": "Rueda para acercar, arrastrar para girar, clic derecho para restablecer", "hintTouch": "Pellizcar para acercar, arrastrar para girar",
+    "hintMouse": "Rueda para acercar, arrastrar para girar, Shift y arrastrar para mover, clic derecho para restablecer", "hintTouch": "Pellizcar para acercar, arrastrar para girar",
     "timeline": "Cronología", "compared": "Comparación entre Leonardo y Musk", "move": "Moverse por la línea",
     "pause": "Pausar", "resume": "Seguir", "again": "Repetir viaje", "speed": "Velocidad 2×", "full": "Historia completa", "endRide": "Terminar viaje",
     "prev": "Anterior", "next": "Siguiente", "closeStory": "Cerrar la historia completa",
