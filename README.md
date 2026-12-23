@@ -23,4 +23,6 @@ Scroll or pinch to zoom, drag to turn, right click to reset. Arrow keys move bet
 - `src/leonardo.json`: the Leonardo and Musk comparison on the landing page
 - `src/models.js`: one simple 3D object per entry, and Musk on his Starship
 - `src/world.js`: the line, the falls, the camera and the ride
+- `src/motion.js`: how each object moves when you arrive at it
+- `src/scene2008.js`: the 2008 scene, with its captions and timing
 - `src/main.js`: page state, filters, quotes, timeline and full stories

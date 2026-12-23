@@ -1,5 +1,9 @@
 import * as T from 'three';
 import { build, mats, rider, RED } from './models.js';
+import { MOTION, pose } from './motion.js';
+import { Scene2008 } from './scene2008.js';
+
+const LOW = 'brink-2008', white = new T.Color(0xffffff), night = new T.Color(0x1c1c1c), redDay = new T.Color(RED), redNight = new T.Color(0x8f0020), yearDay = new T.Color(0xe6e6e6), yearNight = new T.Color(0x343434);
 
 export const time = m => { const [y, mo = 7, d = 15] = m.date.split('-').map(Number); return y + (mo - 1) / 12 + d / 365; };
 const SHELF = 2.7, TOP = 9;
@@ -30,7 +34,7 @@ export class World {
     this.canvas = canvas; this.calm = matchMedia('(prefers-reduced-motion: reduce)');
     const s = this.scene = new T.Scene(); s.background = new T.Color(0xffffff); s.fog = new T.Fog(0xffffff, 40, 150);
     this.cam = new T.PerspectiveCamera(30, 1, .5, 2000);
-    s.add(new T.HemisphereLight(0xffffff, 0xdddddd, .55)); const sun = this.sun = new T.DirectionalLight(0xffffff, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .04; s.add(sun, sun.target);
+    this.sky = new T.HemisphereLight(0xffffff, 0xdddddd, .55); s.add(this.sky); this.moving = []; this.dark = 0; this.low = new Scene2008(s); this.low.onDone = () => { if (this.ride) this.ride.done2008 = true; }; const sun = this.sun = new T.DirectionalLight(0xffffff, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .04; s.add(sun, sun.target);
     const floor = new T.Mesh(new T.PlaneGeometry(900, 260), new T.ShadowMaterial({ color: 0x000000, opacity: .16 })); floor.rotation.x = -Math.PI / 2; floor.position.set(200, -.6, -60); floor.receiveShadow = true; s.add(floor);
     this.pos = 0; this.goal = 0; this.zoom = 1; this.zoomGoal = 1; this.dirty = true; this.view = { z: 1, yaw: 0, pitch: 0 }; this.viewGoal = { ...this.view }; this.pair = null; this.mid = null; this.fit = 1; this.inset = [0, 0]; this.insetGoal = [0, 0]; this.last = 0;
     this.rider = rider(); this.rider.visible = false; s.add(this.rider); const puff = new T.SphereGeometry(1, 12, 8); this.puffs = Array.from({ length: 22 }, () => { const o = new T.Mesh(puff, new T.MeshBasicMaterial({ color: 0xcfcfcf, transparent: true })); o.visible = false; s.add(o); return { o, t: 9 }; });
@@ -43,31 +47,49 @@ export class World {
     const strip = (x0, x1, f, mat) => { const n = Math.max(2, Math.ceil((x1 - x0) * 5)), up = [], dn = []; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x), k = (f(Math.min(x + .02, x1)) - f(Math.max(x - .02, x0))) / Math.max(1e-6, Math.min(x + .02, x1) - Math.max(x - .02, x0)), l = Math.hypot(1, k); up.push(new T.Vector2(x, y)); dn.unshift(new T.Vector2(x + k / l * TH, y - TH / l)); }
       const o = new T.Mesh(new T.ExtrudeGeometry(new T.Shape([...up, ...dn]), { depth: DEEP, bevelEnabled: false }), mat); o.position.z = -DEEP / 2; o.castShadow = o.receiveShadow = true; g.add(o); };
     stops.forEach((s, i) => { const bad = s.m.kind === 'failure', n = stops[i + 1]; strip(s.x - (i ? SHELF : 14), s.x + (n ? SHELF : 14), () => s.y, bad ? mats.red : mats.black); if (n) strip(s.x + SHELF, n.x - SHELF, yAt, bad || n.m.kind === 'failure' ? mats.red : mats.black); });
-    const redFlat = new T.MeshBasicMaterial({ color: RED, side: T.DoubleSide });
+    const redFlat = this.redFlat = new T.MeshBasicMaterial({ color: RED, side: T.DoubleSide }); this.years = []; this.moving = []; this.low.stop();
     falls.forEach(({ a, b, pts }) => { const s = new T.Shape([new T.Vector2(a.x + SHELF, a.y), new T.Vector2(b.x - SHELF, b.y), ...pts.slice().reverse().map(p => new T.Vector2(p[0], p[1] - .1))]); const o = new T.Mesh(new T.ShapeGeometry(s), redFlat); o.position.z = -1.72; g.add(o); });
     let yr = '', yx = -99; const pillar = new T.MeshBasicMaterial({ color: 0xcfcfcf });
     stops.forEach((s, i) => { const o = build(s.m); o.position.set(s.x, s.y, 0); o.userData.i = i; g.add(o); s.obj = o;
       const h = s.y + .6 - TH; if (h > .3) { const p = new T.Mesh(new T.CylinderGeometry(.07, .07, h, 8), pillar); p.position.set(s.x, h / 2 - .6, -.2); g.add(p); }
-      const y = s.m.date.slice(0, 4); if (y !== yr && s.x - yx > 15) { yr = y; yx = s.x; const t = text(y, { color: '#e6e6e6', h: 5.4 }); t.position.set(s.x + 2, s.level + 4.2, -9); g.add(t); }
+      const y = s.m.date.slice(0, 4); if (y !== yr && s.x - yx > 15) { yr = y; yx = s.x; const t = text(y, { color: '#e6e6e6', h: 5.4 }); t.position.set(s.x + 2, s.level + 4.2, -9); g.add(t); this.years.push(t.material); }
       if (s.m.kind === 'failure' && s.m.imp === 3) { const t = text('Out of money', { color: '#e4002b', h: 1.5 }); t.rotation.x = -Math.PI / 2; t.position.set(s.x + .6, -.55, 4.2); if (s.m.id !== 'falcon1-failures') g.add(t); } });
     // an arc from each idea to the day it became real
     this.arcs = []; stops.forEach(s => { if (s.m.kind !== 'idea') return; const e = stops.find(o => o.m.id === s.m.relatedTo); if (!e) return; const w = e.x - s.x, c = new T.CubicBezierCurve3(new T.Vector3(s.x, s.y + 2.6, 0), new T.Vector3(s.x + w * .18, Math.max(s.y, e.y) + 4 + w * .1, -1), new T.Vector3(e.x - w * .18, Math.max(s.y, e.y) + 4 + w * .1, -1), new T.Vector3(e.x, e.y + 4.3, 0));
       const l = new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(160)), new T.LineDashedMaterial({ color: 0x9a9a9a, dashSize: .5, gapSize: .35 })); l.computeLineDistances(); g.add(l); this.arcs.push({ l, c, a: s, b: e, ids: [s.m.id, e.m.id] }); });
     this.pair = null; this.scene.add(g); this.dirty = true;
   }
-  go(i, jump) { const s = this.plan.stops[i]; if (!s) return; this.goal = s.x; this.zoomGoal = 0; if (jump || this.calm.matches) { this.pos = s.x; this.zoom = 0; this.y = null; } this.pair = this.arcs.find(a => a.ids.includes(s.m.id)) || null; this.arcs.forEach(a => { const on = a.ids.includes(s.m.id); a.l.material.color.set(on ? 0x111111 : 0xb5b5b5); a.l.material.dashSize = on ? .7 : .35; }); this.dirty = true; }
-  overview(jump) { this.zoomGoal = 1; this.goal = 0; this.pair = null; this.resetView(); this.setInset(0, 0); if (jump || this.calm.matches) { this.zoom = 1; this.pos = 0; } this.dirty = true; }
+  // Play an object's movement, or hold it at the start until the camera gets there
+  arrive(s, wait) { if (this.calm.matches || !MOTION[s.m.id]) return; let v = this.moving.find(q => q.s === s); if (!v) this.moving.push(v = { s }); v.t = 0; v.wait = wait; pose(s.obj, s.m.id, 0); }
+  probe(id, t) { pose(this.plan.stops.find(s => s.m.id === id).obj, id, t); this.dirty = true; }
+  settle() { this.moving.forEach(v => pose(v.s.obj, v.s.m.id, 1e3)); this.moving = []; }
+  // the 2008 scene, only when nobody asked for less motion
+  play2008() { const s = this.plan.stops.find(q => q.m.id === LOW); if (!s || this.calm.matches) return; this.low.stop(); this.low.start(s.x, s.y); this.arrive(s, false); this.dirty = true; }
+  live(dt) {
+    const r = this.ride, held = r?.paused || this.hold, k = r ? r.speed : 1;
+    if (!held) this.moving = this.moving.filter(v => { const far = Math.abs(v.s.x - this.pos); if (v.wait) { if (r ? v.s.x - this.pos > 4.6 : far > 2.5 || this.zoom > .25) return true; v.wait = false; } v.t += dt * k; pose(v.s.obj, v.s.m.id, v.t); this.dirty = true; return v.t < MOTION[v.s.m.id][0]; });
+    if (this.pending && !this.low.on && !r && Math.abs(this.goal - this.pos) < .4 && this.zoom < .1) { this.pending = false; this.play2008(); }
+    if (this.low.on && !held) { this.low.tick(dt * k); this.dirty = true; }
+    // on the ride, dusk begins with the first lost rockets
+    const s = r && this.plan.stops.find(q => q.m.id === LOW), a = s && this.plan.stops[s.i - 1], dusk = s && !r.done2008 && a && this.pos > a.x - 3 && this.pos < s.x + 3 ? .45 : 0, goal = this.low.on ? this.low.dark : dusk;
+    if (Math.abs(goal - this.dark) > .002) { this.dark += (goal - this.dark) * Math.min(1, dt * 4); this.dirty = true; } else if (this.dark !== goal) { this.dark = goal; this.dirty = true; }
+    if (this.dark !== this.shown) { const d = this.shown = this.dark; this.scene.background.lerpColors(white, night, d); this.scene.fog.color.copy(this.scene.background); this.redFlat.color.lerpColors(redDay, redNight, d); this.years.forEach(m => m.color.lerpColors(yearDay, yearNight, d)); this.sky.intensity = .55 - .25 * d; this.sun.intensity = 2.6 - 1.7 * d; this.onDark?.(d > .4); }
+  }
+  go(i, jump) { const s = this.plan.stops[i]; if (!s) return; const again = this.at === s && !jump; this.at = s; if (!again) { this.low.stop(); this.settle(); this.pending = s.m.id === LOW && !this.still; if (!this.still && !this.pending) this.arrive(s, true); } this.goal = s.x; this.zoomGoal = 0; if (jump || this.calm.matches) { this.pos = s.x; this.zoom = 0; this.y = null; } this.pair = this.arcs.find(a => a.ids.includes(s.m.id)) || null; this.arcs.forEach(a => { const on = a.ids.includes(s.m.id); a.l.material.color.set(on ? 0x111111 : 0xb5b5b5); a.l.material.dashSize = on ? .7 : .35; }); this.dirty = true; }
+  overview(jump) { this.at = null; this.pending = false; this.low.stop(); this.settle(); this.zoomGoal = 1; this.goal = 0; this.pair = null; this.resetView(); this.setInset(0, 0); if (jump || this.calm.matches) { this.zoom = 1; this.pos = 0; } this.dirty = true; }
   // The ride: Musk travels the whole line without stopping, slower where there is something to read.
-  startRide(i, onStop, onEnd) { this.ride = { onStop, onEnd, at: -1, hold: 0, paused: false, speed: 1, puff: 0 }; this.pair = null; this.resetView(); this.pos = this.goal = i ? this.plan.stops[i].x : -7; this.zoomGoal = 0; this.y = null; this.rider.visible = true; this.dirty = true; }
-  stopRide() { this.ride = null; this.rider.visible = false; this.puffs.forEach(p => { p.o.visible = false; p.t = 9; }); this.dirty = true; }
-  skip(i) { const s = this.plan.stops[i]; if (!this.ride || !s) return; this.pos = this.goal = s.x; this.ride.at = i; this.ride.hold = 0; this.ride.onStop(i); this.dirty = true; }
+  startRide(i, onStop, onEnd) { this.at = null; this.pending = false; this.low.stop(); this.settle(); this.plan.stops.forEach((s, k) => k >= i && s.m.id !== LOW && this.arrive(s, true)); this.ride = { onStop, onEnd, at: -1, hold: 0, paused: false, speed: 1, puff: 0 }; this.pair = null; this.resetView(); this.pos = this.goal = i ? this.plan.stops[i].x : -7; this.zoomGoal = 0; this.y = null; this.rider.visible = true; this.dirty = true; }
+  stopRide() { this.ride = null; this.low.stop(); this.settle(); this.rider.visible = false; this.puffs.forEach(p => { p.o.visible = false; p.t = 9; }); this.dirty = true; }
+  skip(i) { const s = this.plan.stops[i]; if (!this.ride || !s) return; this.pos = this.goal = s.x; this.ride.at = i; this.ride.hold = 0; this.low.stop(); this.ride.done2008 = false; this.moving = this.moving.filter(v => v.s.x > s.x || (pose(v.s.obj, v.s.m.id, 1e3), false)); if (s.m.id !== LOW) this.arrive(s, false); this.ride.onStop(i); this.dirty = true; }
   flyRide(dt) {
     const r = this.ride, S = this.plan.stops, step = dt * r.speed;
     if (this.zoom > .02 && !this.calm.matches) return;
     if (this.calm.matches) { r.hold -= step; if (r.hold <= 0) { if (r.at >= S.length - 1) { r.paused = true; return r.onEnd(); } r.at++; this.pos = S[r.at].x; r.hold = 3.6; r.onStop(r.at); } }
     else {
       const near = S.reduce((a, s) => Math.abs(s.x - this.pos) < Math.abs(a.x - this.pos) ? s : a), k = ease(Math.min(1, Math.abs(near.x - this.pos) / 3.4)), slow = near.m.kind === 'idea' ? 3.4 : near.m.imp === 3 ? 1.75 : 2.3;
-      this.pos += (slow + (10 - slow) * k) * step;
+      const low = S.find(s => s.m.id === LOW), heavy = low && !r.done2008 && this.pos > low.x - 9 && this.pos < low.x + 1.6;
+      if (heavy && this.pos > low.x + 1.45) { if (!this.low.on) this.play2008(); return; } // hold here while 2008 plays out
+      this.pos += (slow + (10 - slow) * k) * step * (heavy ? .5 : 1); if (heavy) this.pos = Math.min(this.pos, low.x + 1.5);
       const i = S.findLastIndex(s => s.x - 3 <= this.pos); if (i > r.at) { r.at = i; r.onStop(i); }
       if (this.pos > S.at(-1).x + 3) { r.paused = true; r.onEnd(); }
     }
@@ -114,6 +136,7 @@ export class World {
   loop(now = 0) {
     requestAnimationFrame(this.loop); if (!this.plan) return; const dt = Math.min(.05, (now - this.last) / 1000); this.last = now;
     if (this.ride && !this.ride.paused) { this.flyRide(dt); this.dirty = true; }
+    this.live(dt);
     this.inset.forEach((v, i) => { const g = this.insetGoal[i]; if (v !== g) { this.inset[i] = Math.abs(g - v) < .5 ? g : v + (g - v) * .16; this.dirty = true; } });
     { const d = this.goal - this.pos; if (Math.abs(d) > .004) { this.pos += Math.abs(d) < .01 ? d : d * (Math.abs(d) > 40 ? .12 : .075); this.dirty = true; } }
     const v = this.view, vg = this.viewGoal; for (const n in v) { const q = vg[n] - v[n]; if (q) { v[n] = Math.abs(q) < .0008 ? vg[n] : v[n] + q * .14; this.dirty = true; } }
