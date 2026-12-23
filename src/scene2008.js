@@ -14,7 +14,7 @@ export class Scene2008 {
     this.rocket = falconOne(); this.rocket.scale.setScalar(.78); this.root.add(this.rocket); this.flame = this.rocket.getObjectByName('flame');
     const chip = new T.TetrahedronGeometry(.17), puff = new T.SphereGeometry(1, 12, 8), bits = (n, f) => Array.from({ length: n }, (_, i) => { const o = f(i); this.root.add(o); return o; });
     this.chips = bits(14, i => new T.Mesh(chip, i % 3 ? mats.pale : mats.mid)); this.puffs = bits(9, () => new T.Mesh(puff, new T.MeshBasicMaterial({ color: 0x8a8a8a, transparent: true }))); this.trail = bits(12, () => new T.Mesh(puff, new T.MeshBasicMaterial({ color: 0xd8d8d8, transparent: true })));
-    this.flash = new T.PointLight(0xffffff, 0, 16, 1.6); this.root.add(this.flash);
+    this.flash = new T.PointLight(0xffc9a0, 0, 16, 1.6); this.root.add(this.flash);
   }
   start(x, y) { this.root.position.set(x - 3.7, y, .5); this.root.visible = true; this.on = true; this.t = 0; this.beat = -1; }
   stop() { if (!this.on) return; this.on = false; this.root.visible = false; this.flash.intensity = 0; this.dark = 0; this.beat = -1; this.onBeat?.(null); }

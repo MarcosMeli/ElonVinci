@@ -1,11 +1,13 @@
 import * as T from 'three';
-import { build, mats, rider, RED } from './models.js';
+import { build, mats, rider, shade, RED } from './models.js';
 import { MOTION, pose } from './motion.js';
 import { Scene2008 } from './scene2008.js';
 
 // How fast the journey travels. Object movements and the 2008 scene keep their own timing.
 const PACE = 1 / 3;
-const LOW = 'brink-2008', white = new T.Color(0xffffff), night = new T.Color(0x1c1c1c), redDay = new T.Color(RED), redNight = new T.Color(0x8f0020), yearDay = new T.Color(0xe6e6e6), yearNight = new T.Color(0x343434);
+const LOW = 'brink-2008', redDay = new T.Color(RED), redNight = new T.Color(0x8f0020);
+const col = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, new T.Color(v)]));
+const LIGHT = col({ bg: 0xffffff, night: 0x1c1c1c, year: 0xe6e6e6, yearNight: 0x343434, pillar: 0xcfcfcf, arc: 0xb5b5b5, arcOn: 0x111111 }), DARK = col({ bg: 0x121212, night: 0x000000, year: 0x2e2e2e, yearNight: 0x161616, pillar: 0x474747, arc: 0x5e5e5e, arcOn: 0xf4f4f4 });
 
 export const time = m => { const [y, mo = 7, d = 15] = m.date.split('-').map(Number); return y + (mo - 1) / 12 + d / 365; };
 const SHELF = 2.7, TOP = 9;
@@ -34,10 +36,10 @@ export class World {
   constructor(canvas, onPick) {
     const gl = this.gl = new T.WebGLRenderer({ canvas, antialias: true }); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
     this.canvas = canvas; this.calm = matchMedia('(prefers-reduced-motion: reduce)');
-    const s = this.scene = new T.Scene(); s.background = new T.Color(0xffffff); s.fog = new T.Fog(0xffffff, 40, 150);
+    const s = this.scene = new T.Scene(); s.background = new T.Color(); this.theme = DARK; this.pillar = new T.MeshBasicMaterial(); s.fog = new T.Fog(0xffffff, 40, 150);
     this.cam = new T.PerspectiveCamera(30, 1, .5, 2000);
     this.sky = new T.HemisphereLight(0xffffff, 0xdddddd, .55); s.add(this.sky); this.moving = []; this.dark = 0; this.low = new Scene2008(s); this.low.onDone = () => { if (this.ride) this.ride.done2008 = true; }; const sun = this.sun = new T.DirectionalLight(0xffffff, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .04; s.add(sun, sun.target);
-    const floor = new T.Mesh(new T.PlaneGeometry(900, 260), new T.ShadowMaterial({ color: 0x000000, opacity: .16 })); floor.rotation.x = -Math.PI / 2; floor.position.set(200, -.6, -60); floor.receiveShadow = true; s.add(floor);
+    const floor = new T.Mesh(new T.PlaneGeometry(900, 260), new T.ShadowMaterial({ color: 0x000000, opacity: .16 })); floor.rotation.x = -Math.PI / 2; floor.position.set(200, -.6, -60); floor.receiveShadow = true; this.floor = floor.material; s.add(floor);
     this.pos = 0; this.goal = 0; this.zoom = 1; this.zoomGoal = 1; this.dirty = true; this.view = { z: 1, yaw: 0, pitch: 0 }; this.viewGoal = { ...this.view }; this.pair = null; this.mid = null; this.fit = 1; this.inset = [0, 0]; this.insetGoal = [0, 0]; this.last = 0;
     this.rider = rider(); this.rider.visible = false; s.add(this.rider); const puff = new T.SphereGeometry(1, 12, 8); this.puffs = Array.from({ length: 22 }, () => { const o = new T.Mesh(puff, new T.MeshBasicMaterial({ color: 0xcfcfcf, transparent: true })); o.visible = false; s.add(o); return { o, t: 9 }; });
     this.input(onPick); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
@@ -48,18 +50,18 @@ export class World {
     // the line, cut into black and red pieces
     const strip = (x0, x1, f, mat) => { const n = Math.max(2, Math.ceil((x1 - x0) * 5)), up = [], dn = []; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x), k = (f(Math.min(x + .02, x1)) - f(Math.max(x - .02, x0))) / Math.max(1e-6, Math.min(x + .02, x1) - Math.max(x - .02, x0)), l = Math.hypot(1, k); up.push(new T.Vector2(x, y)); dn.unshift(new T.Vector2(x + k / l * TH, y - TH / l)); }
       const o = new T.Mesh(new T.ExtrudeGeometry(new T.Shape([...up, ...dn]), { depth: DEEP, bevelEnabled: false }), mat); o.position.z = -DEEP / 2; o.castShadow = o.receiveShadow = true; g.add(o); };
-    stops.forEach((s, i) => { const bad = s.m.kind === 'failure', n = stops[i + 1]; strip(s.x - (i ? SHELF : 14), s.x + (n ? SHELF : 14), () => s.y, bad ? mats.red : mats.black); if (n) strip(s.x + SHELF, n.x - SHELF, yAt, bad || n.m.kind === 'failure' ? mats.red : mats.black); });
+    stops.forEach((s, i) => { const bad = s.m.kind === 'failure', n = stops[i + 1]; strip(s.x - (i ? SHELF : 14), s.x + (n ? SHELF : 14), () => s.y, bad ? mats.red : mats.line); if (n) strip(s.x + SHELF, n.x - SHELF, yAt, bad || n.m.kind === 'failure' ? mats.red : mats.line); });
     const redFlat = this.redFlat = new T.MeshBasicMaterial({ color: RED, side: T.DoubleSide }); this.years = []; this.moving = []; this.low.stop();
     falls.forEach(({ a, b, pts }) => { const s = new T.Shape([new T.Vector2(a.x + SHELF, a.y), new T.Vector2(b.x - SHELF, b.y), ...pts.slice().reverse().map(p => new T.Vector2(p[0], p[1] - .1))]); const o = new T.Mesh(new T.ShapeGeometry(s), redFlat); o.position.z = -1.72; g.add(o); });
-    let yr = '', yx = -99; const pillar = new T.MeshBasicMaterial({ color: 0xcfcfcf });
+    let yr = '', yx = -99; const pillar = this.pillar;
     stops.forEach((s, i) => { const o = build(s.m); o.position.set(s.x, s.y, 0); o.userData.i = i; g.add(o); s.obj = o;
       const h = s.y + .6 - TH; if (h > .3) { const p = new T.Mesh(new T.CylinderGeometry(.07, .07, h, 8), pillar); p.position.set(s.x, h / 2 - .6, -.2); g.add(p); }
       const y = s.m.date.slice(0, 4); if (y !== yr && s.x - yx > 15) { yr = y; yx = s.x; const t = text(y, { color: '#e6e6e6', h: 5.4 }); t.position.set(s.x + 2, s.level + 4.2, -9); g.add(t); this.years.push(t.material); }
       if (s.m.kind === 'failure' && s.m.imp === 3) { const t = text('Out of money', { color: '#e4002b', h: 1.5 }); t.rotation.x = -Math.PI / 2; t.position.set(s.x + .6, -.55, 4.2); if (s.m.id !== 'falcon1-failures') g.add(t); } });
     // an arc from each idea to the day it became real
     this.arcs = []; stops.forEach(s => { if (s.m.kind !== 'idea') return; const e = stops.find(o => o.m.id === s.m.relatedTo); if (!e) return; const w = e.x - s.x, c = new T.CubicBezierCurve3(new T.Vector3(s.x, s.y + 2.6, 0), new T.Vector3(s.x + w * .18, Math.max(s.y, e.y) + 4 + w * .1, -1), new T.Vector3(e.x - w * .18, Math.max(s.y, e.y) + 4 + w * .1, -1), new T.Vector3(e.x, e.y + 4.3, 0));
-      const l = new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(160)), new T.LineDashedMaterial({ color: 0x9a9a9a, dashSize: .5, gapSize: .35 })); l.computeLineDistances(); g.add(l); this.arcs.push({ l, c, a: s, b: e, ids: [s.m.id, e.m.id] }); });
-    this.pair = null; this.scene.add(g); this.dirty = true;
+      const l = new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(160)), new T.LineDashedMaterial({ color: this.theme.arc, dashSize: .5, gapSize: .35 })); l.computeLineDistances(); g.add(l); this.arcs.push({ l, c, a: s, b: e, ids: [s.m.id, e.m.id] }); });
+    this.pair = null; this.scene.add(g); this.shown = null; this.dirty = true;
   }
   // Play an object's movement, or hold it at the start until the camera gets there
   arrive(s, wait) { if (this.calm.matches || !MOTION[s.m.id]) return; let v = this.moving.find(q => q.s === s); if (!v) this.moving.push(v = { s }); v.t = 0; v.wait = wait; pose(s.obj, s.m.id, 0); }
@@ -75,9 +77,10 @@ export class World {
     // on the ride, dusk begins with the first lost rockets
     const s = r && this.plan.stops.find(q => q.m.id === LOW), a = s && this.plan.stops[s.i - 1], dusk = s && !r.done2008 && a && this.pos > a.x - 3 && this.pos < s.x + 3 ? .45 : 0, goal = this.low.on ? this.low.dark : dusk;
     if (Math.abs(goal - this.dark) > .002) { this.dark += (goal - this.dark) * Math.min(1, dt * 4); this.dirty = true; } else if (this.dark !== goal) { this.dark = goal; this.dirty = true; }
-    if (this.dark !== this.shown) { const d = this.shown = this.dark; this.scene.background.lerpColors(white, night, d); this.scene.fog.color.copy(this.scene.background); this.redFlat.color.lerpColors(redDay, redNight, d); this.years.forEach(m => m.color.lerpColors(yearDay, yearNight, d)); this.sky.intensity = .55 - .25 * d; this.sun.intensity = 2.6 - 1.7 * d; this.onDark?.(d > .4); }
+    if (this.dark !== this.shown) { const d = this.shown = this.dark; this.scene.background.lerpColors(this.theme.bg, this.theme.night, d); this.scene.fog.color.copy(this.scene.background); this.redFlat.color.lerpColors(redDay, redNight, d); this.years.forEach(m => m.color.lerpColors(this.theme.year, this.theme.yearNight, d)); this.sky.intensity = .55 - .25 * d; this.sun.intensity = 2.6 - 1.7 * d; this.onDark?.(d > .4); }
   }
-  go(i, jump) { const s = this.plan.stops[i]; if (!s) return; const again = this.at === s && !jump; this.at = s; if (!again) { this.low.stop(); this.settle(); this.pending = s.m.id === LOW && !this.still; if (!this.still && !this.pending) this.arrive(s, true); } this.goal = s.x; this.zoomGoal = 0; if (jump || this.calm.matches) { this.pos = s.x; this.zoom = 0; this.y = null; } this.pair = this.arcs.find(a => a.ids.includes(s.m.id)) || null; this.arcs.forEach(a => { const on = a.ids.includes(s.m.id); a.l.material.color.set(on ? 0x111111 : 0xb5b5b5); a.l.material.dashSize = on ? .7 : .35; }); this.dirty = true; }
+  setTheme(light) { const t = this.theme = light ? LIGHT : DARK; shade(light); this.pillar.color.copy(t.pillar); this.floor.opacity = light ? .16 : .55; this.arcs?.forEach(a => a.l.material.color.copy(a.on ? t.arcOn : t.arc)); this.shown = null; this.dirty = true; }
+  go(i, jump) { const s = this.plan.stops[i]; if (!s) return; const again = this.at === s && !jump; this.at = s; if (!again) { this.low.stop(); this.settle(); this.pending = s.m.id === LOW && !this.still; if (!this.still && !this.pending) this.arrive(s, true); } this.goal = s.x; this.zoomGoal = 0; if (jump || this.calm.matches) { this.pos = s.x; this.zoom = 0; this.y = null; } this.pair = this.arcs.find(a => a.ids.includes(s.m.id)) || null; this.arcs.forEach(a => { const on = a.ids.includes(s.m.id); a.on = on; a.l.material.color.copy(on ? this.theme.arcOn : this.theme.arc); a.l.material.dashSize = on ? .7 : .35; }); this.dirty = true; }
   overview(jump) { this.at = null; this.pending = false; this.low.stop(); this.settle(); this.zoomGoal = 1; this.goal = 0; this.pair = null; this.resetView(); this.setInset(0, 0); if (jump || this.calm.matches) { this.zoom = 1; this.pos = 0; } this.dirty = true; }
   // The ride: Musk travels the whole line without stopping, slower where there is something to read.
   startRide(i, onStop, onEnd) { this.at = null; this.pending = false; this.low.stop(); this.settle(); this.plan.stops.forEach((s, k) => k >= i && s.m.id !== LOW && this.arrive(s, true)); this.ride = { onStop, onEnd, at: -1, hold: 0, paused: false, speed: 1, puff: 0 }; this.pair = null; this.resetView(); this.pos = this.goal = i ? this.plan.stops[i].x : -7; this.zoomGoal = 0; this.y = null; this.rider.visible = true; this.dirty = true; }

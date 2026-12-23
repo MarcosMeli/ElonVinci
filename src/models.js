@@ -3,7 +3,7 @@ import * as T from 'three';
 const ramp = new T.DataTexture(new Uint8Array([55, 55, 60, 70, 95, 140, 190, 255]), 8, 1, T.RedFormat); ramp.minFilter = ramp.magFilter = T.NearestFilter; ramp.needsUpdate = true;
 const toon = (c, o = {}) => new T.MeshToonMaterial({ color: c, gradientMap: ramp, ...o });
 export const RED = 0xe4002b;
-export const mats = { ink: toon(0x5c5c5c), mid: toon(0x8c8c8c), pale: toon(0xf2f2f2), red: toon(RED), black: toon(0x191919), glass: toon(0xffffff, { transparent: true, opacity: .35, depthWrite: false, side: T.DoubleSide }) };
+export const mats = { ink: toon(0x5c5c5c), mid: toon(0x8c8c8c), pale: toon(0xf2f2f2), red: toon(RED), black: toon(0x191919), line: toon(0x191919), glass: toon(0xffffff, { transparent: true, opacity: .35, depthWrite: false, side: T.DoubleSide }) };
 // a palette per kind: main body, detail, accent
 const LIVE = { a: mats.ink, b: mats.pale, c: mats.red, d: mats.mid }, FAIL = { a: mats.pale, b: mats.ink, c: mats.black, d: mats.mid };
 
@@ -110,10 +110,15 @@ export function rider() {
 }
 
 // ink outline drawn by a slightly inflated shell seen from the inside
-const hull = new T.ShaderMaterial({ side: T.BackSide, vertexShader: 'void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*.028;gl_Position=projectionMatrix*p;}', fragmentShader: 'void main(){gl_FragColor=vec4(.05,.05,.05,1.);}' });
+const hull = new T.ShaderMaterial({ uniforms: { ink: { value: new T.Color(0x0d0d0d) } }, side: T.BackSide, vertexShader: 'void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*.028;gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 ink;void main(){gl_FragColor=vec4(ink,1.);\n#include <colorspace_fragment>\n}' });
 const line = new T.LineBasicMaterial({ color: 0x3d3d3d }), blank = new T.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
 // the window that broke at the 2019 unveiling: a small star of lines
 const crack = () => { const v = []; for (let i = 0; i < 9; i++) { const a = i * .7 + .2, r = .15 + (i * 7 % 5) * .035, q = [Math.cos(a) * r * .5, Math.sin(a) * r * .45, 0], e = [Math.cos(a + .25) * r * 1.5, Math.sin(a + .25) * r * .85, 0]; v.push([[0, 0, 0], q], [q, e]); } return at(grp(v.map(([p, q]) => rod(p, q, .012, mats.black))), -.1, 1.73, .98, 1.25); };
+// shades that must stand out from the background, for a light or a dark page
+export function shade(light) {
+  mats.ink.color.set(light ? 0x5c5c5c : 0x8f8f8f); mats.mid.color.set(light ? 0x8c8c8c : 0xb4b4b4); mats.black.color.set(light ? 0x191919 : 0x454545); mats.line.color.set(light ? 0x191919 : 0xd6d6d6);
+  line.color.set(light ? 0x3d3d3d : 0xc4c4c4); blank.color.set(light ? 0xffffff : 0x121212); hull.uniforms.ink.value.set(light ? 0x0d0d0d : 0xe6e6e6);
+}
 export function build(m) {
   const P = m.kind === 'failure' ? FAIL : LIVE, g = (MODELS[m.kind === 'idea' ? m.relatedTo : m.id] || MODELS[m.relatedTo])(P);
   const solids = []; g.traverse(o => o.isMesh && solids.push(o));
