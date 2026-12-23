@@ -11,9 +11,10 @@ h1,h2,h3,p{margin:0}
 #top>*{pointer-events:auto}
 #home{font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
 #flt{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 16px}#flt span{display:flex;background:#fff}
-#flt button{min-height:44px;padding:0 13px;border:1.5px solid #000;margin-left:-1.5px;font-size:15px}
+#flt button{position:relative;min-height:34px;padding:0 10px;border:1.5px solid #000;margin-left:-1.5px;font-size:14px}
+#flt button:after,#screen:after{content:"";position:absolute;inset:-5px 0}
 #flt [aria-pressed=true]{background:#000;color:#fff}
-#screen{width:44px;height:44px;border:1.5px solid #000;background:#fff;display:grid;place-items:center;order:3}.riding #screen{margin-left:auto}.reading #screen{display:none}#screen svg{width:20px;height:20px;fill:none;stroke:#000;stroke-width:2.4}#screen[hidden]{display:none}
+#screen{position:relative;width:34px;height:34px;border:1.5px solid #000;background:#fff;display:grid;place-items:center;order:3}.riding #screen{margin-left:auto}.reading #screen{display:none}#screen svg{width:16px;height:16px;fill:none;stroke:#000;stroke-width:2.4}#screen[hidden]{display:none}
 #hero{position:absolute;left:4vw;top:84px;max-width:min(560px,92vw)}
 #hero h1{font-size:clamp(40px,5.4vw,80px);line-height:.95;font-weight:800;font-stretch:112%;letter-spacing:-.03em}
 #hero p{margin:18px 0 20px;max-width:27em;font-size:17px}
@@ -76,8 +77,9 @@ body.over{display:block;overflow-y:auto}.over #duo{height:auto;overflow:visible}
 #panel .nav{display:none}#panel h2{font-size:30px;margin:4px 0 8px}#panel p{font-size:18px;line-height:1.5}#panel .d{font-size:16px}.more{font-size:18px;gap:18px}.more h3{font-size:18px}.full{min-height:50px;font-size:17px}.mq{font-size:24px}
 #story{height:70%}#story header>p{font-size:16px}.body{font-size:18px}
 #panel,#panel.failure,#panel.idea{padding:18px 20px 24px}
-body.sheet:not(.over):not(.riding):not(.reading) #view{flex:none;height:auto}.sheet:not(.over):not(.riding):not(.reading) #gl,.sheet:not(.over) #quote{display:none}.sheet #top{position:static;padding:14px 16px}.sheet:not(.over):not(.riding):not(.reading) #panel{flex:1;height:auto;max-height:none}
-#panel{height:auto;max-height:62dvh}.more,.mq,#panel .lk{display:none}.yr{font-size:52px}#ride .yr{font-size:44px}
+body.sheet:not(.over):not(.riding):not(.reading) #view{flex:none;height:auto}.sheet:not(.over):not(.riding):not(.reading) #gl,.sheet:not(.over) #quote{display:none}.sheet #top{position:relative;inset:auto;padding:14px 16px}.sheet:not(.over):not(.riding):not(.reading) #panel{flex:1;height:auto;max-height:none}
+#panel,#panel.failure,#panel.idea{height:auto;max-height:62dvh}.more,.mq,#panel .lk{display:none}.yr{font-size:52px}#ride .yr{font-size:44px}
 .over #gl{position:static;display:block;height:30dvh;touch-action:pan-y}
 .reading #ride{display:none}
+.sheet #top{gap:10px 12px}#flt{order:2;gap:10px;margin:0}#flt button{min-height:32px;padding:0 8px;font-size:13px}#ride-top{order:1;min-height:40px;margin:0}.sheet #home{margin-right:auto;font-size:18px}.sheet #screen{position:absolute;right:16px;bottom:14px;width:32px;height:32px}
 }
