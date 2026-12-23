@@ -15,7 +15,7 @@ npm run dev
 
 ## Controls
 
-Scroll or pinch to zoom, drag to turn, right click to reset. Arrow keys move between entries, `+`, `-` and `0` zoom and reset, `F` goes full screen, `Esc` closes the full story or ends the ride.
+Scroll or pinch to zoom, drag to turn, Shift and drag to move, right click to reset. Arrow keys move between entries, `+`, `-` and `0` zoom and reset, `F` goes full screen, `Esc` closes the full story or ends the ride.
 
 The Future button shows or hides what is only planned. It is on by default.
 

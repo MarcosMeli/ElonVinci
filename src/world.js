@@ -33,6 +33,8 @@ export function layout(list) {
 const text = (t, { color = '#ececec', px = 220, weight = 800, h = 5 }) => { const c = document.createElement('canvas'), g = c.getContext('2d'), f = `${weight} ${px}px Archivo, Arial, sans-serif`; g.font = f; c.width = Math.ceil(g.measureText(t).width) + 20; c.height = px * 1.1; g.font = f; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(t, 10, c.height / 2);
   const tx = new T.CanvasTexture(c); tx.anisotropy = 8; return new T.Mesh(new T.PlaneGeometry(h * c.width / c.height, h), new T.MeshBasicMaterial({ color, alphaMap: tx, transparent: true, fog: false, depthWrite: false })); };
 
+const VIEW = { z: 1, yaw: 0, pitch: 0, x: 0, y: 0, d: 0 }; // zoom, turn, and how far the visitor moved the view
+
 export class World {
   constructor(canvas, onPick) {
     const gl = this.gl = new T.WebGLRenderer({ canvas, antialias: true }); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
@@ -41,7 +43,7 @@ export class World {
     this.cam = new T.PerspectiveCamera(30, 1, .5, 2000);
     this.sky = new T.HemisphereLight(0xffffff, 0xdddddd, .55); s.add(this.sky); this.moving = []; this.dark = 0; this.low = new Scene2008(s); this.low.onDone = () => { if (this.ride) this.ride.done2008 = true; }; const sun = this.sun = new T.DirectionalLight(0xffffff, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .04; s.add(sun, sun.target);
     const floor = new T.Mesh(new T.PlaneGeometry(900, 260), new T.ShadowMaterial({ color: 0x000000, opacity: .16 })); floor.rotation.x = -Math.PI / 2; floor.position.set(200, -.6, -60); floor.receiveShadow = true; this.floor = floor.material; s.add(floor);
-    this.pos = 0; this.goal = 0; this.zoom = 1; this.zoomGoal = 1; this.dirty = true; this.view = { z: 1, yaw: 0, pitch: 0 }; this.viewGoal = { ...this.view }; this.pair = null; this.mid = null; this.fit = 1; this.inset = [0, 0]; this.insetGoal = [0, 0]; this.last = 0;
+    this.pos = 0; this.goal = 0; this.zoom = 1; this.zoomGoal = 1; this.dirty = true; this.view = { ...VIEW }; this.viewGoal = { ...this.view }; this.pair = null; this.mid = null; this.fit = 1; this.inset = [0, 0]; this.insetGoal = [0, 0]; this.last = 0;
     this.rider = rider(); this.rider.visible = false; s.add(this.rider); const puff = new T.SphereGeometry(1, 12, 8); this.puffs = Array.from({ length: 22 }, () => { const o = new T.Mesh(puff, new T.MeshBasicMaterial({ color: 0xcfcfcf, transparent: true })); o.visible = false; s.add(o); return { o, t: 9 }; });
     this.input(onPick); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
   }
@@ -85,7 +87,7 @@ export class World {
     if (this.dark !== this.shown) { const d = this.shown = this.dark; this.scene.background.lerpColors(this.theme.bg, this.theme.night, d); this.scene.fog.color.copy(this.scene.background); this.redFlat.color.lerpColors(redDay, redNight, d); this.years.forEach(m => m.color.lerpColors(this.theme.year, this.theme.yearNight, d)); this.sky.intensity = .55 - .25 * d; this.sun.intensity = 2.6 - 1.7 * d; this.onDark?.(d > .4); }
   }
   setTheme(light) { const t = this.theme = light ? LIGHT : DARK; shade(light); this.pillar.color.copy(t.pillar); this.now?.color.copy(t.arcOn); this.floor.opacity = light ? .16 : .4; this.arcs?.forEach(a => a.l.material.color.copy(a.on ? t.arcOn : t.arc)); this.shown = null; this.dirty = true; }
-  go(i, jump) { const s = this.plan.stops[i]; if (!s) return; const again = this.at === s && !jump; this.at = s; if (!again) { this.low.stop(); this.settle(); this.pending = s.m.id === LOW && !this.still; if (!this.still && !this.pending) this.arrive(s, true); } this.goal = s.x; this.zoomGoal = 0; if (jump || this.calm.matches) { this.pos = s.x; this.zoom = 0; this.y = null; } this.pair = this.arcs.find(a => a.ids.includes(s.m.id)) || null; this.arcs.forEach(a => { const on = a.ids.includes(s.m.id); a.on = on; a.l.material.color.copy(on ? this.theme.arcOn : this.theme.arc); a.l.material.dashSize = on ? .7 : .35; }); this.dirty = true; }
+  go(i, jump) { const s = this.plan.stops[i]; if (!s) return; const again = this.at === s && !jump; this.at = s; if (!again) { this.low.stop(); this.settle(); this.pending = s.m.id === LOW && !this.still; if (!this.still && !this.pending) this.arrive(s, true); Object.assign(this.viewGoal, { x: 0, y: 0, d: 0 }); this.moved(); } this.goal = s.x; this.zoomGoal = 0; if (jump || this.calm.matches) { this.pos = s.x; this.zoom = 0; this.y = null; } this.pair = this.arcs.find(a => a.ids.includes(s.m.id)) || null; this.arcs.forEach(a => { const on = a.ids.includes(s.m.id); a.on = on; a.l.material.color.copy(on ? this.theme.arcOn : this.theme.arc); a.l.material.dashSize = on ? .7 : .35; }); this.dirty = true; }
   overview(jump) { this.at = null; this.pending = false; this.low.stop(); this.settle(); this.zoomGoal = 1; this.goal = 0; this.pair = null; this.resetView(); this.setInset(0, 0); if (jump || this.calm.matches) { this.zoom = 1; this.pos = 0; } this.dirty = true; }
   // The ride: Musk travels the whole line without stopping, slower where there is something to read.
   startRide(i, onStop, onEnd) { this.at = null; this.pending = false; this.low.stop(); this.settle(); this.plan.stops.forEach((s, k) => k >= i && s.m.id !== LOW && this.arrive(s, true)); this.ride = { onStop, onEnd, at: -1, hold: 0, paused: false, speed: 1, puff: 0 }; this.pair = null; this.resetView(); this.pos = this.goal = i ? this.plan.stops[i].x : -7; this.zoomGoal = 0; this.y = null; this.rider.visible = true; this.dirty = true; }
@@ -113,15 +115,20 @@ export class World {
     if (!this.calm.matches && !r.paused && (r.puff -= dt) <= 0) { r.puff = fall ? .06 : .12; const q = this.puffs.reduce((a, b) => b.t > a.t ? b : a), c = Math.cos(o.rotation.z), s = Math.sin(o.rotation.z); q.t = 0; q.o.visible = true; q.big = fall ? .5 : .3; q.o.material.color.set(fall ? 0x4a4a4a : 0xcfcfcf); q.o.position.set(o.position.x - c * 2.4, o.position.y - s * 2.4, 3.6 + (Math.random() - .5) * .3); }
     this.puffs.forEach(q => { if (!q.o.visible || r.paused) return; q.t += dt; const a = q.t / 1.1; if (a > 1) { q.o.visible = false; return; } q.o.scale.setScalar(q.big * (.35 + a)); q.o.material.opacity = .85 * (1 - a); });
   }
-  // The visitor's own zoom and turn, on top of wherever the camera is
+  // The visitor's own zoom, turn and move, on top of wherever the camera is
   zoomBy(f) { const g = this.viewGoal; g.z = Math.max(.4, Math.min(this.zoomGoal ? 2.6 : 22, g.z * f)); this.moved(); }
   turnBy(yaw, pitch) { const g = this.viewGoal, v = this.view; g.yaw += yaw; g.pitch = Math.max(-.35, Math.min(1.25, g.pitch + pitch)); v.yaw = g.yaw; v.pitch = g.pitch; this.moved(); }
-  resetView() { const v = this.view; v.yaw = Math.atan2(Math.sin(v.yaw), Math.cos(v.yaw)); this.viewGoal = { z: 1, yaw: 0, pitch: 0 }; this.moved(); }
+  // slide the world with the pointer, at the depth of what the camera looks at, and stop just past the ends of the line
+  panBy(dx, dy) {
+    const g = this.viewGoal, v = this.view, c = this.center, k = 2 * this.reach * Math.tan(this.cam.fov * Math.PI / 360) / this.canvas.clientHeight, e = this.cam.matrixWorld.elements, to = (n, i, lo, hi) => { v[n] = g[n] = Math.max(lo, Math.min(hi, c.getComponent(i) + g[n] - dx * k * e[i] + dy * k * e[4 + i])) - c.getComponent(i); };
+    to('x', 0, -4, this.plan.width + 4); to('y', 1, 0, this.plan.top + 6); to('d', 2, -12, 12); this.moved();
+  }
+  resetView() { const v = this.view; v.yaw = Math.atan2(Math.sin(v.yaw), Math.cos(v.yaw)); this.viewGoal = { ...VIEW }; this.moved(); }
   // far enough back to hold the idea and the day it went live
-  showPair() { if (!this.pair) return; this.fit = this.fitPair(); this.viewGoal = { z: Math.max(1.4, this.fit * 1.02), yaw: 0, pitch: 0 }; this.moved(); }
+  showPair() { if (!this.pair) return; this.fit = this.fitPair(); this.viewGoal = { ...VIEW, z: Math.max(1.4, this.fit * 1.02) }; this.moved(); }
   fitPair() { const { a, b } = this.pair, w = b.x - a.x, t = Math.tan(Math.PI / 12), free = 1 - Math.abs(this.insetGoal[0]) * 2 / Math.max(1, this.canvas.clientWidth); return Math.max((w * 1.22 + 9) / (2 * t * this.cam.aspect * Math.max(.4, free)), (this.peak() + 7) / (2 * t)) / 19.5; }
   peak() { const { a, b } = this.pair; return Math.max(a.y, b.y) + 4 + (b.x - a.x) * .075 - Math.min(a.y, b.y); }
-  moved() { if (this.calm.matches) this.view = { ...this.viewGoal }; this.dirty = true; const g = this.viewGoal; this.onView?.(Math.abs(g.z - 1) > .02 || Math.abs(g.yaw) > .01 || Math.abs(g.pitch) > .01); }
+  moved() { if (this.calm.matches) this.view = { ...this.viewGoal }; this.dirty = true; const g = this.viewGoal; this.onView?.(Math.abs(g.z - 1) > .02 || Math.abs(g.yaw) > .01 || Math.abs(g.pitch) > .01 || Math.hypot(g.x, g.y, g.d) > .05); }
   // where the arc from idea to launch falls on the screen, once there is room to see it
   arcOnScreen() { if (!this.pair || this.ride || this.zoom > .2 || this.view.z < Math.max(1.2, Math.min(1.5, this.fit * .6))) return null; const w = this.canvas.clientWidth, h = this.canvas.clientHeight, v = new T.Vector3(); return this.pair.c.getPoints(60).map(p => { v.copy(p).project(this.cam); return v.z > 1 ? null : [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; }); }
   // room taken by the full story, so the object stays in the free part of the view
@@ -137,10 +144,11 @@ export class World {
     const home = look.clone(); let fit = 5; if (this.pair) { fit = this.fitPair(); const { a: i, b: e } = this.pair; home.set((i.x + e.x) / 2, Math.min(i.y, e.y) + this.peak() / 2, 0); }
     this.fit = fit; if (!this.mid || this.calm.matches) this.mid = home.clone(); else { this.mid.lerp(home, .12); if (this.mid.distanceTo(home) > .05) this.dirty = true; }
     if (z < .5 && !this.ride) { look.lerp(this.mid, smooth01((v.z - 1) / Math.max(.3, fit - 1))); look.lerp(new T.Vector3(p.width / 2, p.top / 2, 0), smooth01((v.z - fit * 1.25) / 9)); }
-    const r = len * v.z, yaw = Math.atan2(off.x, off.z) + v.yaw, pitch = Math.max(-.02, Math.min(1.5, Math.asin(off.y / len) + v.pitch)), far1 = Math.max(1, v.z);
+    this.center = look.clone(); look.add(new T.Vector3(v.x, v.y, v.d)); const slid = Math.hypot(v.x, v.y, v.d) > .05;
+    const r = this.reach = len * v.z, yaw = Math.atan2(off.x, off.z) + v.yaw, pitch = Math.max(-.02, Math.min(1.5, Math.asin(off.y / len) + v.pitch)), far1 = Math.max(1, v.z);
     this.cam.position.set(look.x + r * Math.cos(pitch) * Math.sin(yaw), Math.max(.2, look.y + r * Math.sin(pitch)), look.z + r * Math.cos(pitch) * Math.cos(yaw)); this.cam.near = Math.max(.3, r * .02); this.cam.updateProjectionMatrix();
     this.scene.fog.near = (40 + 40 * z) * far1; this.scene.fog.far = (150 + 130 * z) * far1; this.cam.lookAt(look);
-    const wideSun = far1 > 1.6, c = z > .5 ? 40 : wideSun ? look.x : this.pos, cy = z > .5 ? 6 : wideSun ? look.y : this.y, sp = z > .5 ? 60 : wideSun ? Math.min(120, 15 * Math.ceil(far1)) : 15, m = Math.max(1, sp / 30), k = this.sun.shadow.camera; this.sun.position.set(c - 9 * m, cy + 22 * m, 16 * m); this.sun.target.position.set(c, cy, 0); if (k.right !== sp) { Object.assign(k, { left: -sp, right: sp, top: sp, bottom: -sp, near: 1, far: 80 * m }); k.updateProjectionMatrix(); }
+    const wideSun = far1 > 1.6 || slid, c = z > .5 ? 40 : wideSun ? look.x : this.pos, cy = z > .5 ? 6 : wideSun ? look.y : this.y, sp = z > .5 ? 60 : wideSun ? Math.min(120, 15 * Math.ceil(far1)) : 15, m = Math.max(1, sp / 30), k = this.sun.shadow.camera; this.sun.position.set(c - 9 * m, cy + 22 * m, 16 * m); this.sun.target.position.set(c, cy, 0); if (k.right !== sp) { Object.assign(k, { left: -sp, right: sp, top: sp, bottom: -sp, near: 1, far: 80 * m }); k.updateProjectionMatrix(); }
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (this.inset[0] || this.inset[1]) this.cam.setViewOffset(w, h, this.inset[0], this.inset[1], w, h); else this.cam.clearViewOffset();
   }
   loop(now = 0) {
@@ -157,7 +165,7 @@ export class World {
     const c = this.canvas, down = new Map(); let moved = 0, gap = 0;
     const spread = () => { const [a, b] = [...down.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
     c.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button) return; if (!down.size) moved = 0; down.set(e.pointerId, { x: e.clientX, y: e.clientY }); c.setPointerCapture(e.pointerId); if (down.size === 2) { gap = spread(); moved = 99; } });
-    c.addEventListener('pointermove', e => { const p = down.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; if (down.size === 1) { moved += Math.abs(dx) + Math.abs(dy); if (moved <= 6) return; this.turnBy(-dx * .006, dy * .005); } p.x = e.clientX; p.y = e.clientY; if (down.size === 2) { const n = spread(); if (n > 10) { this.zoomBy(gap / n); gap = n; } } });
+    c.addEventListener('pointermove', e => { c.style.cursor = e.shiftKey ? 'move' : ''; const p = down.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; if (down.size === 1) { moved += Math.abs(dx) + Math.abs(dy); if (moved <= 6) return; if (e.shiftKey) this.panBy(dx, dy); else this.turnBy(-dx * .006, dy * .005); } p.x = e.clientX; p.y = e.clientY; if (down.size === 2) { const n = spread(); if (n > 10) { this.zoomBy(gap / n); gap = n; } } });
     const end = e => { if (!down.delete(e.pointerId)) return; if (moved > 6 || e.type !== 'pointerup') return;
       const b = c.getBoundingClientRect(), r = new T.Raycaster(); r.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), this.cam); let o = r.intersectObject(this.group, true).find(h => h.object.isMesh)?.object; while (o && o.userData.i == null) o = o.parent; if (o) pick(o.userData.i); };
     c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
