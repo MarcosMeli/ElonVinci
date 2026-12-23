@@ -86,7 +86,7 @@ function mini() {
       return `${lab}<g role="button" tabindex="0" data-go="${s.m.id}" aria-label="${esc(s.m.name)}, ${y}" ${!S.over && i === on ? 'aria-current="true"' : ''}><title>${esc(s.m.name)}, ${y}</title><rect x="${x - 13}" y="0" width="26" height="104" fill="transparent"/>${!S.over && i === on ? `<circle cx="${x}" cy="${Y(s.y)}" r="11" fill="#fff" stroke="#000" stroke-width="2.5"/>` : ''}<circle cx="${x}" cy="${Y(s.y)}" r="${d ? 3.5 : 3 + s.m.imp}" fill="${d ? '#fff' : f ? '#e4002b' : '#000'}" stroke="${d ? '#000' : '#fff'}" stroke-width="1.5"/></g>`; }).join('')}</svg>`;
   box.scrollLeft = S.over ? 0 : X(plan.stops[on].x) - box.clientWidth / 2;
 }
-function draw() { document.body.classList.toggle('over', S.over); document.body.classList.toggle('riding', S.ride); filters(); panel(); mini(); story(); if (S.over) duo(); }
+function draw() { document.body.classList.toggle('over', S.over); document.body.classList.toggle('riding', S.ride); if (!S.over) scrollTo(0, 0); $('#bar-prev').disabled = !idx(); $('#bar-next').disabled = idx() >= plan.stops.length - 1; filters(); panel(); mini(); story(); if (S.over) duo(); }
 function go(id, jump) { if (S.ride && world?.ride) { S.id = id; world.skip(idx()); draw(); return; } S.id = id; S.over = false; draw(); world?.go(idx(), jump); inset(); flat(); }
 const step = d => { if (S.over) return d > 0 && go(plan.stops[0].m.id); if (d < 0 && !idx()) return home(); const s = plan.stops[idx() + d]; if (s) go(s.m.id); };
 function home(jump) { if (S.ride) { S.ride = false; world?.stopRide(); } S.story = false; S.over = true; draw(); world?.overview(jump); }
@@ -94,7 +94,7 @@ function rebuild() { const L = pick(); if (!L.some(m => m.id === S.id)) { const 
 const flat = () => { if (!world) $('#nogl').textContent = 'This browser cannot show the 3D line. The timeline and every text below still work.'; };
 
 addEventListener('click', e => { const b = e.target.closest('button,g[data-go]'); if (!b) return; const d = b.dataset, id = b.id;
-  if (d.duo) { S.duo = d.duo; duo(); return document.getElementById(id).focus(); } if (id === 'screen') return toggleScreen(); if (id === 'zoom-in') return world.zoomBy(.7); if (id === 'zoom-out') return world.zoomBy(1.45); if (id === 'zoom-reset') return world.resetView();
+  if (d.duo) { S.duo = d.duo; duo(); return document.getElementById(id).focus(); } if (id === 'bar-sheet') { b.setAttribute('aria-expanded', document.body.classList.toggle('sheet')); return mini(); } if (id === 'screen') return toggleScreen(); if (id === 'zoom-in') return world.zoomBy(.7); if (id === 'zoom-out') return world.zoomBy(1.45); if (id === 'zoom-reset') return world.resetView();
   if (id === 'both') { const m = DATA.find(x => x.id === S.id), o = m.ideaId || m.relatedTo; if (!plan.stops.some(s => s.m.id === o) || !plan.stops.some(s => s.m.id === m.id)) { S.lv = '1'; S.kd = 'all'; rebuild(); } return world.showPair(); }
   if ('ride' in d) return rideOn(); if (id === 'ride-end') return rideOff(); if (id === 'full' || id === 'ride-story') return openStory(); if (id === 'story-close') return closeStory();
   if (id === 'ride-pause') { if (b.textContent === 'Ride again') { S.over = true; return rideOn(); } if (S.story) closeStory(); return pause(b.textContent === 'Pause'); }

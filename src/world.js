@@ -99,7 +99,7 @@ export class World {
     const p = this.plan, a = this.cam.aspect, want = p.yAt(this.pos); this.y = this.y == null || this.calm.matches ? want : this.y + (want - this.y) * .16; if (Math.abs(want - this.y) > .01) this.dirty = true;
     const wide = Math.min(1, Math.max(0, (a - .8) / 1.2)), d = 24 - wide * 5, near = new T.Vector3(this.pos - 4.5 * wide - 1.5, this.y + 3.7, d), nearLook = new T.Vector3(this.pos - 1.6 * wide, this.y + 1.55 + (1 - wide) * 1.5, 0);
     // from far: stand at the beginning and look along the whole climb
-    const t = p.top, far = new T.Vector3(-17 - 8 * wide, t * .52 + 5, 30 + (1 - wide) * 26), farLook = new T.Vector3(18 + 14 * wide, t * .36 + (1 - wide) * 4, -8), z = ease(this.zoom);
+    const t = p.top, tall = Math.min(1, Math.max(0, (.9 - a) / .3)), far = new T.Vector3(-17 - 8 * wide, t * .52 + 5, 30 + (1 - wide) * 26 + tall * 12), farLook = new T.Vector3(18 + 14 * wide - tall * 2, t * .36 + (1 - wide) * 4 - tall * 9, -8), z = ease(this.zoom);
     const look = nearLook.lerp(farLook, z), off = near.lerp(far, z).sub(look), v = this.view, len = off.length(), smooth01 = q => ease(Math.max(0, Math.min(1, q)));
     // zooming out drifts from the current stop to the middle of its idea and launch, then to the middle of the whole line
     const home = look.clone(); let fit = 5; if (this.pair) { fit = this.fitPair(); const { a: i, b: e } = this.pair; home.set((i.x + e.x) / 2, Math.min(i.y, e.y) + this.peak() / 2, 0); }
