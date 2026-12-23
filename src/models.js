@@ -35,7 +35,9 @@ const arch = (cx, r, y) => `L${cx + r} ${y}C${cx + r} ${y - r * 1.33} ${cx - r} 
 
 const wheels = (P, xs, y = .4, r = .4, w = .9) => xs.flatMap(x => [-1, 1].map(z => grp(rot(cyl(r, .34, P.a === mats.ink ? mats.black : mats.ink), Math.PI / 2), rot(cyl(r * .52, .38, P.d), Math.PI / 2)))
   .map((g, i) => at(g, (x - 100) * S, y, (i ? 1 : -1) * (w - .15))));
-const car = (P, body, glass, xs, o = {}) => { const belt = (190 - (o.belt || 127)) * S; return grp(slab(body, 2, P.a, .1, [belt, o.taper ?? .42]), slab(glass, 2.06, P.b, 0, [belt, o.taper ?? .42]), o.bare ? null : wheels(P, xs), box(.06, .1, 1.5, P.c, ((o.tail || 189) - 100) * S, (190 - 146) * S)); };
+// The outlines are drawn facing left. The line runs to the right, so every car is turned round to face the way it drives.
+const face = g => { g.rotation.y = Math.PI; return grp(g); };
+const car = (P, body, glass, xs, o = {}) => { const belt = (190 - (o.belt || 127)) * S; return face(grp(slab(body, 2, P.a, .1, [belt, o.taper ?? .42]), slab(glass, 2.06, P.b, 0, [belt, o.taper ?? .42]), o.bare ? null : wheels(P, xs), box(.06, .1, 1.5, P.c, ((o.tail || 189) - 100) * S, (190 - 146) * S))); };
 const BODY = {
   sport: ['M10 160C10 146 16 140 34 136C52 130 64 126 78 114C88 106 106 104 122 108C136 112 146 122 156 128C176 130 190 136 190 150L188 168' + arch(152, 22, 168) + arch(50, 22, 168) + 'L14 168Z', ['M81 125C90 114 108 111 119 114L133 125Z'], [50, 152]],
   sedan: ['M10 158C10 142 26 138 46 134C62 112 80 102 104 102C132 102 146 116 160 132C182 134 190 142 190 158L188 168' + arch(152, 22, 168) + arch(50, 22, 168) + 'L14 168Z', ['M62 131C72 118 84 111 100 110V131Z', 'M106 110C122 110 136 120 144 131H106Z'], [50, 152]],
@@ -92,7 +94,7 @@ export const MODELS = {
   'grok-harm': P => grp(rot(at(grp(bubble(P)), .1, -.2), 0, 0, -.16), box(.36, 1.3, .95, P.c, .25, 2.55), box(.36, .34, .95, P.c, .1, 1.5)),
   'openai-verdict': P => grp(tag('gavel', rot(at(grp(rot(cyl(.55, 1.6, P.a), 0, 0, Math.PI / 2), [-.85, .85].map(x => rot(cyl(.65, .24, P.b, x), 0, 0, Math.PI / 2)), rod([0, 0, 0], [0, 0, 2.6], .13, P.d)), -.2, 1.75, -.7), .25, .35, -.35)), cyl(1.15, .3, P.a, -.3, .15), cyl(.95, .2, P.b, -.3, .4)),
   'solar-roof-end': P => grp(house(P, 5), [[1.5, .1, 1.7, .2], [.6, .07, 1.9, 1], [-1.6, .12, 1.7, 2]].map(([x, y, z, r], i) => tag('f' + i, rot(box(.76, .07, .5, P.a, x, y, z), .06, r)))),
-  'cybertruck-end': P => grp(tag('truck', rot(at(grp(slab(BODY.truck[0], 2, P.a, .1, [(190 - 124) * S, .34]), slab(BODY.truck[1], 2.06, P.b, 0, [(190 - 124) * S, .34]), wheels(P, [155])), 0, .1), 0, 0, .13)), tag('wheel', rot(at(cyl(.4, .34, P.b), -1.9, .2, 1.2), .15)), chips(P, [[-.9, .15, 1.4, .16], [-.5, .1, 1.5, .12], [-1.2, .1, 1.7, .1]]))
+  'cybertruck-end': P => grp(tag('truck', rot(at(face(grp(slab(BODY.truck[0], 2, P.a, .1, [(190 - 124) * S, .34]), slab(BODY.truck[1], 2.06, P.b, 0, [(190 - 124) * S, .34]), wheels(P, [155]))), 0, .1), 0, 0, -.13)), tag('wheel', rot(at(cyl(.4, .34, P.b), 1.9, .2, 1.2), .15)), chips(P, [[.9, .15, 1.4, .16], [.5, .1, 1.5, .12], [1.2, .1, 1.7, .1]]))
 };
 
 export function falconOne() { const g = grp(falcon1({ a: mats.pale, b: mats.ink, c: mats.red, d: mats.mid }), burn(.2, 1.5)); g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g; }
@@ -113,17 +115,17 @@ export function rider() {
 const hull = new T.ShaderMaterial({ uniforms: { ink: { value: new T.Color(0x0d0d0d) } }, side: T.BackSide, vertexShader: 'void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*.028;gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 ink;void main(){gl_FragColor=vec4(ink,1.);\n#include <colorspace_fragment>\n}' });
 const line = new T.LineBasicMaterial({ color: 0x3d3d3d }), blank = new T.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
 // the window that broke at the 2019 unveiling: a small star of lines
-const crack = () => { const v = []; for (let i = 0; i < 9; i++) { const a = i * .7 + .2, r = .15 + (i * 7 % 5) * .035, q = [Math.cos(a) * r * .5, Math.sin(a) * r * .45, 0], e = [Math.cos(a + .25) * r * 1.5, Math.sin(a + .25) * r * .85, 0]; v.push([[0, 0, 0], q], [q, e]); } return at(grp(v.map(([p, q]) => rod(p, q, .012, mats.black))), -.1, 1.73, .98, 1.25); };
+const crack = () => { const v = []; for (let i = 0; i < 9; i++) { const a = i * .7 + .2, r = .15 + (i * 7 % 5) * .035, q = [Math.cos(a) * r * .5, Math.sin(a) * r * .45, 0], e = [Math.cos(a + .25) * r * 1.5, Math.sin(a + .25) * r * .85, 0]; v.push([[0, 0, 0], q], [q, e]); } return at(grp(v.map(([p, q]) => rod(p, q, .012, mats.black))), .1, 1.73, .98, 1.25); };
 // shades that must stand out from the background, for a light or a dark page
 export function shade(light) {
   mats.ink.color.set(light ? 0x5c5c5c : 0x8f8f8f); mats.mid.color.set(light ? 0x8c8c8c : 0xb4b4b4); mats.black.color.set(light ? 0x191919 : 0x454545); mats.line.color.set(light ? 0x191919 : 0xd6d6d6);
-  line.color.set(light ? 0x3d3d3d : 0xc4c4c4); blank.color.set(light ? 0xffffff : 0x121212); hull.uniforms.ink.value.set(light ? 0x0d0d0d : 0xe6e6e6);
+  line.color.set(light ? 0x3d3d3d : 0xc4c4c4); blank.color.set(light ? 0xffffff : 0x333333); hull.uniforms.ink.value.set(light ? 0x0d0d0d : 0xe6e6e6);
 }
 export function build(m) {
   const P = m.kind === 'failure' ? FAIL : LIVE, g = (MODELS[m.kind === 'idea' ? m.relatedTo : m.id] || MODELS[m.relatedTo])(P);
   const solids = []; g.traverse(o => o.isMesh && solids.push(o));
   // an idea is only a drawing: white faces and ink edges
   solids.forEach(o => { if (m.kind === 'idea') { o.material = blank; o.add(new T.LineSegments(new T.EdgesGeometry(o.geometry, 32), line), new T.Mesh(o.geometry, hull)); } else { o.castShadow = o.material !== mats.glass; o.receiveShadow = true; } });
-  if (m.id === 'idea-cybertruck') g.add(tag('ball', ball(.16, mats.black, .7, .16, 1.45)), tag('crack', crack()));
+  if (m.id === 'idea-cybertruck') g.add(tag('ball', ball(.16, mats.black, .9, .16, 1.45)), tag('crack', crack()));
   const out = new T.Group(); g.name = 'all'; g.rotation.y += -.42; out.add(g); out.scale.setScalar([.62, .72, .86, 1][m.imp]); return out;
 }

@@ -7,7 +7,7 @@ import { Scene2008 } from './scene2008.js';
 const PACE = 1 / 3;
 const LOW = 'brink-2008', redDay = new T.Color(RED), redNight = new T.Color(0x8f0020);
 const col = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, new T.Color(v)]));
-const LIGHT = col({ bg: 0xffffff, night: 0x1c1c1c, year: 0xe6e6e6, yearNight: 0x343434, pillar: 0xcfcfcf, arc: 0xb5b5b5, arcOn: 0x111111 }), DARK = col({ bg: 0x121212, night: 0x000000, year: 0x2e2e2e, yearNight: 0x161616, pillar: 0x474747, arc: 0x5e5e5e, arcOn: 0xf4f4f4 });
+const LIGHT = col({ bg: 0xffffff, night: 0x1c1c1c, year: 0xe6e6e6, yearNight: 0x343434, pillar: 0xcfcfcf, arc: 0xb5b5b5, arcOn: 0x111111 }), DARK = col({ bg: 0x333333, night: 0x0a0a0a, year: 0x4d4d4d, yearNight: 0x1e1e1e, pillar: 0x6b6b6b, arc: 0x858585, arcOn: 0xf4f4f4 });
 
 export const time = m => { const [y, mo = 7, d = 15] = m.date.split('-').map(Number); return y + (mo - 1) / 12 + d / 365; };
 const SHELF = 2.7, TOP = 9;
@@ -79,7 +79,7 @@ export class World {
     if (Math.abs(goal - this.dark) > .002) { this.dark += (goal - this.dark) * Math.min(1, dt * 4); this.dirty = true; } else if (this.dark !== goal) { this.dark = goal; this.dirty = true; }
     if (this.dark !== this.shown) { const d = this.shown = this.dark; this.scene.background.lerpColors(this.theme.bg, this.theme.night, d); this.scene.fog.color.copy(this.scene.background); this.redFlat.color.lerpColors(redDay, redNight, d); this.years.forEach(m => m.color.lerpColors(this.theme.year, this.theme.yearNight, d)); this.sky.intensity = .55 - .25 * d; this.sun.intensity = 2.6 - 1.7 * d; this.onDark?.(d > .4); }
   }
-  setTheme(light) { const t = this.theme = light ? LIGHT : DARK; shade(light); this.pillar.color.copy(t.pillar); this.floor.opacity = light ? .16 : .55; this.arcs?.forEach(a => a.l.material.color.copy(a.on ? t.arcOn : t.arc)); this.shown = null; this.dirty = true; }
+  setTheme(light) { const t = this.theme = light ? LIGHT : DARK; shade(light); this.pillar.color.copy(t.pillar); this.floor.opacity = light ? .16 : .4; this.arcs?.forEach(a => a.l.material.color.copy(a.on ? t.arcOn : t.arc)); this.shown = null; this.dirty = true; }
   go(i, jump) { const s = this.plan.stops[i]; if (!s) return; const again = this.at === s && !jump; this.at = s; if (!again) { this.low.stop(); this.settle(); this.pending = s.m.id === LOW && !this.still; if (!this.still && !this.pending) this.arrive(s, true); } this.goal = s.x; this.zoomGoal = 0; if (jump || this.calm.matches) { this.pos = s.x; this.zoom = 0; this.y = null; } this.pair = this.arcs.find(a => a.ids.includes(s.m.id)) || null; this.arcs.forEach(a => { const on = a.ids.includes(s.m.id); a.on = on; a.l.material.color.copy(on ? this.theme.arcOn : this.theme.arc); a.l.material.dashSize = on ? .7 : .35; }); this.dirty = true; }
   overview(jump) { this.at = null; this.pending = false; this.low.stop(); this.settle(); this.zoomGoal = 1; this.goal = 0; this.pair = null; this.resetView(); this.setInset(0, 0); if (jump || this.calm.matches) { this.zoom = 1; this.pos = 0; } this.dirty = true; }
   // The ride: Musk travels the whole line without stopping, slower where there is something to read.

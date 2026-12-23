@@ -45,7 +45,7 @@ export const MOTION = {
   'grok-harm': [1.6, ($, t) => { $('all').rotation.z += .12 * wave(t, 0, 1.6, 5); }],
   'openai-verdict': [1.8, ($, t) => { const up = t < .8 ? Math.sin(cl(t, 0, .8) * Math.PI) : Math.sin(cl(t, .8, 1.5) * Math.PI) * .7; $('gavel').rotation.x -= .5 * up; $('gavel').position.y += .8 * up; }],
   'solar-roof-end': [2, ($, t) => { [0, 1, 2].forEach(i => { const q = bounce(cl(t, .2 + i * .4, 1 + i * .4)); $('f' + i).position.y += 2.4 * (1 - q); $('f' + i).position.z -= .9 * (1 - q); $('f' + i).rotation.x += .6 * (1 - q); }); }],
-  'cybertruck-end': [2, ($, t) => { const q = bounce(cl(t, .5, 1.3)); $('truck').rotation.z -= .13 * (1 - q); $('wheel').position.x += .7 * (1 - out(cl(t, .5, 1.8))); $('wheel').rotation.x += Math.PI / 2 * (1 - q); $('wheel').position.y += .2 * (1 - q); pop($, 'chips', out(cl(t, .9, 1.4))); }]
+  'cybertruck-end': [2, ($, t) => { const q = bounce(cl(t, .5, 1.3)); $('truck').rotation.z += .13 * (1 - q); $('wheel').position.x -= .7 * (1 - out(cl(t, .5, 1.8))); $('wheel').rotation.x += Math.PI / 2 * (1 - q); $('wheel').position.y += .2 * (1 - q); pop($, 'chips', out(cl(t, .9, 1.4))); }]
 };
 
 // Poses one object at time t. Without a movement it does nothing.
