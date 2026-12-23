@@ -77,10 +77,8 @@ body.over{display:block;overflow-y:auto}.over #duo{height:auto;overflow:visible}
 #story{height:70%}#story header>p{font-size:16px}.body{font-size:18px}
 #panel,#panel.failure,#panel.idea{padding:18px 20px 24px}
 body.sheet:not(.over):not(.riding):not(.reading) #view{flex:none;height:auto}.sheet:not(.over):not(.riding):not(.reading) #gl,.sheet:not(.over) #quote{display:none}.sheet #top{position:static;padding:14px 16px}.sheet:not(.over):not(.riding):not(.reading) #panel{flex:1;height:auto;max-height:none}
-.m1 #view{flex:none;height:30dvh}.m1 #panel{flex:1;height:auto}.m1 .yr{font-size:44px}
-.m1.over #view{height:auto}.m1.over #gl,.m1.over #nogl{display:none}
-.m2 #view{flex:1}.m2 #panel{height:auto;max-height:52dvh}.m2 .more,.m2 .mq,.m2 .lk{display:none}.m2 .yr{font-size:52px}
-.m2.over #gl{position:static;display:block;height:30dvh;touch-action:pan-y}
-.m3 #view{flex:1}.m3 #panel{height:auto}.m3 .side,.m3 .more,.m3 .mq,.m3 .act .lk,.m3 .act .line{display:none}
-.m3.over #view{height:86dvh}.m3.over #gl{touch-action:pan-y}.m3.over #hero{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none}.m3.over #hero .sub~p{display:none}.m3.over .cta{margin-top:auto;pointer-events:auto}
+#view{flex:none;height:30dvh}#panel{flex:1;height:auto}.yr{font-size:44px}
+.over #view{height:auto}.over #gl,.over #nogl{display:none}
+.mq{margin-top:18px}
+.riding:not(.reading) #view{flex:1}.reading #ride{display:none}.reading #view{flex:1}
 }
