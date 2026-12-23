@@ -68,7 +68,9 @@ function openStory() { if (S.ride) pause(true); world?.resetView(); back = docum
 function closeStory() { S.story = false; draw(); world?.size(); inset(); if (back) document.getElementById(back)?.focus(); }
 
 // The ride: Musk on a small Starship, along the whole line
+const closeSheet = () => { document.body.classList.remove('sheet'); $('#bar-sheet').setAttribute('aria-expanded', 'false'); };
 function rideOn() {
+  closeSheet();
   if (!world) return go(plan.stops[0].m.id); const from = S.over || idx() >= plan.stops.length - 1 ? null : S.id;
   S.story = false; S.lv = '1'; S.kd = 'all'; S.ride = true; S.over = false; plan = layout(pick()); world.set(plan); if (!from) S.id = plan.stops[0].m.id; draw(); caption('2002', 'Musk starts SpaceX', 'Hold on. The line climbs with what went live and drops with what failed.');
   world.size(); inset(); $('#ride-speed').setAttribute('aria-pressed', 'false'); pause(false); $('#ride-pause').focus();
@@ -95,7 +97,7 @@ const flat = () => { if (!world) $('#nogl').textContent = 'This browser cannot s
 
 addEventListener('click', e => { const b = e.target.closest('button,g[data-go]'); if (!b) return; const d = b.dataset, id = b.id;
   if (d.duo) { S.duo = d.duo; duo(); return document.getElementById(id).focus(); } if (id === 'bar-sheet') { b.setAttribute('aria-expanded', document.body.classList.toggle('sheet')); return mini(); } if (id === 'screen') return toggleScreen(); if (id === 'zoom-in') return world.zoomBy(.7); if (id === 'zoom-out') return world.zoomBy(1.45); if (id === 'zoom-reset') return world.resetView();
-  if (id === 'both') { const m = DATA.find(x => x.id === S.id), o = m.ideaId || m.relatedTo; if (!plan.stops.some(s => s.m.id === o) || !plan.stops.some(s => s.m.id === m.id)) { S.lv = '1'; S.kd = 'all'; rebuild(); } return world.showPair(); }
+  if (id === 'both') { closeSheet(); const m = DATA.find(x => x.id === S.id), o = m.ideaId || m.relatedTo; if (!plan.stops.some(s => s.m.id === o) || !plan.stops.some(s => s.m.id === m.id)) { S.lv = '1'; S.kd = 'all'; rebuild(); } return world.showPair(); }
   if ('ride' in d) return rideOn(); if (id === 'ride-end') return rideOff(); if (id === 'full' || id === 'ride-story') return openStory(); if (id === 'story-close') return closeStory();
   if (id === 'ride-pause') { if (b.textContent === 'Ride again') { S.over = true; return rideOn(); } if (S.story) closeStory(); return pause(b.textContent === 'Pause'); }
   if (id === 'ride-speed') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if (world.ride) world.ride.speed = on ? 2 : 1; return; }
