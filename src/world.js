@@ -19,7 +19,7 @@ export function layout(list) {
   const stops = list.map((m, i) => {
     if (m.kind === 'milestone') L += [0, .7, 1.2, 1.8][m.imp];
     const y = m.kind === 'failure' ? (m.imp === 3 ? .55 + (i % 3) * .25 : Math.max(1.2, L - (m.imp === 2 ? 5 : 2.6))) : L;
-    if (prev) x += 6.6 + Math.min(4, (time(m) - time(prev.m)) * 1.3) + Math.abs(y - prev.y) * .16;
+    if (prev) x += 6.6 + Math.min(4, (time(m) - time(prev.m)) * 1.3) + Math.abs(y - prev.y) * .16 + (m.kind === 'future' && prev.m.kind !== 'future' ? 4.5 : 0); // room for the Today sign
     return prev = { m, i, x, y, level: L };
   });
   const yAt = u => { if (u <= stops[0].x) return stops[0].y; for (let i = 1; i < stops.length; i++) { const a = stops[i - 1], b = stops[i]; if (u <= b.x) { const p = (u - a.x - SHELF) / (b.x - a.x - SHELF * 2); return a.y + (b.y - a.y) * ease(Math.max(0, Math.min(1, p))); } } return stops.at(-1).y; };
@@ -50,7 +50,10 @@ export class World {
     // the line, cut into black and red pieces
     const strip = (x0, x1, f, mat) => { const n = Math.max(2, Math.ceil((x1 - x0) * 5)), up = [], dn = []; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x), k = (f(Math.min(x + .02, x1)) - f(Math.max(x - .02, x0))) / Math.max(1e-6, Math.min(x + .02, x1) - Math.max(x - .02, x0)), l = Math.hypot(1, k); up.push(new T.Vector2(x, y)); dn.unshift(new T.Vector2(x + k / l * TH, y - TH / l)); }
       const o = new T.Mesh(new T.ExtrudeGeometry(new T.Shape([...up, ...dn]), { depth: DEEP, bevelEnabled: false }), mat); o.position.z = -DEEP / 2; o.castShadow = o.receiveShadow = true; g.add(o); };
-    stops.forEach((s, i) => { const bad = s.m.kind === 'failure', n = stops[i + 1]; strip(s.x - (i ? SHELF : 14), s.x + (n ? SHELF : 14), () => s.y, bad ? mats.red : mats.line); if (n) strip(s.x + SHELF, n.x - SHELF, yAt, bad || n.m.kind === 'failure' ? mats.red : mats.line); });
+    const solid = (s, i, n, end = n ? SHELF : 14) => { const bad = s.m.kind === 'failure'; strip(s.x - (i ? SHELF : 14), s.x + end, () => s.y, bad ? mats.red : mats.line); if (n) strip(s.x + SHELF, n.x - SHELF, yAt, bad || n.m.kind === 'failure' ? mats.red : mats.line); };
+    // past today the line is dashed, because none of it has happened
+    const dashes = (x0, x1) => { for (let x = x0; x < x1; x += 1.5) strip(x, Math.min(x + .95, x1), yAt, mats.plan); };
+    stops.forEach((s, i) => { const n = stops[i + 1]; if (s.m.kind === 'future') dashes(i ? s.x - SHELF : s.x - 14, n ? n.x - SHELF : s.x + 14); else if (n?.m.kind === 'future') { solid(s, i, null, SHELF); dashes(s.x + SHELF, n.x - SHELF); } else solid(s, i, n); });
     const redFlat = this.redFlat = new T.MeshBasicMaterial({ color: RED, side: T.DoubleSide }); this.years = []; this.moving = []; this.low.stop();
     falls.forEach(({ a, b, pts }) => { const s = new T.Shape([new T.Vector2(a.x + SHELF, a.y), new T.Vector2(b.x - SHELF, b.y), ...pts.slice().reverse().map(p => new T.Vector2(p[0], p[1] - .1))]); const o = new T.Mesh(new T.ShapeGeometry(s), redFlat); o.position.z = -1.72; g.add(o); });
     let yr = '', yx = -99; const pillar = this.pillar;
@@ -58,10 +61,11 @@ export class World {
       const h = s.y + .6 - TH; if (h > .3) { const p = new T.Mesh(new T.CylinderGeometry(.07, .07, h, 8), pillar); p.position.set(s.x, h / 2 - .6, -.2); g.add(p); }
       const y = s.m.date.slice(0, 4); if (y !== yr && s.x - yx > 15) { yr = y; yx = s.x; const t = text(y, { color: '#e6e6e6', h: 5.4 }); t.position.set(s.x + 2, s.level + 4.2, -9); g.add(t); this.years.push(t.material); }
       if (s.m.kind === 'failure' && s.m.imp === 3) { const t = text('Out of money', { color: '#e4002b', h: 1.5 }); t.rotation.x = -Math.PI / 2; t.position.set(s.x + .6, -.55, 4.2); if (s.m.id !== 'falcon1-failures') g.add(t); } });
+    const last = stops.findLast(s => s.m.kind !== 'future'); this.now = null; if (last && stops[last.i + 1]) { const x = last.x + SHELF + .4, t = text('Today', { h: 1.5 }), p = new T.Mesh(new T.BoxGeometry(.07, 3, .07), this.now = new T.MeshBasicMaterial()); t.material.color = this.now.color; t.position.set(x + 1.95, last.y + 3.1, -1.75); p.position.set(x - .2, last.y + 1.75, -1.75); p.scale.y = 1.2; g.add(t, p); }
     // an arc from each idea to the day it became real
     this.arcs = []; stops.forEach(s => { if (s.m.kind !== 'idea') return; const e = stops.find(o => o.m.id === s.m.relatedTo); if (!e) return; const w = e.x - s.x, c = new T.CubicBezierCurve3(new T.Vector3(s.x, s.y + 2.6, 0), new T.Vector3(s.x + w * .18, Math.max(s.y, e.y) + 4 + w * .1, -1), new T.Vector3(e.x - w * .18, Math.max(s.y, e.y) + 4 + w * .1, -1), new T.Vector3(e.x, e.y + 4.3, 0));
       const l = new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(160)), new T.LineDashedMaterial({ color: this.theme.arc, dashSize: .5, gapSize: .35 })); l.computeLineDistances(); g.add(l); this.arcs.push({ l, c, a: s, b: e, ids: [s.m.id, e.m.id] }); });
-    this.pair = null; this.scene.add(g); this.shown = null; this.dirty = true;
+    this.now?.color.copy(this.theme.arcOn); this.pair = null; this.scene.add(g); this.shown = null; this.dirty = true;
   }
   // Play an object's movement, or hold it at the start until the camera gets there
   arrive(s, wait) { if (this.calm.matches || !MOTION[s.m.id]) return; let v = this.moving.find(q => q.s === s); if (!v) this.moving.push(v = { s }); v.t = 0; v.wait = wait; pose(s.obj, s.m.id, 0); }
@@ -79,7 +83,7 @@ export class World {
     if (Math.abs(goal - this.dark) > .002) { this.dark += (goal - this.dark) * Math.min(1, dt * 4); this.dirty = true; } else if (this.dark !== goal) { this.dark = goal; this.dirty = true; }
     if (this.dark !== this.shown) { const d = this.shown = this.dark; this.scene.background.lerpColors(this.theme.bg, this.theme.night, d); this.scene.fog.color.copy(this.scene.background); this.redFlat.color.lerpColors(redDay, redNight, d); this.years.forEach(m => m.color.lerpColors(this.theme.year, this.theme.yearNight, d)); this.sky.intensity = .55 - .25 * d; this.sun.intensity = 2.6 - 1.7 * d; this.onDark?.(d > .4); }
   }
-  setTheme(light) { const t = this.theme = light ? LIGHT : DARK; shade(light); this.pillar.color.copy(t.pillar); this.floor.opacity = light ? .16 : .4; this.arcs?.forEach(a => a.l.material.color.copy(a.on ? t.arcOn : t.arc)); this.shown = null; this.dirty = true; }
+  setTheme(light) { const t = this.theme = light ? LIGHT : DARK; shade(light); this.pillar.color.copy(t.pillar); this.now?.color.copy(t.arcOn); this.floor.opacity = light ? .16 : .4; this.arcs?.forEach(a => a.l.material.color.copy(a.on ? t.arcOn : t.arc)); this.shown = null; this.dirty = true; }
   go(i, jump) { const s = this.plan.stops[i]; if (!s) return; const again = this.at === s && !jump; this.at = s; if (!again) { this.low.stop(); this.settle(); this.pending = s.m.id === LOW && !this.still; if (!this.still && !this.pending) this.arrive(s, true); } this.goal = s.x; this.zoomGoal = 0; if (jump || this.calm.matches) { this.pos = s.x; this.zoom = 0; this.y = null; } this.pair = this.arcs.find(a => a.ids.includes(s.m.id)) || null; this.arcs.forEach(a => { const on = a.ids.includes(s.m.id); a.on = on; a.l.material.color.copy(on ? this.theme.arcOn : this.theme.arc); a.l.material.dashSize = on ? .7 : .35; }); this.dirty = true; }
   overview(jump) { this.at = null; this.pending = false; this.low.stop(); this.settle(); this.zoomGoal = 1; this.goal = 0; this.pair = null; this.resetView(); this.setInset(0, 0); if (jump || this.calm.matches) { this.zoom = 1; this.pos = 0; } this.dirty = true; }
   // The ride: Musk travels the whole line without stopping, slower where there is something to read.
@@ -113,12 +117,12 @@ export class World {
   turnBy(yaw, pitch) { const g = this.viewGoal, v = this.view; g.yaw += yaw; g.pitch = Math.max(-.35, Math.min(1.25, g.pitch + pitch)); v.yaw = g.yaw; v.pitch = g.pitch; this.moved(); }
   resetView() { const v = this.view; v.yaw = Math.atan2(Math.sin(v.yaw), Math.cos(v.yaw)); this.viewGoal = { z: 1, yaw: 0, pitch: 0 }; this.moved(); }
   // far enough back to hold the idea and the day it went live
-  showPair() { if (!this.pair) return; this.fit = this.fitPair(); this.viewGoal = { z: this.fit * 1.02, yaw: 0, pitch: 0 }; this.moved(); }
+  showPair() { if (!this.pair) return; this.fit = this.fitPair(); this.viewGoal = { z: Math.max(1.4, this.fit * 1.02), yaw: 0, pitch: 0 }; this.moved(); }
   fitPair() { const { a, b } = this.pair, w = b.x - a.x, t = Math.tan(Math.PI / 12), free = 1 - Math.abs(this.insetGoal[0]) * 2 / Math.max(1, this.canvas.clientWidth); return Math.max((w * 1.22 + 9) / (2 * t * this.cam.aspect * Math.max(.4, free)), (this.peak() + 7) / (2 * t)) / 19.5; }
   peak() { const { a, b } = this.pair; return Math.max(a.y, b.y) + 4 + (b.x - a.x) * .075 - Math.min(a.y, b.y); }
   moved() { if (this.calm.matches) this.view = { ...this.viewGoal }; this.dirty = true; const g = this.viewGoal; this.onView?.(Math.abs(g.z - 1) > .02 || Math.abs(g.yaw) > .01 || Math.abs(g.pitch) > .01); }
   // where the arc from idea to launch falls on the screen, once there is room to see it
-  arcOnScreen() { if (!this.pair || this.ride || this.zoom > .2 || this.view.z < Math.min(1.5, this.fit * .6)) return null; const w = this.canvas.clientWidth, h = this.canvas.clientHeight, v = new T.Vector3(); return this.pair.c.getPoints(60).map(p => { v.copy(p).project(this.cam); return v.z > 1 ? null : [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; }); }
+  arcOnScreen() { if (!this.pair || this.ride || this.zoom > .2 || this.view.z < Math.max(1.2, Math.min(1.5, this.fit * .6))) return null; const w = this.canvas.clientWidth, h = this.canvas.clientHeight, v = new T.Vector3(); return this.pair.c.getPoints(60).map(p => { v.copy(p).project(this.cam); return v.z > 1 ? null : [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; }); }
   // room taken by the full story, so the object stays in the free part of the view
   setInset(x, y) { this.insetGoal = [x, y]; if (this.calm.matches) this.inset = [x, y]; this.dirty = true; }
   size() { const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setPixelRatio(Math.min(devicePixelRatio, 2)); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.dirty = true; }

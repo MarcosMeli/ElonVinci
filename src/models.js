@@ -7,6 +7,10 @@ export const mats = { ink: toon(0x5c5c5c), mid: toon(0x8c8c8c), pale: toon(0xf2f
 // a palette per kind: main body, detail, accent
 const LIVE = { a: mats.ink, b: mats.pale, c: mats.red, d: mats.mid }, FAIL = { a: mats.pale, b: mats.ink, c: mats.black, d: mats.mid };
 
+// planned milestones are see-through until they happen
+const ghost = o => toon(0xffffff, { transparent: true, opacity: o }), GHOST = { a: ghost(.42), b: ghost(.3), c: ghost(.55), d: ghost(.36) };
+mats.plan = ghost(.4);
+
 const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); return o; };
 const box = (w, h, d, m, x, y, z) => mesh(new T.BoxGeometry(w, h, d), m, x, y, z);
 const cyl = (r, h, m, x, y, z, r2 = r, n = 28) => mesh(new T.CylinderGeometry(r2, r, h, n), m, x, y, z);
@@ -61,7 +65,29 @@ const bubble = P => grp(slab('M30 26H170C180 26 186 32 186 42V130C186 140 180 14
 const cross = P => grp(tag('x1', rot(box(.95, 4.7, .7, P.a, 0, 2.05, 0), 0, 0, .66)), tag('x2', rot(box(.34, 4.7, .55, P.b, 0, 2.05, 0), 0, 0, -.66)));
 const tunnel = P => rot(grp(tag('cut', at(grp(mesh(new T.TorusGeometry(1.75, .24, 14, 48), P.a), [0, 1, 2, 3, 4, 5, 6, 7].map(i => box(.22, .22, .2, P.d, Math.cos(i * Math.PI / 4) * 1.75, Math.sin(i * Math.PI / 4) * 1.75, .22))), 0, 1.95, .75)), tag('tube', at(mesh(new T.CylinderGeometry(1.75, 1.75, 2.6, 48, 1, true), new T.MeshToonMaterial({ color: 0x8c8c8c, gradientMap: ramp, side: T.DoubleSide })), 0, 1.95, -.55).rotateX(Math.PI / 2)), tag('road', box(2.7, .12, 2.7, P.b, 0, .82, -.45)), tag('car', at(rot(auto(P, 'sedan'), 0, -Math.PI / 2), 0, .88, .1, .42))), 0, -.55);
 
+const camera = P => grp(rod([0, 0, 0], [0, 1.3, 0], .13, P.d), cyl(.7, .14, P.d, 0, .07), tag('eye', at(grp(box(2.3, 1.7, 1.5, P.a, 0, 0, 0), rot(cyl(.72, .5, P.d, 0, 0, .95), Math.PI / 2), rot(cyl(.56, .54, P.b, 0, 0, .95), Math.PI / 2), rot(cyl(.34, .58, P.a, 0, 0, .95), Math.PI / 2), ball(.13, P.c, .85, .58, .76), box(1.5, .16, 1.2, P.d, 0, .93, 0)), 0, 2.15)));
+const wheel = P => rot(grp(tag('turn', at(grp(mesh(new T.TorusGeometry(1.55, .17, 16, 56), P.a), rod([-1.5, 0, 0], [1.5, 0, 0], .15, P.d), rod([0, 0, 0], [0, -1.5, 0], .15, P.d), rot(cyl(.48, .3, P.b), Math.PI / 2), rot(cyl(.17, .36, P.c), Math.PI / 2)), 0, 2, 0)), cyl(.55, .3, P.d, 0, .15)), 0, .2);
+const chip = P => rot(at(grp(box(3.3, .22, 3.3, P.a, 0, 0, 0), [-1, 1].map((s, i) => tag('die' + i, grp(box(1.05, .2, 1.7, P.b, s * .72, .2, 0), box(.5, .06, .5, P.c, s * .72, .33, 0)))), Array.from({ length: 7 }, (_, i) => { const u = (i - 3) * .42; return [-1, 1].map(s => [box(.16, .1, .4, P.d, u, 0, s * 1.78), box(.4, .1, .16, P.d, s * 1.78, 0, u)]); })), 0, 1.75), 1.05);
+const hall = P => grp(box(4.5, .14, 2.9, P.d, 0, .07), [0, 1, 2].flatMap(z => [0, 1, 2, 3].map(x => tag('k' + (z * 4 + x), at(grp(box(.82, 1.9, .55, P.a, 0, .95), [0, 1, 2, 3].map(k => [box(.6, .16, .05, P.d, 0, .4 + k * .4, .29), box(.09, .09, .05, (x + k + z) % 3 ? P.b : P.c, .2, .4 + k * .4, .32)])), (x - 1.5) * 1.06, .14 + (2 - z) * .42, (z - 1) * .92)))), box(4.5, .56, .8, P.d, 0, .28, 0), box(4.5, .98, .8, P.d, 0, .49, -.92));
+const view = P => grp(box(4.3, 2.8, .16, P.a, 0, 2, 0), box(4, 2.5, .06, P.b, 0, 2, .1), rod([0, 0, 0], [0, .7, 0], .14, P.d), cyl(.8, .12, P.d, 0, .06), at(slab('M70 190L92 90H108L130 190Z', .05, P.d, 0), 0, .78, .16), tag('mini', at(rot(auto(P, 'sedan'), .25, -Math.PI / 2 + Math.PI), 0, 1, .5, .34)), [[-1.4, 1.2, .42], [1.45, 1.35, .36], [-1.05, 2.25, .26], [1.1, 2.3, .24]].map(([x, y, s], i) => tag('tree' + i, at(grp(rod([0, 0, 0], [0, .5, 0], .1, P.d), mesh(new T.ConeGeometry(.55, 1.3, 14), P.a, 0, 1.05)), x, y, .32, s * 1.6))));
+// ground for the Moon and Mars, with craters
+const ground = (P, r = 2.6) => { const g = mesh(new T.SphereGeometry(r, 36, 12, 0, Math.PI * 2, 0, Math.PI / 2), P.b); g.scale.y = .22; return grp(g, [[-1.5, 1.1, .34], [1.6, .9, .26], [.3, 1.8, .22]].map(([x, z, q]) => { const h = Math.sqrt(Math.max(0, 1 - (x * x + z * z) / r / r)) * r * .22; return rot(at(mesh(new T.TorusGeometry(q, .06, 8, 24), P.d), x, h, z), Math.PI / 2 - .12); })); };
+const dome = (P, x, z, r, y = .45) => mesh(new T.SphereGeometry(r, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), P.c, x, y, z);
+const moonship = (P, x, y, z, s) => at(grp(ship(P), legs(P, 4, .34, .5, .75)), x, y, z, s);
+const astronaut = P => grp(ball(.42, P.a, 0, 2.35, 0), ball(.32, P.b, 0, 2.35, .16), mesh(new T.CapsuleGeometry(.4, .6, 6, 18), P.a, 0, 1.5), box(.7, .95, .34, P.d, 0, 1.6, -.42), [-1, 1].map(s => [rod([s * .16, 1.1, 0], [s * .24, .12, 0], .18, P.a), box(.3, .16, .46, P.d, s * .24, .08, .06)]), rod([-.36, 1.8, 0], [-.7, 1.15, .15], .14, P.a), rod([.36, 1.8, 0], [.95, 1.95, .15], .14, P.a));
+
 export const MODELS = {
+  'tesla-chip': P => grp(chip(P)), 'camera-only': P => grp(camera(P)), fsd: P => grp(wheel(P)), colossus: P => grp(hall(P)), 'reality-view': P => grp(view(P)),
+  // planned
+  'future-fsd': P => grp(auto(P, 'sedan'), rot(at(grp(mesh(new T.TorusGeometry(.62, .08, 12, 40), P.c), rod([-.6, 0, 0], [.6, 0, 0], .07, P.c), rod([0, 0, 0], [0, -.6, 0], .07, P.c)), 0, 3.1), 0, .3)),
+  'future-terafab': P => grp(slab('M10 190V120L46 96V120L82 96V120L118 96V120H190V190Z', 2.4, P.a, 0), [1.15, 1.7].map(x => cyl(.17, 3.3, P.d, x, 1.65, -.6)), rot(at(grp(box(1, .14, 1, P.b, 0, 0, 0), box(.5, .1, .5, P.c, 0, .1, 0)), .35, .8, 1.3), Math.PI / 2)),
+  'future-starmind': P => at(grp(box(1, 1.7, 1, P.a, 0, 0, 0), [0, 1, 2].map(k => box(.76, .24, .06, P.c, 0, -.5 + k * .5, .52)), [-1, 1].map(s => [rod([0, 0, 0], [s * .9, 0, 0], .06, P.d), [0, 1, 2].map(i => box(.66, 2.5, .06, i % 2 ? P.b : P.d, s * (1.2 + i * .7), 0))]), rod([0, 0, 0], [0, 1.5, 0], .05, P.d), box(1.5, .06, 1, P.b, 0, 1.5)), 0, 2.3, 0, .86).rotateZ(.16),
+  'future-moon-landing': P => grp(ground(P), moonship(P, 0, .55, 0, 1.45)),
+  'future-optimus': P => grp([[-1.2, -.5], [0, .2], [1.2, -.5]].map(([x, z]) => at(MODELS.optimus(P), x, 0, z, .72))),
+  'future-roadster': P => grp(MODELS['flying-car'](P)),
+  'future-artemis': P => grp(ground(P), at(astronaut(P), -.35, .52, .2, .95), rod([.62, .5, .35], [.62, 3.5, .35], .05, P.d), box(1.15, .7, .05, P.c, 1.2, 3.1, .35)),
+  'future-mars': P => grp(ground(P), moonship(P, -1.1, .42, -.3, 1.15), moonship(P, .15, .5, -.7, 1), dome(P, 1.15, .35, .72, .3), rod([-.1, .5, 1.1], [.9, .5, .6], .16, P.d)),
+  'future-moon-city': P => grp(ground(P, 2.9), dome(P, -1.25, .5, .85), dome(P, .45, .2, 1.15), dome(P, 1.75, .5, .55, .35), dome(P, -.25, 1.6, .5, .4), rod([-1.2, .62, .6], [1.7, .62, .5], .17, P.d), rod([-.25, .55, 1.5], [.4, .6, .3], .14, P.d), moonship(P, -.75, .5, -1.4, 1.15), rod([1.3, .5, -1], [1.3, 2.6, -1], .06, P.d), rot(lathe([[.001, 0], [.4, .1], [.55, .3]], P.b).translateX(1.3).translateY(2.6).translateZ(-1), 0, 0, -.5)),
   spacex: P => grp(ball(1.55, P.c, 0, 1.5, 0, 32), [[.5, 2.5, 1.12, .3], [-.75, 1.7, 1.2, .24], [.35, .9, 1.38, .2]].map(([x, y, z, r]) => { const o = cyl(r, .1, P.a, x, y, z); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(x, y - 1.5, z).normalize()); return o; }), tag('rk', at(falcon1(P), 0, 2.98, 0, .42)), rot(at(grp(tag('ring', grp(mesh(new T.TorusGeometry(2.05, .035, 8, 64), P.a), ball(.12, P.a, 2.05, 0, 0)))), 0, 1.5), 1.25, .3)),
   tesla: P => auto(P, 'sport'),
   falcon: P => grp(tag('rk', grp(falcon1(P), burn(.2, 1.5)))),
@@ -113,19 +139,21 @@ export function rider() {
 
 // ink outline drawn by a slightly inflated shell seen from the inside
 const hull = new T.ShaderMaterial({ uniforms: { ink: { value: new T.Color(0x0d0d0d) } }, side: T.BackSide, vertexShader: 'void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*.028;gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 ink;void main(){gl_FragColor=vec4(ink,1.);\n#include <colorspace_fragment>\n}' });
+// hides the inside of a see-through object, so it reads as one clean shape
+const solid = new T.MeshBasicMaterial({ colorWrite: false, transparent: true }), plan = new T.LineBasicMaterial({ color: 0x3d3d3d, transparent: true, opacity: .5 });
 const line = new T.LineBasicMaterial({ color: 0x3d3d3d }), blank = new T.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
 // the window that broke at the 2019 unveiling: a small star of lines
 const crack = () => { const v = []; for (let i = 0; i < 9; i++) { const a = i * .7 + .2, r = .15 + (i * 7 % 5) * .035, q = [Math.cos(a) * r * .5, Math.sin(a) * r * .45, 0], e = [Math.cos(a + .25) * r * 1.5, Math.sin(a + .25) * r * .85, 0]; v.push([[0, 0, 0], q], [q, e]); } return at(grp(v.map(([p, q]) => rod(p, q, .012, mats.black))), .1, 1.73, .98, 1.25); };
 // shades that must stand out from the background, for a light or a dark page
 export function shade(light) {
   mats.ink.color.set(light ? 0x5c5c5c : 0x8f8f8f); mats.mid.color.set(light ? 0x8c8c8c : 0xb4b4b4); mats.black.color.set(light ? 0x191919 : 0x454545); mats.line.color.set(light ? 0x191919 : 0xd6d6d6);
-  line.color.set(light ? 0x3d3d3d : 0xc4c4c4); blank.color.set(light ? 0xffffff : 0x333333); hull.uniforms.ink.value.set(light ? 0x0d0d0d : 0xe6e6e6);
+  line.color.set(light ? 0x3d3d3d : 0xc4c4c4); plan.color.set(light ? 0x3d3d3d : 0xe0e0e0); [[GHOST.a, 0x5c5c5c, 0xc8c8c8], [GHOST.b, 0xa8a8a8, 0xf2f2f2], [GHOST.c, 0x2a2a2a, 0xffffff], [GHOST.d, 0x7c7c7c, 0xdcdcdc], [mats.plan, 0x191919, 0xd6d6d6]].forEach(([m, a, b]) => m.color.set(light ? a : b)); blank.color.set(light ? 0xffffff : 0x333333); hull.uniforms.ink.value.set(light ? 0x0d0d0d : 0xe6e6e6);
 }
 export function build(m) {
-  const P = m.kind === 'failure' ? FAIL : LIVE, g = (MODELS[m.kind === 'idea' ? m.relatedTo : m.id] || MODELS[m.relatedTo])(P);
+  const P = m.kind === 'failure' ? FAIL : m.kind === 'future' ? GHOST : LIVE, g = (MODELS[m.kind === 'idea' ? m.relatedTo : m.id] || MODELS[m.relatedTo])(P);
   const solids = []; g.traverse(o => o.isMesh && solids.push(o));
   // an idea is only a drawing: white faces and ink edges
-  solids.forEach(o => { if (m.kind === 'idea') { o.material = blank; o.add(new T.LineSegments(new T.EdgesGeometry(o.geometry, 32), line), new T.Mesh(o.geometry, hull)); } else { o.castShadow = o.material !== mats.glass; o.receiveShadow = true; } });
+  solids.forEach(o => { if (m.kind === 'future') { const s = new T.Mesh(o.geometry, solid), e = new T.LineSegments(new T.EdgesGeometry(o.geometry, 32), plan); s.renderOrder = 1; o.renderOrder = 2; e.renderOrder = 3; o.add(s, e); } else if (m.kind === 'idea') { o.material = blank; o.add(new T.LineSegments(new T.EdgesGeometry(o.geometry, 32), line), new T.Mesh(o.geometry, hull)); } else { o.castShadow = o.material !== mats.glass; o.receiveShadow = true; } });
   if (m.id === 'idea-cybertruck') g.add(tag('ball', ball(.16, mats.black, .9, .16, 1.45)), tag('crack', crack()));
   const out = new T.Group(); g.name = 'all'; g.rotation.y += -.42; out.add(g); out.scale.setScalar([.62, .72, .86, 1][m.imp]); return out;
 }

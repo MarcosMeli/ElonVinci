@@ -452,6 +452,30 @@
     "area": "Space"
   },
   {
+    "id": "idea-fsd",
+    "date": "2016-10-19",
+    "name": "Cars that drive themselves",
+    "summary": "Tesla says every new car now has the hardware to drive itself.",
+    "what": "It began selling Full Self-Driving as an option, and expected full autonomy by the end of 2017.",
+    "status": "A test version, for a few drivers, in October 2020. The driver still has to watch the road today.",
+    "relatedTo": "fsd",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "NBC News: all Teslas now have self-driving hardware",
+        "https://www.nbcnews.com/business/autos/all-tesla-vehicles-being-produced-now-have-self-driving-hardware-n669441",
+        "press"
+      ],
+      [
+        "Wikipedia: Tesla Autopilot",
+        "https://en.wikipedia.org/wiki/Tesla_Autopilot",
+        "reference"
+      ]
+    ],
+    "area": "Transport"
+  },
+  {
     "id": "idea-solar-roof",
     "date": "2016-10-28",
     "name": "Roof tiles that make power",
@@ -596,6 +620,105 @@
     "area": "Transport"
   },
   {
+    "id": "idea-tesla-chip",
+    "date": "2017-12-07",
+    "name": "A chip of its own",
+    "summary": "Musk confirms that Tesla is designing its own AI chip.",
+    "what": "He said it at an evening event for AI researchers. Chip designer Jim Keller was leading the work.",
+    "status": "The chip, built into new Model S and Model X cars in March 2019",
+    "relatedTo": "tesla-chip",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "The Register: Musk admits Tesla is building its own AI chips",
+        "https://www.theregister.com/2017/12/08/elon_musk_finally_admits_tesla_is_building_its_own_custom_ai_chips/",
+        "press"
+      ]
+    ],
+    "area": "AI"
+  },
+  {
+    "id": "tesla-chip",
+    "date": "2019-03",
+    "name": "Tesla's own AI chip",
+    "summary": "Tesla stops buying its self-driving computer and makes its own.",
+    "what": "Each computer holds two identical systems, so one can catch an error in the other. Samsung makes the chip in Texas. Tesla presented it on 22 April 2019, when it was already in new cars.",
+    "benefit": "A computer made for one job uses less power, about 100 watts here. That leaves more of the battery for driving.",
+    "statusLabel": "In every new Tesla",
+    "status": "Cars now carry the later AI4 version. The next one, AI5, had its design sent to the factory in April 2026.",
+    "next": "Musk expects AI5 inside Optimus around April 2027. Cars would get it later.",
+    "caveat": "Musk called it the best chip in the world. Nvidia said Tesla's comparison was inaccurate. AI5 was first promised for cars in 2025, and owners of the 2019 computer have been told it cannot drive without supervision.",
+    "ideaId": "idea-tesla-chip",
+    "dateMeaning": "Built into new Model S and X cars",
+    "imp": 2,
+    "kind": "milestone",
+    "src": [
+      [
+        "TechCrunch: Tesla shows its own chip",
+        "https://techcrunch.com/2019/04/22/tesla-vaunts-creation-of-the-best-chip-in-the-world-for-self-driving/",
+        "press"
+      ],
+      [
+        "News Cubby: the 2019 chip and where AI5 stands",
+        "https://www.newscubby.com/briefings/tesla-ai5-chip-musk-best-chip-claim-november-28-2026",
+        "press"
+      ],
+      [
+        "The Register: Musk admits Tesla is building its own AI chips",
+        "https://www.theregister.com/2017/12/08/elon_musk_finally_admits_tesla_is_building_its_own_custom_ai_chips/",
+        "press"
+      ],
+      [
+        "Electrek: unsupervised FSD moves to the second quarter of 2027",
+        "https://electrek.co/2026/10/21/tesla-unsupervised-fsd-q2-2027-robotaxi-fleet/",
+        "press"
+      ]
+    ],
+    "area": "AI",
+    "keyDates": [
+      [
+        "2017-12-07",
+        "Musk confirms the project"
+      ],
+      [
+        "2019-03",
+        "In new Model S and X cars"
+      ],
+      [
+        "2019-04-22",
+        "Presented to investors"
+      ],
+      [
+        "2026-04-15",
+        "AI5 design sent to the factory"
+      ],
+      [
+        "2027-04",
+        "AI5 in Optimus, as planned"
+      ]
+    ]
+  },
+  {
+    "id": "idea-camera-only",
+    "date": "2019-04-22",
+    "name": "No lidar, only cameras",
+    "summary": "Musk says self-driving cars do not need lidar.",
+    "what": "Lidar measures distance with laser light, and most rivals used it. Musk called the sensors expensive and unnecessary. People drive with their eyes, so he bet that cameras and AI would be enough.",
+    "status": "Cars that steer and brake with cameras alone, from May 2021",
+    "relatedTo": "camera-only",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "TechCrunch: anyone relying on lidar is doomed",
+        "https://techcrunch.com/2019/04/22/anyone-relying-on-lidar-is-doomed-elon-musk-says/",
+        "press"
+      ]
+    ],
+    "area": "Transport"
+  },
+  {
     "id": "idea-cybertruck",
     "date": "2019-11-21",
     "name": "A steel pickup",
@@ -651,6 +774,71 @@
       ]
     ],
     "area": "Space"
+  },
+  {
+    "id": "fsd",
+    "date": "2020-10-20",
+    "name": "Full Self-Driving",
+    "summary": "Tesla software that steers, brakes and turns on city streets, with a driver watching.",
+    "what": "The first test version went to a small group of owners. It was renamed Full Self-Driving (Supervised) in 2024, because the driver stays responsible.",
+    "benefit": "It could take over tiring driving and one day help people who cannot drive. Safety gains still need independent evidence.",
+    "statusLabel": "Driver must watch",
+    "status": "Sold only by subscription since February 2026. Version 15 began reaching customers in November 2026, on cars with the newer AI4 computer.",
+    "next": "Tesla targets the second quarter of 2027 for customer cars that drive with nobody watching, only inside its robotaxi zones.",
+    "caveat": "Full autonomy was expected by the end of 2017. In 2023 Tesla recalled 362,758 cars over how the test version drove, and the US safety regulator has confirmed two deaths in crashes that involved FSD.",
+    "ideaId": "idea-fsd",
+    "dateMeaning": "First test version for owners",
+    "imp": 2,
+    "kind": "milestone",
+    "src": [
+      [
+        "Engadget: the beta reaches some drivers",
+        "https://engadget.com/tesla-full-self-driving-beta-october-20-171500591.html",
+        "press"
+      ],
+      [
+        "Wikipedia: Tesla Autopilot",
+        "https://en.wikipedia.org/wiki/Tesla_Autopilot",
+        "reference"
+      ],
+      [
+        "Frunklab: FSD v15 starts rolling out",
+        "https://www.frunklab.com/news/tesla-fsd-v15-rollout-reality-view",
+        "press"
+      ],
+      [
+        "Electrek: unsupervised FSD moves to the second quarter of 2027",
+        "https://electrek.co/2026/10/21/tesla-unsupervised-fsd-q2-2027-robotaxi-fleet/",
+        "press"
+      ]
+    ],
+    "area": "Transport",
+    "keyDates": [
+      [
+        "2016-10-19",
+        "Promised for every new car"
+      ],
+      [
+        "2020-10-20",
+        "First test version"
+      ],
+      [
+        "2023-02",
+        "Recall of 362,758 cars"
+      ],
+      [
+        "2024-04",
+        "Renamed Supervised"
+      ],
+      [
+        "2026-02",
+        "Subscription only"
+      ],
+      [
+        "2026-11-21",
+        "Version 15 begins rolling out"
+      ]
+    ]
   },
   {
     "id": "starlink",
@@ -721,6 +909,60 @@
       ]
     ],
     "area": "Space"
+  },
+  {
+    "id": "camera-only",
+    "date": "2021-05-25",
+    "name": "Cameras only",
+    "summary": "Tesla removes the radar from new Model 3 and Model Y cars.",
+    "what": "From then on, cameras alone measured distance and speed. Tesla calls it Tesla Vision. The short-range ultrasonic sensors went later.",
+    "benefit": "Fewer sensors make a car cheaper to build. Nobody outside Tesla has shown that it is safer.",
+    "statusLabel": "In all new Teslas",
+    "status": "Teslas made after 2022 have no radar or ultrasonic sensors, and none of them uses lidar to drive.",
+    "next": "Tesla is trying to reach driving without supervision with cameras alone.",
+    "caveat": "When the radar went, Tesla warned that some features would be limited for a while. The debate is still open: many competitors keep lidar.",
+    "ideaId": "idea-camera-only",
+    "relatedTo": "fsd",
+    "dateMeaning": "New cars built without radar",
+    "imp": 1,
+    "kind": "milestone",
+    "src": [
+      [
+        "CNBC: Tesla ditches radar",
+        "https://www.cnbc.com/2021/05/25/tesla-ditching-radar-for-autopilot-in-model-3-model-y.html",
+        "press"
+      ],
+      [
+        "Electrek: Tesla warns of limitations at first",
+        "https://electrek.co/2021/05/25/tesla-vision-without-radar-warns-limitations-first/",
+        "press"
+      ],
+      [
+        "TechCrunch: anyone relying on lidar is doomed",
+        "https://techcrunch.com/2019/04/22/anyone-relying-on-lidar-is-doomed-elon-musk-says/",
+        "press"
+      ],
+      [
+        "Wikipedia: Tesla Autopilot",
+        "https://en.wikipedia.org/wiki/Tesla_Autopilot",
+        "reference"
+      ]
+    ],
+    "area": "Transport",
+    "keyDates": [
+      [
+        "2019-04-22",
+        "Musk rejects lidar"
+      ],
+      [
+        "2021-05-25",
+        "Radar removed"
+      ],
+      [
+        "2022-10",
+        "Ultrasonic sensors begin to go"
+      ]
+    ]
   },
   {
     "id": "boring",
@@ -1139,6 +1381,96 @@
     "area": "Health"
   },
   {
+    "id": "idea-colossus",
+    "date": "2024-06-05",
+    "name": "A giant computer in Memphis",
+    "summary": "xAI picks a former appliance factory for its supercomputer.",
+    "what": "The plan was announced with the city's chamber of commerce. The building had been an Electrolux plant.",
+    "status": "The first part was running 47 days later",
+    "relatedTo": "colossus",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "Bloomberg: xAI to build a supercomputer in Memphis",
+        "https://www.bloomberg.com/news/articles/2024-06-05/elon-musk-s-xai-plans-to-develop-new-supercomputer-in-memphis",
+        "press"
+      ],
+      [
+        "Wikipedia: Colossus",
+        "https://en.wikipedia.org/wiki/Colossus_(supercomputer)",
+        "reference"
+      ]
+    ],
+    "area": "AI"
+  },
+  {
+    "id": "colossus",
+    "date": "2024-07-22",
+    "name": "Colossus",
+    "summary": "A supercomputer in Memphis that trains the Grok models.",
+    "what": "Its first 100,000 Nvidia chips were installed in 122 days. A second site, Colossus 2, opened nearby around January 2026.",
+    "benefit": "It lets one more lab compete with the largest AI companies. The direct benefit for the people who live nearby is disputed.",
+    "statusLabel": "Running and growing",
+    "status": "Colossus 2 used 440,000 newer Nvidia chips in late September 2026. Since May 2026, another AI company, Anthropic, has rented almost all of the first site.",
+    "next": "Musk planned 660,000 more chips by the end of 2026. No confirmation that they are all running was found.",
+    "caveat": "The NAACP sued in April 2026 over pollution from the gas plant that powers it. The US Justice Department asked for the case to be dismissed. Temporary turbines must go by July 2027.",
+    "ideaId": "idea-colossus",
+    "relatedTo": "xai",
+    "dateMeaning": "First training run begins",
+    "imp": 2,
+    "kind": "milestone",
+    "src": [
+      [
+        "Data Center Dynamics: the Memphis cluster goes live",
+        "https://www.datacenterdynamics.com/en/news/xais-memphis-supercluster-has-gone-live-with-up-to-100000-nvidia-h100-gpus",
+        "press"
+      ],
+      [
+        "Wikipedia: Colossus",
+        "https://en.wikipedia.org/wiki/Colossus_(supercomputer)",
+        "reference"
+      ],
+      [
+        "Invezz: Colossus 2 could double its chips",
+        "https://invezz.com/news/2026/09/25/elon-musk-says-xais-colossus-2-could-more-than-double-nvidia-chip-count-by-year-end/",
+        "press"
+      ],
+      [
+        "Bloomberg: xAI to build a supercomputer in Memphis",
+        "https://www.bloomberg.com/news/articles/2024-06-05/elon-musk-s-xai-plans-to-develop-new-supercomputer-in-memphis",
+        "press"
+      ]
+    ],
+    "area": "AI",
+    "keyDates": [
+      [
+        "2024-06-05",
+        "Announced"
+      ],
+      [
+        "2024-07-22",
+        "Goes live"
+      ],
+      [
+        "2026-01",
+        "Colossus 2 comes online"
+      ],
+      [
+        "2026-04",
+        "Pollution lawsuit"
+      ],
+      [
+        "2026-05",
+        "Anthropic rents the first site"
+      ],
+      [
+        "2027-07",
+        "Temporary turbines must be gone"
+      ]
+    ]
+  },
+  {
     "id": "idea-cybercab",
     "date": "2024-10-10",
     "name": "A taxi with no wheel",
@@ -1519,6 +1851,54 @@
     "area": "Transport"
   },
   {
+    "id": "reality-view",
+    "date": "2026-11-21",
+    "name": "Reality View",
+    "summary": "The screen now shows a live scene that the car’s own AI draws.",
+    "what": "It looks like a video filmed from above the car. One AI model draws it from what the cameras pick up, and adds the route the car plans to take. It arrived with FSD version 15.",
+    "benefit": "A driver can see what the car plans to do next, and may notice sooner when it is wrong.",
+    "statusLabel": "Rolling out",
+    "status": "The 2026 holiday update began bringing it to more cars with the AI4 computer in North America on 14 December 2026.",
+    "next": "Tesla is still fixing early problems, such as wrong paint colours and about half a second of delay.",
+    "caveat": "The scene is generated, so details such as trees and buildings can look right without matching the street. It is a picture made by the AI, not proof of what it understood.",
+    "relatedTo": "fsd",
+    "dateMeaning": "First group of customers",
+    "imp": 1,
+    "kind": "milestone",
+    "src": [
+      [
+        "Frunklab: FSD v15 starts rolling out",
+        "https://www.frunklab.com/news/tesla-fsd-v15-rollout-reality-view",
+        "press"
+      ],
+      [
+        "Basenor: what Reality View actually does",
+        "https://www.basenor.com/blogs/news/tesla-fsd-v15-reality-view-what-the-rendering-actually-does",
+        "press"
+      ],
+      [
+        "Tesla Oracle: the holiday update",
+        "https://www.teslaoracle.com/2026/12/14/tesla-starts-the-rollout-of-the-2026-holiday-update-with-fsd-v15-1-1-to-hw4-ai4-cars-first-impressions-release-notes/",
+        "press"
+      ]
+    ],
+    "area": "Transport",
+    "keyDates": [
+      [
+        "2026-11-21",
+        "First customers"
+      ],
+      [
+        "2026-12-14",
+        "Holiday update begins"
+      ],
+      [
+        "2026-12-22",
+        "One model now draws the whole scene"
+      ]
+    ]
+  },
+  {
     "id": "double-catch",
     "date": "2026-12-22",
     "name": "Both Starship stages caught",
@@ -1541,6 +1921,238 @@
       [
         "Teslarati: first double catch",
         "https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/",
+        "press"
+      ]
+    ],
+    "area": "Space"
+  },
+  {
+    "id": "future-fsd",
+    "date": "2027-05",
+    "dateText": "Second quarter of 2027",
+    "name": "Your Tesla drives with nobody watching",
+    "summary": "Owners could lend their cars to the robotaxi fleet.",
+    "what": "Tesla gave this target in October 2026. In December, Musk said it would work worldwide in 2027 if governments allow it.",
+    "benefit": "People who cannot drive could travel alone, and a parked car could earn money.",
+    "status": "Only Tesla’s own taxis run without supervision, in small zones.",
+    "next": "Approval from regulators, and proof that it is safe enough.",
+    "caveat": "Musk had promised it for the end of 2025, and then for the end of 2026.",
+    "relatedTo": "fsd",
+    "imp": 2,
+    "kind": "future",
+    "src": [
+      [
+        "Electrek: unsupervised FSD moves to the second quarter of 2027",
+        "https://electrek.co/2026/10/21/tesla-unsupervised-fsd-q2-2027-robotaxi-fleet/",
+        "press"
+      ],
+      [
+        "Paul Tan: Musk sees unsupervised FSD worldwide in 2027",
+        "https://paultan.org/2026/12/06/musk-sees-unsupervised-tesla-fsd-worldwide-in-2027-china-rollout-starts-eu-may-vote-dec-15/",
+        "press"
+      ]
+    ],
+    "area": "Transport"
+  },
+  {
+    "id": "future-terafab",
+    "date": "2027-06",
+    "dateText": "Around June 2027",
+    "name": "Terafab makes its first chip",
+    "summary": "A chip factory shared by Tesla and SpaceX, in Texas.",
+    "what": "The first small plant is next to Tesla’s Texas factory. Machines would go in during the first half of 2027, and volume production is targeted for late 2028. Intel has joined the project.",
+    "benefit": "More factories could ease the shortage of AI chips.",
+    "status": "Tesla has said the first result would be a test chip.",
+    "next": "Installing the machines, then making chips that work.",
+    "caveat": "Tesla has never run a chip factory, which is among the hardest things to build.",
+    "relatedTo": "tesla-chip",
+    "imp": 2,
+    "kind": "future",
+    "src": [
+      [
+        "Drive Tesla: the Terafab timeline",
+        "https://driveteslacanada.ca/news/tesla-terafab-timeline-shareholder-meeting/",
+        "press"
+      ],
+      [
+        "Wikipedia: Terafab",
+        "https://en.wikipedia.org/wiki/Terafab",
+        "reference"
+      ]
+    ],
+    "area": "AI"
+  },
+  {
+    "id": "future-starmind",
+    "date": "2027-08",
+    "dateText": "Third quarter of 2027",
+    "name": "AI computers in orbit",
+    "summary": "SpaceX plans to launch the first Starmind satellites.",
+    "what": "They would run AI on sunlight. The US regulator approved up to one million of them in November 2026.",
+    "benefit": "SpaceX argues that solar power in orbit could run AI without loading power grids on the ground.",
+    "status": "Approved in the United States. None has been launched.",
+    "next": "A working satellite, and Starship flights often enough to carry them.",
+    "caveat": "The American Astronomical Society is gravely concerned about the night sky. The permit requires the first satellites by November 2033.",
+    "relatedTo": "starlink",
+    "imp": 2,
+    "kind": "future",
+    "src": [
+      [
+        "Spaceflight Now: Starmind is approved",
+        "https://spaceflightnow.com/2026/11/26/fcc-green-lights-spacexs-plan-to-launch-1-million-starmind-data-center-satellites/",
+        "press"
+      ]
+    ],
+    "area": "Space"
+  },
+  {
+    "id": "future-moon-landing",
+    "date": "2027-11",
+    "dateText": "By the end of 2027",
+    "name": "Starship lands on the Moon, with no crew",
+    "summary": "A test landing that NASA needs before it sends people.",
+    "what": "The launch is targeted for around September or October 2027.",
+    "benefit": "It would show whether a large ship can bring people and cargo to the Moon.",
+    "status": "Starship has reached orbit, but has not refuelled in space.",
+    "next": "Moving fuel between two ships in orbit, which nobody has done at this scale.",
+    "caveat": "An earlier target, reported for March 2027, has already moved.",
+    "relatedTo": "starship",
+    "imp": 2,
+    "kind": "future",
+    "src": [
+      [
+        "Space.com: NASA's lunar lander timelines",
+        "https://www.space.com/space-exploration/artemis/when-will-spacex-and-blue-origin-fly-to-the-moon-nasa-reveals-lunar-lander-timelines-and-an-artemis-iii-update",
+        "press"
+      ],
+      [
+        "Fox Business: a city on the Moon before Mars",
+        "https://www.foxbusiness.com/technology/musk-says-spacex-shifting-focus-self-growing-city-moon-before-mars-push",
+        "press"
+      ]
+    ],
+    "area": "Space"
+  },
+  {
+    "id": "future-optimus",
+    "date": "2027-12",
+    "dateText": "Around the end of 2027",
+    "name": "Optimus goes to work elsewhere",
+    "summary": "The first robots for customers outside Tesla.",
+    "what": "Tesla wants to start with industrial work that is dangerous, repetitive or never stops.",
+    "benefit": "Robots could take over dangerous or repetitive work.",
+    "status": "Early production has begun in Fremont, for use inside Tesla.",
+    "next": "Better AI and hands, and a design that is reliable enough to stop changing.",
+    "caveat": "In 2024, Musk said other companies might get it in 2026.",
+    "relatedTo": "optimus",
+    "imp": 2,
+    "kind": "future",
+    "src": [
+      [
+        "Electrek: Optimus deliveries in late 2027",
+        "https://electrek.co/2026/10/22/tesla-optimus-delivery-late-2027-hands-ai-problems/",
+        "press"
+      ]
+    ],
+    "area": "AI"
+  },
+  {
+    "id": "future-roadster",
+    "date": "2028",
+    "dateText": "2028",
+    "name": "The flying Roadster is built",
+    "summary": "Production of the car that Tesla showed in October 2026.",
+    "what": "Tesla is showing a prototype in California until 4 January 2027.",
+    "benefit": "Mostly a showpiece. The benefit to most people is small.",
+    "status": "A prototype exists. No customer has one.",
+    "next": "Rules for a road car with thrusters, and a production line.",
+    "caveat": "It was first promised for 2020.",
+    "relatedTo": "flying-car",
+    "imp": 1,
+    "kind": "future",
+    "src": [
+      [
+        "NBC Bay Area: on display ahead of 2028 production",
+        "https://nbcbayarea.com/news/local/tesla-roadster-san-jose-santana-row-display-2028-production/4194689",
+        "press"
+      ]
+    ],
+    "area": "Transport"
+  },
+  {
+    "id": "future-artemis",
+    "date": "2028",
+    "dateText": "2028",
+    "name": "Astronauts return to the Moon",
+    "summary": "NASA’s Artemis IV would land people for the first time since 1972.",
+    "what": "Starship is one of two landers in the running. The other comes from Blue Origin.",
+    "benefit": "New science from the surface, and practice for longer trips.",
+    "status": "NASA expects to choose the lander around early 2028.",
+    "next": "A successful landing without crew.",
+    "caveat": "If NASA picks Blue Origin, this will not be a Musk milestone.",
+    "relatedTo": "starship",
+    "imp": 2,
+    "kind": "future",
+    "src": [
+      [
+        "Space.com: NASA's lunar lander timelines",
+        "https://www.space.com/space-exploration/artemis/when-will-spacex-and-blue-origin-fly-to-the-moon-nasa-reveals-lunar-lander-timelines-and-an-artemis-iii-update",
+        "press"
+      ]
+    ],
+    "area": "Space"
+  },
+  {
+    "id": "future-mars",
+    "date": "2031",
+    "dateText": "About 2031 to 2033",
+    "name": "Work begins on a Mars city",
+    "summary": "Musk’s oldest goal for SpaceX, now after the Moon.",
+    "what": "In February 2026 he said SpaceX would start in about five to seven years.",
+    "benefit": "Musk argues that people on two planets are safer than on one.",
+    "status": "No Starship has flown to Mars.",
+    "next": "Landing on Mars, refuelling there, and keeping people alive.",
+    "caveat": "In 2024 he said the first ships would leave in 2026 and the first people in 2028. No ship has left.",
+    "relatedTo": "starship",
+    "imp": 2,
+    "kind": "future",
+    "src": [
+      [
+        "Fox Business: a city on the Moon before Mars",
+        "https://www.foxbusiness.com/technology/musk-says-spacex-shifting-focus-self-growing-city-moon-before-mars-push",
+        "press"
+      ],
+      [
+        "SpaceNexus: every dated Mars promise",
+        "https://spacenexus.us/promises/starship-mars",
+        "press"
+      ]
+    ],
+    "area": "Space"
+  },
+  {
+    "id": "future-moon-city",
+    "date": "2035",
+    "dateText": "Before 2036",
+    "name": "A city on the Moon",
+    "summary": "Musk says a city that grows by itself could take less than ten years.",
+    "what": "He made the claim in February 2026, when SpaceX put the Moon ahead of Mars.",
+    "benefit": "A base could support science and test how to live away from Earth.",
+    "status": "Nothing has been built.",
+    "next": "Regular landings, power through two weeks of night, and air and water made there.",
+    "caveat": "Musk’s space dates have often slipped by years.",
+    "relatedTo": "starship",
+    "imp": 2,
+    "kind": "future",
+    "src": [
+      [
+        "Fox Business: a city on the Moon before Mars",
+        "https://www.foxbusiness.com/technology/musk-says-spacex-shifting-focus-self-growing-city-moon-before-mars-push",
+        "press"
+      ],
+      [
+        "SpaceNexus: every dated Mars promise",
+        "https://spacenexus.us/promises/starship-mars",
         "press"
       ]
     ],

@@ -1,6 +1,6 @@
 # Rise and fall
 
-Elon Musk's milestones and failures as one 3D line, from 2002 to today. Built with Three.js and Vite.
+Elon Musk's milestones and failures as one 3D line, from 2002 to today, and what is planned next. Built with Three.js and Vite.
 
 Live page: https://marcosmeli.github.io/ElonVinci/
 
@@ -23,7 +23,7 @@ The page is dark unless the device asks for light. Page colours are at the top o
 
 ## Where things are
 
-- `src/milestones.json`: every entry, with dates, text, importance (`imp`: 3 defining, 2 major, 1 minor, 0 idea) and sources
+- `src/milestones.json`: every entry, with dates, text, importance (`imp`: 3 defining, 2 major, 1 minor, 0 idea) and sources. `kind` is `milestone`, `failure`, `idea` or `future` (planned, drawn see-through, with `dateText` for the stated date)
 - `src/leonardo.json`: the Leonardo and Musk comparison on the landing page
 - `src/models.js`: one simple 3D object per entry, and Musk on his Starship
 - `src/world.js`: the line, the falls, the camera and the ride

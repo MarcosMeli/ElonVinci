@@ -11,6 +11,11 @@ const pop = ($, n, q) => $(n).scale.multiplyScalar(Math.max(.001, q));
 const flame = ($, on) => { $('flame').visible = on > .02; $('flame').scale.y *= Math.max(.01, on); };
 
 export const MOTION = {
+  'tesla-chip': [2.4, ($, t) => { [0, 1].forEach(i => { const q = bounce(cl(t, .2 + i * .7, .9 + i * .7)), o = $('die' + i); o.position.y += 2.6 * (1 - q); pop($, 'die' + i, t > .2 + i * .7 ? 1 : 0); }); }],
+  fsd: [3.6, ($, t) => { $('turn').rotation.z += 1.9 * Math.sin(cl(t, .2, 3.6) * Math.PI * 2) * (1 - .35 * cl(t, .2, 3.6)); }],
+  'camera-only': [3.4, ($, t) => { $('eye').rotation.y += .75 * Math.sin(cl(t, .2, 3.4) * Math.PI * 2); }],
+  colossus: [3, ($, t) => { for (let i = 0; i < 12; i++) $('k' + i).scale.y *= Math.max(.01, out(cl(t, i * .17, i * .17 + .8))); }],
+  'reality-view': [2.8, ($, t) => { $('mini').position.y -= .5 * (1 - out(cl(t, .1, 1.6))); pop($, 'mini', out(cl(t, .1, .8))); [0, 1, 2, 3].forEach(i => pop($, 'tree' + i, bounce(cl(t, .7 + i * .35, 1.4 + i * .35)))); }],
   spacex: [2.8, ($, t) => { $('ring').rotation.z += (1 - out(cl(t, 0, 2.8))) * 9; const q = out(cl(t, .5, 1.9)); $('rk').position.y += -1.2 * (1 - q); pop($, 'rk', q); }],
   tesla: drive(-3),
   falcon: [4.2, ($, t) => { const up = inn(cl(t, .7, 2.7)), next = out(cl(t, 3.1, 4.1)), o = $('rk'); if (t < 2.9) { o.position.y += up * 14; o.position.x += wave(t, 0, .9, 8) * .05; flame($, cl(t, .3, .7) * (.2 + .8 * up)); } else { flame($, 0); pop($, 'rk', next); } }],
