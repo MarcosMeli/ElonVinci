@@ -3,6 +3,8 @@ import { build, mats, rider, RED } from './models.js';
 import { MOTION, pose } from './motion.js';
 import { Scene2008 } from './scene2008.js';
 
+// How fast the journey travels. Object movements and the 2008 scene keep their own timing.
+const PACE = 1 / 3;
 const LOW = 'brink-2008', white = new T.Color(0xffffff), night = new T.Color(0x1c1c1c), redDay = new T.Color(RED), redNight = new T.Color(0x8f0020), yearDay = new T.Color(0xe6e6e6), yearNight = new T.Color(0x343434);
 
 export const time = m => { const [y, mo = 7, d = 15] = m.date.split('-').map(Number); return y + (mo - 1) / 12 + d / 365; };
@@ -84,12 +86,12 @@ export class World {
   flyRide(dt) {
     const r = this.ride, S = this.plan.stops, step = dt * r.speed;
     if (this.zoom > .02 && !this.calm.matches) return;
-    if (this.calm.matches) { r.hold -= step; if (r.hold <= 0) { if (r.at >= S.length - 1) { r.paused = true; return r.onEnd(); } r.at++; this.pos = S[r.at].x; r.hold = 3.6; r.onStop(r.at); } }
+    if (this.calm.matches) { r.hold -= step; if (r.hold <= 0) { if (r.at >= S.length - 1) { r.paused = true; return r.onEnd(); } r.at++; this.pos = S[r.at].x; r.hold = 3.6 / PACE; r.onStop(r.at); } }
     else {
       const near = S.reduce((a, s) => Math.abs(s.x - this.pos) < Math.abs(a.x - this.pos) ? s : a), k = ease(Math.min(1, Math.abs(near.x - this.pos) / 3.4)), slow = near.m.kind === 'idea' ? 3.4 : near.m.imp === 3 ? 1.75 : 2.3;
       const low = S.find(s => s.m.id === LOW), heavy = low && !r.done2008 && this.pos > low.x - 9 && this.pos < low.x + 1.6;
       if (heavy && this.pos > low.x + 1.45) { if (!this.low.on) this.play2008(); return; } // hold here while 2008 plays out
-      this.pos += (slow + (10 - slow) * k) * step * (heavy ? .5 : 1); if (heavy) this.pos = Math.min(this.pos, low.x + 1.5);
+      this.pos += (slow + (10 - slow) * k) * step * PACE; if (heavy) this.pos = Math.min(this.pos, low.x + 1.5);
       const i = S.findLastIndex(s => s.x - 3 <= this.pos); if (i > r.at) { r.at = i; r.onStop(i); }
       if (this.pos > S.at(-1).x + 3) { r.paused = true; r.onEnd(); }
     }
