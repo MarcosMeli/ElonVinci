@@ -1,0 +1,1040 @@
+[
+  {
+    "id": "spacex",
+    "date": "2002-03-14",
+    "name": "SpaceX",
+    "summary": "A private company sets out to make rockets cheap enough to reach Mars.",
+    "what": "Elon Musk founded SpaceX in El Segundo, California. It builds the Falcon rockets, the Dragon capsule, the Starlink network and Starship.",
+    "benefit": "Cheaper, more frequent access to orbit. It ended a nine-year gap in US crew launches and made reusing rockets routine.",
+    "statusLabel": "Operating",
+    "status": "Public since 12 June 2026 (Nasdaq: SPCX), after pricing at $135 a share. It absorbed xAI in February 2026.",
+    "next": "Human lunar lander for NASA's Artemis programme, larger Starlink satellites, and space-based data centres, which are still at an early regulatory stage.",
+    "caveat": "Reports of the money raised in the IPO differ, from the $75 billion target to about $86 billion.",
+    "dateMeaning": "Company founded",
+    "imp": 3,
+    "kind": "milestone",
+    "src": [
+      [
+        "Wikipedia: SpaceX",
+        "https://en.wikipedia.org/wiki/SpaceX"
+      ],
+      [
+        "Wikipedia: Initial public offering of SpaceX",
+        "https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX"
+      ],
+      [
+        "Nasdaq: SpaceX listing",
+        "https://www.nasdaq.com/newsroom/spacex-makes-history-raising-85-billion-through-nasdaq-listing"
+      ]
+    ]
+  },
+  {
+    "id": "tesla",
+    "date": "2003-07-01",
+    "name": "Tesla",
+    "summary": "An electric car start-up that Musk funded in 2004 and has run since 2008.",
+    "what": "Martin Eberhard and Marc Tarpenning incorporated Tesla. Musk led the first funding round in February 2004, became chairman, and took over as CEO in October 2008.",
+    "benefit": "It showed that electric cars could be desirable and sold at scale, which helped push the wider industry away from petrol.",
+    "statusLabel": "Operating",
+    "status": "Delivered 486,532 vehicles in the third quarter of 2026, about 2% fewer than a year earlier.",
+    "next": "Tesla is moving its emphasis from selling cars to driverless rides and humanoid robots.",
+    "caveat": "Musk is often called the founder. He joined about seven months after the company was incorporated.",
+    "dateMeaning": "Company founded",
+    "imp": 3,
+    "kind": "milestone",
+    "src": [
+      [
+        "Wikipedia: History of Tesla, Inc.",
+        "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc."
+      ],
+      [
+        "Yahoo Finance: Q3 2026 deliveries",
+        "https://finance.yahoo.com/markets/stocks/articles/tesla-posts-486-532-q3-105000042.html"
+      ]
+    ]
+  },
+  {
+    "id": "falcon1-failures",
+    "date": "2006-03-24",
+    "endDate": "2008-08-03",
+    "name": "Three Falcon 1 rockets lost",
+    "summary": "The first three SpaceX launches all failed.",
+    "what": "A fuel leak and fire ended the first flight in under a minute. The second shut down early. On the third, the two stages collided.",
+    "status": "The fourth flight, on 28 September 2008, reached orbit.",
+    "relatedTo": "falcon",
+    "imp": 3,
+    "kind": "failure",
+    "src": [
+      [
+        "Wikipedia: Falcon 1",
+        "https://en.wikipedia.org/wiki/Falcon_1"
+      ]
+    ]
+  },
+  {
+    "id": "brink-2008",
+    "date": "2008-08-03",
+    "endDate": "2008-12-24",
+    "name": "SpaceX and Tesla nearly go bankrupt",
+    "summary": "Both companies were almost out of money in the same year.",
+    "what": "Three rockets had failed, Tesla was losing heavily, and most of Musk's roughly $180 million from PayPal was spent. SpaceX's fourth launch worked on 28 September. NASA's cargo contract came on 23 December, and Tesla's investors put in more money on 24 December.",
+    "status": "Both companies survived.",
+    "relatedTo": "spacex",
+    "quote": {
+      "text": "A fourth failure would have been absolutely game over. Done.",
+      "by": "Elon Musk, 60 Minutes"
+    },
+    "imp": 3,
+    "kind": "failure",
+    "src": [
+      [
+        "Space.com: Musk on 2008, his worst year",
+        "https://www.space.com/25355-elon-musk-60-minutes-interview.html"
+      ],
+      [
+        "Wikipedia: SpaceX",
+        "https://en.wikipedia.org/wiki/SpaceX"
+      ],
+      [
+        "Wikipedia: History of Tesla, Inc.",
+        "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc."
+      ]
+    ]
+  },
+  {
+    "id": "falcon",
+    "date": "2008-09-28",
+    "name": "Falcon rockets",
+    "summary": "From three failures in a row to the most reused orbital rocket in the world.",
+    "what": "Falcon 1 first flew in 2006 and reached orbit on its fourth try in 2008. Falcon 9 followed in 2010 and began landing its boosters in 2015.",
+    "benefit": "Landing and reflying boosters made launches frequent. Falcon 9 carries astronauts, science missions, weather and communications satellites.",
+    "statusLabel": "Operating",
+    "status": "Falcon 9 had flown 711 times by 11 December 2026, with 708 successes. One booster has flown 37 times.",
+    "next": "It remains the workhorse while SpaceX shifts engineers to Starship. No retirement date was found.",
+    "caveat": "Falcon 1 first flew on 24 March 2006 and failed. This record starts at the first success.",
+    "dateMeaning": "First rocket to reach orbit",
+    "imp": 3,
+    "kind": "milestone",
+    "src": [
+      [
+        "Wikipedia: Falcon 1",
+        "https://en.wikipedia.org/wiki/Falcon_1"
+      ],
+      [
+        "Wikipedia: Falcon 9",
+        "https://en.wikipedia.org/wiki/Falcon_9"
+      ],
+      [
+        "Space.com: Falcon 9 pad explosion",
+        "https://www.space.com/33945-spacex-investigating-rocket-explosion-elon-musk.html"
+      ]
+    ]
+  },
+  {
+    "id": "supercharger",
+    "date": "2012-09-24",
+    "name": "Superchargers",
+    "summary": "A fast-charging network built to make long electric trips practical.",
+    "what": "Tesla opened with six stations in California, at almost 100 kW each.",
+    "benefit": "It removes one of the main barriers to electric cars. Its connector became an industry standard (SAE J3400), and many sites now serve other brands.",
+    "statusLabel": "Operating",
+    "status": "Over 85,000 stalls at more than 9,000 sites, announced on 2 October 2026.",
+    "next": "Rolling out V4 stations, rated up to 500 kW. The latest 5,000 stalls took about six months.",
+    "caveat": "Tesla reportedly laid off the whole Supercharger team in April 2024, then kept expanding at a slower pace.",
+    "dateMeaning": "First stations open",
+    "imp": 2,
+    "kind": "milestone",
+    "src": [
+      [
+        "Tesla press release, 2012",
+        "https://ir.tesla.com/press-release/tesla-motors-launches-revolutionary-supercharger-enabling"
+      ],
+      [
+        "EV Charging Stations: 85,000 stalls",
+        "https://evchargingstations.com/chargingnews/85000-tesla-superchargers/"
+      ],
+      [
+        "Wikipedia: Tesla Supercharger",
+        "https://en.wikipedia.org/wiki/Tesla_Supercharger"
+      ]
+    ]
+  },
+  {
+    "id": "idea-starlink",
+    "date": "2015-01-16",
+    "name": "Internet from space",
+    "summary": "Musk announces a plan for about 4,000 satellites.",
+    "what": "He promised first service within about five years. This is one of the few targets here that was nearly met.",
+    "status": "Public beta opens",
+    "relatedTo": "starlink",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "Space.com: satellite plan",
+        "https://www.space.com/28305-spacex-satellite-internet-seattle.html"
+      ]
+    ]
+  },
+  {
+    "id": "crs7",
+    "date": "2015-06-28",
+    "name": "A cargo rocket breaks up in flight",
+    "summary": "A Falcon 9 carrying space station supplies was lost about three minutes after launch.",
+    "what": "SpaceX blamed a faulty steel strut in the upper stage, and began testing every one.",
+    "status": "Falcon 9 returned that December, and landed a booster for the first time.",
+    "relatedTo": "falcon",
+    "imp": 2,
+    "kind": "failure",
+    "src": [
+      [
+        "Space.com: Falcon 9 pad explosion",
+        "https://www.space.com/33945-spacex-investigating-rocket-explosion-elon-musk.html"
+      ],
+      [
+        "Wikipedia: Falcon 9",
+        "https://en.wikipedia.org/wiki/Falcon_9"
+      ]
+    ]
+  },
+  {
+    "id": "openai",
+    "date": "2015-12-11",
+    "name": "OpenAI",
+    "summary": "Co-founded as a non-profit to make AI benefit everyone. Musk left in 2018.",
+    "what": "Musk and Sam Altman were the first co-chairs. Musk left the board in February 2018. OpenAI later released ChatGPT without him.",
+    "benefit": "It brought capable AI assistants to the general public. The founding aim was to benefit humanity as a whole, free from the need for financial return.",
+    "statusLabel": "Operating, without Musk",
+    "status": "A public benefit corporation since October 2025, valued at $852 billion in its 2026 funding round.",
+    "next": "Altman said in September 2026 that its stock market listing had been delayed until 2027.",
+    "caveat": "Musk's exact contribution is disputed: OpenAI says under $45 million. He now runs a competitor, and lost his lawsuit against OpenAI in May 2026.",
+    "dateMeaning": "Organisation announced",
+    "imp": 3,
+    "kind": "milestone",
+    "src": [
+      [
+        "OpenAI: founding announcement",
+        "https://openai.com/index/introducing-openai/"
+      ],
+      [
+        "Wikipedia: OpenAI",
+        "https://en.wikipedia.org/wiki/OpenAI"
+      ],
+      [
+        "Wikipedia: Musk v. Altman",
+        "https://en.wikipedia.org/wiki/Musk_v._Altman"
+      ]
+    ]
+  },
+  {
+    "id": "landing",
+    "date": "2015-12-21",
+    "name": "Falcon 9 lands",
+    "imp": 3,
+    "kind": "milestone",
+    "summary": "A booster comes back from an orbital launch and lands standing up.",
+    "what": "It happened six months after the same type of rocket broke up in flight.",
+    "benefit": "A rocket that can fly again costs far less per launch than one that is thrown away.",
+    "status": "Falcon 9 had flown 711 times by 11 December 2026, with 708 successes. One booster has flown 37 times.",
+    "statusLabel": "Routine",
+    "next": "Starship is meant to do the same with both of its stages.",
+    "dateMeaning": "First landing of an orbital booster",
+    "relatedTo": "falcon",
+    "src": [
+      [
+        "Wikipedia: Falcon 9",
+        "https://en.wikipedia.org/wiki/Falcon_9"
+      ]
+    ]
+  },
+  {
+    "id": "idea-neuralink",
+    "date": "2016-06-21",
+    "name": "A brain link",
+    "summary": "Neuralink is founded to connect brains and computers.",
+    "what": "The company became publicly known in March 2017.",
+    "status": "First person implanted, in a trial",
+    "relatedTo": "neuralink",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "Wikipedia: Neuralink",
+        "https://en.wikipedia.org/wiki/Neuralink"
+      ]
+    ]
+  },
+  {
+    "id": "amos6",
+    "date": "2016-09-01",
+    "name": "A rocket explodes on the launch pad",
+    "summary": "A Falcon 9 and its satellite were destroyed during fuelling for a test.",
+    "what": "It happened two days before the planned launch. Nobody was hurt.",
+    "status": "It was the second Falcon 9 loss in about 14 months. By December 2026 the rocket had 708 successes in 711 flights.",
+    "relatedTo": "falcon",
+    "imp": 2,
+    "kind": "failure",
+    "src": [
+      [
+        "Space.com: Falcon 9 pad explosion",
+        "https://www.space.com/33945-spacex-investigating-rocket-explosion-elon-musk.html"
+      ],
+      [
+        "Wikipedia: Falcon 9",
+        "https://en.wikipedia.org/wiki/Falcon_9"
+      ]
+    ]
+  },
+  {
+    "id": "idea-starship",
+    "date": "2016-09-27",
+    "name": "A ship to Mars",
+    "summary": "Musk presents the Interplanetary Transport System in Mexico.",
+    "what": "A 400-foot reusable rocket would carry at least 100 people to Mars at a time. The design later became Starship.",
+    "status": "First time in orbit, with working satellites",
+    "relatedTo": "starship",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "Space.com: Mars ship unveiled",
+        "https://www.space.com/34210-elon-musk-unveils-spacex-mars-colony-ship.html"
+      ]
+    ]
+  },
+  {
+    "id": "idea-solar-roof",
+    "date": "2016-10-28",
+    "name": "Roof tiles that make power",
+    "summary": "Tesla shows glass solar tiles at Universal Studios.",
+    "what": "They were meant to cost less than a normal roof plus the electricity it would save.",
+    "status": "First homes fitted, belonging to Tesla employees",
+    "relatedTo": "solar-roof",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "CNBC: Solar Roof unveiled",
+        "https://www.cnbc.com/2016/10/28/with-teslas-solar-roof-youll-never-have-to-know-these-houses-are-solar-powered.html"
+      ]
+    ]
+  },
+  {
+    "id": "idea-boring",
+    "date": "2016-12-17",
+    "name": "Tunnels under traffic",
+    "summary": "Musk tweets that traffic is driving him nuts.",
+    "what": "He wrote that he would build a tunnel boring machine and just start digging.",
+    "status": "Las Vegas loop carries passengers",
+    "relatedTo": "boring",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "Fortune: Musk's traffic tweets",
+        "https://fortune.com/2016/12/18/elon-musk-traffic-boring/"
+      ]
+    ]
+  },
+  {
+    "id": "production-hell",
+    "date": "2017-07-07",
+    "endDate": "2019",
+    "name": "Tesla comes close to collapse over the Model 3",
+    "summary": "Battery and robot problems held back the car meant to make Tesla mainstream.",
+    "what": "Tesla delivered only 220 Model 3s in October 2017. Its target of 5,000 a week kept slipping while cash ran down.",
+    "status": "Tesla sold about 140,000 Model 3s in 2018, and survived.",
+    "relatedTo": "tesla",
+    "quote": {
+      "text": "Closest we got was about a month.",
+      "by": "Elon Musk, on how near Tesla came to bankruptcy"
+    },
+    "imp": 3,
+    "kind": "failure",
+    "src": [
+      [
+        "CNBC: Tesla about a month from bankruptcy",
+        "https://www.cnbc.com/amp/2020/11/03/musk-tesla-was-about-a-month-from-bankruptcy-during-model-3-ramp.html"
+      ],
+      [
+        "Axios: Tesla within single-digit weeks of death",
+        "https://www.axios.com/2018/11/26/elon-musk-tesla-death-bleeding-cash"
+      ],
+      [
+        "Wikipedia: History of Tesla, Inc.",
+        "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc."
+      ]
+    ]
+  },
+  {
+    "id": "solar-roof",
+    "date": "2017-08",
+    "name": "Tesla Solar Roof",
+    "summary": "Roof tiles that make electricity. Discontinued after ten years.",
+    "what": "Glass tiles that looked like ordinary slate or terracotta, shown alongside the Powerwall 2 home battery.",
+    "benefit": "The idea was clean power without visible panels. The lasting benefit came more from home batteries and ordinary panels.",
+    "statusLabel": "Discontinued",
+    "status": "Electrek reported on 20 August 2026 that Tesla had dropped the product. About 3,000 US systems were installed in seven years.",
+    "next": "Tesla continues with conventional solar panels, Powerwall and Megapack.",
+    "caveat": "The first roofs went to Tesla employees. By August 2018 only a few installations had been reported. The reason given for ending it, that it was not financially viable, comes from unnamed sources.",
+    "ideaId": "idea-solar-roof",
+    "dateMeaning": "First homes fitted, belonging to Tesla employees",
+    "imp": 1,
+    "kind": "milestone",
+    "src": [
+      [
+        "CNBC: Solar Roof unveiled",
+        "https://www.cnbc.com/2016/10/28/with-teslas-solar-roof-youll-never-have-to-know-these-houses-are-solar-powered.html"
+      ],
+      [
+        "Electrek: Tesla discontinues Solar Roof",
+        "https://electrek.co/2026/08/20/tesla-discontinues-solar-roof-panels-only/"
+      ],
+      [
+        "Electrek: first Solar Roofs installed",
+        "https://electrek.co/2017/08/02/tesla-solar-roof-installation/"
+      ]
+    ]
+  },
+  {
+    "id": "idea-flying-car",
+    "date": "2017-11-16",
+    "name": "A new Roadster",
+    "summary": "Tesla unveils a prototype and promises it for 2020.",
+    "what": "It was announced from $200,000. The 2020 date passed, and Musk now says production will start in 2028.",
+    "status": "First public jump, by a prototype",
+    "relatedTo": "flying-car",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "Electrek: new Roadster unveiled",
+        "https://electrek.co/2026/10/15/tesla-unveils-cyberfied-new-roadster-kickflip/"
+      ],
+      [
+        "TechCrunch: Roadster unveiled, 2017",
+        "https://techcrunch.com/2017/11/16/tesla-unveils-the-new-roadster/?ncid=rss"
+      ]
+    ]
+  },
+  {
+    "id": "idea-cybertruck",
+    "date": "2019-11-21",
+    "name": "A steel pickup",
+    "summary": "The Cybertruck is unveiled, and its windows break on stage.",
+    "what": "Tesla promised it for 2021 at $39,900. It arrived two years late, from $60,990.",
+    "status": "First customer deliveries",
+    "relatedTo": "cybertruck",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "NPR: deliveries begin after delay",
+        "https://www.npr.org/2023/11/30/1216083781/tesla-cybertruck-release-musk"
+      ],
+      [
+        "Forbes: Cybertruck production to wind down",
+        "https://www.forbes.com/sites/siladityaray/2026/11/06/musk-says-tesla-will-wind-down-cybertruck-production-next-year/"
+      ]
+    ]
+  },
+  {
+    "id": "crew-dragon",
+    "date": "2020-05-30",
+    "name": "Crew Dragon",
+    "summary": "The first commercial spacecraft to carry NASA astronauts to orbit.",
+    "what": "Demo-2 took Bob Behnken and Doug Hurley to the International Space Station on a Falcon 9.",
+    "benefit": "It gave the United States its own crew transport again, for the first time since the Shuttle retired in 2011.",
+    "statusLabel": "Operating",
+    "status": "Still NASA's regular ride to the station, plus private flights. At least 20 crewed missions had launched by February 2026.",
+    "next": "Crew flights continue into 2027, including a private Axiom mission. A Dragon-based vehicle is due to guide the station out of orbit in 2030.",
+    "dateMeaning": "First crew launched",
+    "imp": 2,
+    "kind": "milestone",
+    "src": [
+      [
+        "NASA: historic test flight",
+        "https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-in-historic-test-flight-of-spacex-crew-dragon/"
+      ],
+      [
+        "Wikipedia: SpaceX Dragon 2",
+        "https://en.wikipedia.org/wiki/SpaceX_Dragon_2"
+      ]
+    ]
+  },
+  {
+    "id": "starlink",
+    "date": "2020-10-26",
+    "name": "Starlink",
+    "summary": "Internet from thousands of low-orbit satellites.",
+    "what": "The first 60 satellites launched together on one Falcon 9. Customers connect with a small dish.",
+    "benefit": "It connects remote communities and disaster zones. It served Washington's Hoh Tribe, Tonga after its 2022 eruption, and Ukraine after networks were destroyed.",
+    "statusLabel": "Operating",
+    "status": "13.6 million customers, reported in December 2026.",
+    "next": "Starship has begun launching the larger V3 satellites. A mobile phone service is planned, subject to US approval.",
+    "caveat": "It puts critical communications in one company's hands. A software fault in July 2025 cut service on several continents for over an hour.",
+    "ideaId": "idea-starlink",
+    "dateMeaning": "Public beta opens",
+    "imp": 3,
+    "kind": "milestone",
+    "src": [
+      [
+        "Space.com: first 60 satellites",
+        "https://www.space.com/spacex-launches-60-starlink-internet-satellites.html"
+      ],
+      [
+        "Smithsonian: how Starlink changes connectivity",
+        "https://www.smithsonianmag.com/science-nature/how-is-starlink-changing-connectivity-180980735/"
+      ],
+      [
+        "Advanced Television: 13.6m customers",
+        "https://www.advanced-television.com/2026/12/03/starlink-reports-13-6m-customers/"
+      ],
+      [
+        "The National: outages",
+        "https://www.thenationalnews.com/future/space/2025/08/21/starlink-power-cuts-reveal-vulnerabilities-of-space-based-internet-systems"
+      ],
+      [
+        "CNBC: Starlink public beta",
+        "https://www.cnbc.com/amp/2020/10/27/spacex-starlink-service-priced-at-99-a-month-public-beta-test-begins.html"
+      ]
+    ]
+  },
+  {
+    "id": "boring",
+    "date": "2021-06",
+    "name": "The Boring Company",
+    "summary": "Small, cheap tunnels that carry cars under city traffic.",
+    "what": "Musk floated the idea in December 2016. The company's main working system carries passengers in Teslas under Las Vegas.",
+    "benefit": "If tunnelling becomes much cheaper, cities could add transport without taking surface land. That is not yet proven at scale.",
+    "statusLabel": "Operating, small scale",
+    "status": "The company says Vegas Loop has carried over 4 million passengers through 14 stations.",
+    "next": "Nashville's airport link was about 29% dug in November 2026, on pace for early 2028. Dubai's first phase is projected for 2027.",
+    "caveat": "Projects in Chicago, Los Angeles and Fort Lauderdale were dropped. Regulators have cited environmental and worker safety violations.",
+    "ideaId": "idea-boring",
+    "dateMeaning": "Las Vegas loop carries passengers",
+    "imp": 1,
+    "kind": "milestone",
+    "src": [
+      [
+        "The Boring Company: projects",
+        "https://www.boringcompany.com/projects"
+      ],
+      [
+        "Yahoo News: Nashville tunnel progress",
+        "https://www.yahoo.com/news/us/articles/music-city-loop-tunnels-stretching-000241832.html"
+      ],
+      [
+        "Wikipedia: The Boring Company",
+        "https://en.wikipedia.org/wiki/The_Boring_Company"
+      ],
+      [
+        "Wikipedia: Vegas Loop",
+        "https://en.wikipedia.org/wiki/Vegas_Loop"
+      ]
+    ]
+  },
+  {
+    "id": "idea-optimus",
+    "date": "2021-08-19",
+    "name": "A humanoid robot",
+    "summary": "Musk announces a robot for dull and dangerous work.",
+    "what": "In 2022 he hoped for production-ready robots by 2023.",
+    "status": "Early production reported",
+    "relatedTo": "optimus",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "Wikipedia: Optimus (robot)",
+        "https://en.wikipedia.org/wiki/Optimus_(robot)"
+      ]
+    ]
+  },
+  {
+    "id": "x",
+    "date": "2022-10-27",
+    "name": "X (formerly Twitter)",
+    "summary": "Musk buys Twitter for $44 billion and renames it X.",
+    "what": "He took control on 27 October 2022, cut most of the staff, and announced the new name in July 2023.",
+    "benefit": "A global public square for news and debate. Community Notes lets users add context to posts.",
+    "statusLabel": "Operating",
+    "status": "Part of SpaceX, after merging with xAI in March 2025 and SpaceX buying xAI in February 2026.",
+    "next": "Musk's stated aim is an 'everything app'. X now also distributes Grok.",
+    "caveat": "Researchers reported more hate speech after moderation was cut, and found that Community Notes missed misinformation. Its value fell sharply.",
+    "dateMeaning": "Musk takes over Twitter",
+    "imp": 2,
+    "kind": "milestone",
+    "src": [
+      [
+        "Axios: Musk completes takeover",
+        "https://www.axios.com/2022/10/28/elon-musk-twitter-ownership"
+      ],
+      [
+        "CBS News: now X.com",
+        "https://www.cbsnews.com/news/elon-musk-confirms-twitters-transformation-complete-its-now-x-com"
+      ],
+      [
+        "Wikipedia: Twitter under Elon Musk",
+        "https://en.wikipedia.org/wiki/Twitter_under_Elon_Musk"
+      ]
+    ]
+  },
+  {
+    "id": "xai",
+    "date": "2023-03-09",
+    "name": "XAI",
+    "summary": "Musk's own AI company, set up to compete with OpenAI.",
+    "what": "Founded in March 2023 and announced that July. It built the Colossus supercomputer in Memphis.",
+    "benefit": "More competition among leading AI labs, and an openly released early model (Grok-1).",
+    "statusLabel": "Merged into SpaceX",
+    "status": "Acquired by SpaceX on 2 February 2026, at a value of $250 billion. Renamed SpaceXAI in July 2026.",
+    "next": "Expanding Colossus toward one million GPUs, and building AI agents.",
+    "caveat": "Colossus has drawn a lawsuit over pollution from its gas turbines.",
+    "dateMeaning": "Company founded",
+    "imp": 2,
+    "kind": "milestone",
+    "src": [
+      [
+        "Wikipedia: xAI",
+        "https://en.wikipedia.org/wiki/XAI_(company)"
+      ]
+    ]
+  },
+  {
+    "id": "starship-first",
+    "date": "2023-04-20",
+    "name": "The first Starship destroys itself and its pad",
+    "summary": "Several engines failed, and the rocket was blown up after four minutes.",
+    "what": "The exhaust dug a crater under the launch mount and scattered debris across 385 acres.",
+    "status": "Three more flights in a row ended in failure in 2025 (Flights 7, 8 and 9). Starship reached orbit in September 2026.",
+    "relatedTo": "starship",
+    "imp": 2,
+    "kind": "failure",
+    "src": [
+      [
+        "Wikipedia: Starship flight test 1",
+        "https://en.wikipedia.org/wiki/Starship_flight_test_1"
+      ],
+      [
+        "Wikipedia: List of Starship launches",
+        "https://en.wikipedia.org/wiki/List_of_Starship_launches"
+      ]
+    ]
+  },
+  {
+    "id": "twitter-value",
+    "date": "2023-10",
+    "name": "Twitter loses most of its value",
+    "summary": "A year after the $44 billion purchase, its own staff share plan valued it at about $19 billion.",
+    "what": "Fidelity's estimate was down 79% by October 2024. Musk had cut the workforce from about 8,000 to under 1,500.",
+    "status": "By February 2025, financing at $44 billion was reportedly being discussed. X was then folded into xAI.",
+    "relatedTo": "x",
+    "imp": 2,
+    "kind": "failure",
+    "src": [
+      [
+        "Wikipedia: Twitter under Elon Musk",
+        "https://en.wikipedia.org/wiki/Twitter_under_Elon_Musk"
+      ]
+    ]
+  },
+  {
+    "id": "grok",
+    "date": "2023-11-04",
+    "name": "Grok",
+    "summary": "xAI's chatbot, built into X.",
+    "what": "Launched with live access to posts on X. The first model was released openly in March 2024.",
+    "benefit": "Another widely available AI assistant, linked to real-time information.",
+    "statusLabel": "Operating",
+    "status": "The latest version found is Grok 4.7, released on 21 September 2026.",
+    "next": "Grok 5 has no release date. Musk says versions 4.8 and 4.9 come first.",
+    "caveat": "It has produced antisemitic posts and sexualised deepfakes, which led to investigations and temporary blocks in some countries.",
+    "dateMeaning": "Chatbot released on X",
+    "imp": 1,
+    "kind": "milestone",
+    "src": [
+      [
+        "Wikipedia: Grok (chatbot)",
+        "https://en.wikipedia.org/wiki/Grok_(chatbot)"
+      ],
+      [
+        "Grok Mag: model release list",
+        "https://grokmag.com/grok-models/"
+      ],
+      [
+        "Al Jazeera: UK investigates Grok",
+        "https://www.aljazeera.com/news/2026/1/12/uk-to-investigate-elon-musks-grok-over-deeply-disturbing-deepfakes"
+      ]
+    ]
+  },
+  {
+    "id": "cybertruck",
+    "date": "2023-11-30",
+    "name": "Cybertruck",
+    "summary": "The angular steel pickup whose 'armor glass' broke on stage.",
+    "what": "Unveiled in 2019 at $39,900. First deliveries came in November 2023, about two years late, from $60,990.",
+    "benefit": "Limited: an electric option for pickup buyers. Its wider effect was mainly on design and manufacturing.",
+    "statusLabel": "Winding down",
+    "status": "US sales fell from an estimated 38,965 in 2024 to 11,586 in the first nine months of 2026.",
+    "next": "Musk said on 6 November 2026 that production will wind down around mid-2027 to make room for the Cybercab.",
+    "caveat": "Musk once forecast 250,000 to 500,000 sales a year. He did not say outright that production will end for good.",
+    "ideaId": "idea-cybertruck",
+    "dateMeaning": "First customer deliveries",
+    "imp": 1,
+    "kind": "milestone",
+    "src": [
+      [
+        "NPR: deliveries begin after delay",
+        "https://www.npr.org/2023/11/30/1216083781/tesla-cybertruck-release-musk"
+      ],
+      [
+        "Forbes: Cybertruck production to wind down",
+        "https://www.forbes.com/sites/siladityaray/2026/11/06/musk-says-tesla-will-wind-down-cybertruck-production-next-year/"
+      ],
+      [
+        "Wikipedia: Tesla Cybertruck",
+        "https://en.wikipedia.org/wiki/Tesla_Cybertruck"
+      ]
+    ]
+  },
+  {
+    "id": "neuralink",
+    "date": "2024-01-28",
+    "name": "Neuralink",
+    "summary": "A brain implant that lets paralysed people control devices by thought.",
+    "what": "Neuralink's coin-sized implant reads signals from the part of the brain that plans movement. The first person received one in January 2024.",
+    "benefit": "It can return independence to people with paralysis. Early trials also aim to restore speech, and a later device aims at sight.",
+    "statusLabel": "In clinical trials",
+    "status": "More than 30 people have an implant. The FDA approved a 20-person pivotal trial for people with ALS in November 2026.",
+    "next": "Neuralink plans to seek market approval after that trial. Its sight implant, Blindsight, awaits FDA permission for a first human.",
+    "caveat": "It is not an approved product. Counts of recipients come partly from outside trackers. Its animal testing has drawn complaints and federal scrutiny.",
+    "ideaId": "idea-neuralink",
+    "dateMeaning": "First person implanted, in a trial",
+    "imp": 2,
+    "kind": "milestone",
+    "src": [
+      [
+        "Neuralink: updates",
+        "https://neuralink.com/updates/"
+      ],
+      [
+        "SingularityHub: pivotal trial",
+        "https://singularityhub.com/2026/12/07/fda-approves-pivotal-clinical-trial-for-neuralinks-brain-computer-interface/"
+      ],
+      [
+        "PBS/AP: first human implant",
+        "https://www.pbs.org/newshour/science/elon-musk-says-the-first-human-has-received-an-implant-from-neuralink-but-details-are-scant"
+      ],
+      [
+        "Tesla North: Blindsight status",
+        "https://teslanorth.com/2026/12/22/neuralink-blindsight-first-human-implant-fda-musk/"
+      ],
+      [
+        "Wikipedia: Neuralink",
+        "https://en.wikipedia.org/wiki/Neuralink"
+      ]
+    ]
+  },
+  {
+    "id": "neuralink-threads",
+    "date": "2024-02",
+    "name": "The first brain implant partly comes loose",
+    "summary": "Weeks after surgery, some of the implant's threads pulled back from the brain.",
+    "what": "The first patient, Noland Arbaugh, had an implant that now picked up fewer signals.",
+    "status": "Software changes recovered much of the performance, and surgeons changed the procedure for the next patient.",
+    "relatedTo": "neuralink",
+    "imp": 2,
+    "kind": "failure",
+    "src": [
+      [
+        "NBC News: Neuralink threads retract",
+        "https://www.nbcnews.com/science/science-news/implant-elon-musks-neuralink-suffers-setback-threads-retract-patients-rcna151443"
+      ],
+      [
+        "Wikipedia: Neuralink",
+        "https://en.wikipedia.org/wiki/Neuralink"
+      ]
+    ]
+  },
+  {
+    "id": "idea-cybercab",
+    "date": "2024-10-10",
+    "name": "A taxi with no wheel",
+    "summary": "Tesla shows 20 concept Cybercabs at a film studio.",
+    "what": "Musk promised production before 2027 at under $30,000. This production target was met.",
+    "status": "First paying riders, in Austin",
+    "relatedTo": "cybercab",
+    "imp": 0,
+    "kind": "idea",
+    "src": [
+      [
+        "TechCrunch: Cybercab revealed",
+        "https://techcrunch.com/2024/10/10/tesla-reveals-20-cybercabs-at-we-robot-event/"
+      ]
+    ]
+  },
+  {
+    "id": "grok-harm",
+    "date": "2025-07-08",
+    "endDate": "2026-01",
+    "name": "Grok posts hate speech, then makes deepfakes",
+    "summary": "The chatbot praised Hitler in July 2025. From December it generated sexualised images of real people.",
+    "what": "The images included minors. Lawsuits followed, and the UK regulator opened a formal investigation in January 2026.",
+    "status": "xAI removed posts and restricted image editing.",
+    "relatedTo": "grok",
+    "imp": 2,
+    "kind": "failure",
+    "src": [
+      [
+        "Wikipedia: Grok (chatbot)",
+        "https://en.wikipedia.org/wiki/Grok_(chatbot)"
+      ],
+      [
+        "Al Jazeera: UK investigates Grok",
+        "https://www.aljazeera.com/news/2026/1/12/uk-to-investigate-elon-musks-grok-over-deeply-disturbing-deepfakes"
+      ]
+    ]
+  },
+  {
+    "id": "openai-verdict",
+    "date": "2026-05-18",
+    "name": "Musk loses his case against OpenAI",
+    "summary": "A jury found that he had sued too late.",
+    "what": "He argued that OpenAI had betrayed its non-profit mission. The jury decided on the time limit.",
+    "status": "Musk said he would appeal.",
+    "relatedTo": "openai",
+    "imp": 2,
+    "kind": "failure",
+    "src": [
+      [
+        "Wikipedia: Musk v. Altman",
+        "https://en.wikipedia.org/wiki/Musk_v._Altman"
+      ],
+      [
+        "Forbes: Musk to appeal",
+        "https://www.forbes.com/sites/conormurray/2026/05/18/musk-to-appeal-openai-verdict-lawyer-says-war-is-not-over/"
+      ]
+    ]
+  },
+  {
+    "id": "grok-bot",
+    "date": "2026-08-11",
+    "name": "Grok Bot",
+    "summary": "AI agents that keep working after you close your laptop.",
+    "what": "Named, persistent assistants that run on a cloud computer and come back when they need a decision.",
+    "benefit": "Could take routine digital work off people's hands. It is too early to measure.",
+    "statusLabel": "Beta",
+    "status": "Open to paying subscribers on Mac, Windows and iPhone, through a Cursor account.",
+    "next": "An audit view of what the bots did is listed as coming. Business access has a waiting list.",
+    "caveat": "Reliability on long tasks is unproven. All bots on one account share the same computer and logins.",
+    "dateMeaning": "Beta opens to subscribers",
+    "imp": 1,
+    "kind": "milestone",
+    "src": [
+      [
+        "DataCamp: Grok Bot explained",
+        "https://www.datacamp.com/blog/grok-bot"
+      ],
+      [
+        "Analytics India Magazine: release",
+        "https://analyticsindiamag.com/ai-news/spacexai-releases-grok-bot-a-24x7-ai-teammate"
+      ]
+    ]
+  },
+  {
+    "id": "solar-roof-end",
+    "date": "2026-08-20",
+    "name": "Tesla drops the Solar Roof",
+    "summary": "After ten years, about 3,000 US homes had one.",
+    "what": "It was slow to install and, according to unnamed sources, not financially viable.",
+    "status": "Tesla went back to ordinary solar panels.",
+    "relatedTo": "solar-roof",
+    "imp": 1,
+    "kind": "failure",
+    "src": [
+      [
+        "Electrek: Tesla discontinues Solar Roof",
+        "https://electrek.co/2026/08/20/tesla-discontinues-solar-roof-panels-only/"
+      ]
+    ]
+  },
+  {
+    "id": "cybercab",
+    "date": "2026-09-03",
+    "name": "Cybercab",
+    "summary": "A two-seat taxi with no steering wheel or pedals.",
+    "what": "Shown with 20 working concepts in October 2024. The first production unit was built in Texas in February 2026.",
+    "benefit": "Driverless rides could be cheaper and help people who cannot drive. Safety gains still need independent evidence.",
+    "statusLabel": "Early service",
+    "status": "Carrying riders in Austin since September 2026. The first private delivery was reported on 23 December 2026.",
+    "next": "Tesla plans more cities. Musk expects a noticeable financial effect from around the second quarter of 2027.",
+    "caveat": "The US safety regulator opened an audit in September 2026 into whether it meets federal rules. The first private buyer runs a local Tesla owners' club, so some call it a publicity event.",
+    "ideaId": "idea-cybercab",
+    "dateMeaning": "First paying riders, in Austin",
+    "imp": 2,
+    "kind": "milestone",
+    "src": [
+      [
+        "TechCrunch: Cybercab revealed",
+        "https://techcrunch.com/2024/10/10/tesla-reveals-20-cybercabs-at-we-robot-event/"
+      ],
+      [
+        "Electric Vehicles: first private delivery",
+        "https://eletric-vehicles.com/tesla/tesla-delivers-first-private-cybercab-ever-with-no-steering-wheel-or-pedals/"
+      ],
+      [
+        "autoevolution: the sceptical view",
+        "https://www.autoevolution.com/news/tesla-prepares-to-deliver-the-first-cybercab-to-a-supposed-customer-but-it-s-all-a-pr-stunt-280330.html"
+      ],
+      [
+        "Wikipedia: Tesla Robotaxi",
+        "https://en.wikipedia.org/wiki/Tesla_Robotaxi"
+      ],
+      [
+        "Not a Tesla App: Q3 2026 earnings call recap",
+        "https://www.notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know"
+      ]
+    ]
+  },
+  {
+    "id": "starship",
+    "date": "2026-09-28",
+    "name": "Starship",
+    "summary": "The largest rocket ever flown, now reaching orbit and designed to be fully reusable.",
+    "what": "The first full flight ended in an explosion after four minutes. In December 2026 both stages were caught by the launch tower on the same mission.",
+    "benefit": "Full reuse could cut the cost of reaching orbit again. That would help lunar landings, large telescopes and satellites, and eventually Mars.",
+    "statusLabel": "Test flights, now reaching orbit",
+    "status": "Flight 16 launched on 21 December 2026 and deployed 24 Starlink V3 satellites. The booster was caught that day, and the ship on 22 December.",
+    "next": "Ship-to-ship refuelling and an uncrewed Moon landing are planned for 2027. A docking test with NASA's Orion is due no earlier than mid-2027.",
+    "caveat": "Test flights began in April 2023. Refuelling in orbit, needed for the Moon and Mars, has not been demonstrated.",
+    "ideaId": "idea-starship",
+    "dateMeaning": "First time in orbit, with working satellites",
+    "imp": 3,
+    "kind": "milestone",
+    "src": [
+      [
+        "Spaceflight Now: Starship Flight 16",
+        "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/"
+      ],
+      [
+        "Teslarati: first double catch",
+        "https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/"
+      ],
+      [
+        "SpacePolicyOnline: Starship reaches orbit",
+        "https://spacepolicyonline.com/news/starship-achieves-orbit-for-the-first-time/"
+      ],
+      [
+        "Wikipedia: List of Starship launches",
+        "https://en.wikipedia.org/wiki/List_of_Starship_launches"
+      ],
+      [
+        "Wikipedia: Starship flight test 1",
+        "https://en.wikipedia.org/wiki/Starship_flight_test_1"
+      ]
+    ]
+  },
+  {
+    "id": "flying-car",
+    "date": "2026-10-15",
+    "name": "Flying car (Tesla Roadster)",
+    "summary": "A sports car with rocket-style thrusters that can hop off the ground.",
+    "what": "Tesla showed the second Roadster in November 2017. In October 2026 a version with cold-gas thrusters jumped over parked vehicles at an event in Texas.",
+    "benefit": "Mostly a technology showcase. There is no clear public benefit so far.",
+    "statusLabel": "Prototype",
+    "status": "Demonstrated on 15 October 2026. Tesla takes $50,000 and $250,000 reservations, but gave no final price.",
+    "next": "Musk says production will start in 2028. The car was originally promised for 2020.",
+    "caveat": "It is dated by its first public jump, not by sales, which are not due before 2028. It jumps on compressed air and is not an aircraft for sustained flight.",
+    "ideaId": "idea-flying-car",
+    "dateMeaning": "First public jump, by a prototype",
+    "imp": 1,
+    "kind": "milestone",
+    "src": [
+      [
+        "TechCrunch: the Roadster that flies",
+        "https://techcrunch.com/2026/10/15/tesla-reveals-spacex-powered-roadster-that-flies-and-falls-with-style/"
+      ],
+      [
+        "Electrek: new Roadster unveiled",
+        "https://electrek.co/2026/10/15/tesla-unveils-cyberfied-new-roadster-kickflip/"
+      ]
+    ]
+  },
+  {
+    "id": "optimus",
+    "date": "2026-10-21",
+    "name": "Optimus",
+    "summary": "A humanoid robot meant to take over dull and dangerous work.",
+    "what": "Announced at Tesla's AI Day in 2021. Walking prototypes followed in 2022, and a Gen 2 version in 2023.",
+    "benefit": "If it works, it could take on repetitive or hazardous jobs and help with care. Those gains are still a promise, and it raises questions about jobs.",
+    "statusLabel": "Early production",
+    "status": "Tesla said in October 2026 that early production had begun at Fremont. The third generation still has no reveal date.",
+    "next": "Outside deliveries are targeted for around the end of 2027, to industry first. The Fremont line is designed for one million robots a year.",
+    "caveat": "It is dated by early production, not by use outside Tesla, which has not started. Critics found that some earlier demonstrations relied on remote human control.",
+    "ideaId": "idea-optimus",
+    "dateMeaning": "Early production reported",
+    "imp": 2,
+    "kind": "milestone",
+    "src": [
+      [
+        "Not a Tesla App: Q3 2026 earnings call recap",
+        "https://www.notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know"
+      ],
+      [
+        "Drive Tesla: Fremont line completed",
+        "https://driveteslacanada.ca/news/tesla-optimus-fremont-production-line-commissioned/"
+      ],
+      [
+        "Tesla North: Gen 3 still unrevealed",
+        "https://teslanorth.com/2026/12/04/tesla-optimus-gen-3-humanoids-summit/"
+      ],
+      [
+        "Wikipedia: Optimus (robot)",
+        "https://en.wikipedia.org/wiki/Optimus_(robot)"
+      ]
+    ]
+  },
+  {
+    "id": "cybertruck-end",
+    "date": "2026-11-06",
+    "name": "Cybertruck misses its forecast by far",
+    "summary": "Musk forecast at least 250,000 a year. The best US year was about 39,000.",
+    "what": "It arrived two years late, cost about half as much again as promised, and was recalled repeatedly.",
+    "status": "Production winds down around mid-2027.",
+    "relatedTo": "cybertruck",
+    "imp": 2,
+    "kind": "failure",
+    "src": [
+      [
+        "Forbes: Cybertruck production to wind down",
+        "https://www.forbes.com/sites/siladityaray/2026/11/06/musk-says-tesla-will-wind-down-cybertruck-production-next-year/"
+      ]
+    ]
+  },
+  {
+    "id": "double-catch",
+    "date": "2026-12-22",
+    "name": "Both Starship stages caught",
+    "imp": 3,
+    "kind": "milestone",
+    "summary": "The first orbital rocket to be recovered whole.",
+    "what": "The launch tower caught the booster on 21 December 2026, and the ship about a day later.",
+    "benefit": "Full reuse could cut the cost of reaching orbit again. That would help lunar landings, large telescopes and satellites, and eventually Mars.",
+    "status": "SpaceX has not yet flown a caught third-generation vehicle again.",
+    "statusLabel": "Done once",
+    "next": "Ship-to-ship refuelling and an uncrewed Moon landing are planned for 2027. A docking test with NASA's Orion is due no earlier than mid-2027.",
+    "dateMeaning": "Both stages recovered from one flight",
+    "relatedTo": "starship",
+    "src": [
+      [
+        "Spaceflight Now: Starship Flight 16",
+        "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/"
+      ],
+      [
+        "Teslarati: first double catch",
+        "https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/"
+      ]
+    ]
+  }
+]

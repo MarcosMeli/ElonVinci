@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rise and fall</title>
+<meta name="description" content="An interactive 3D timeline of Elon Musk's milestones and failures, drawn as one line that climbs and crashes. Travel along it, filter by importance, failures or ideas, and read what each thing is, how it helps, its status today and its sources. Black, white and red, with simple 3D silhouettes.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+</head>
+<body class="over"><main id="view"><canvas id="gl" aria-label="The line of milestones and failures in 3D"></canvas><p id="nogl"></p>
+<div id="top"><button id="home">Rise and fall</button><div id="flt"></div></div>
+<section id="hero"><h1>Every rise has a fall in it</h1><p>Elon Musk’s projects as one line, from 2002 to today. It climbs with what went live and drops with what failed. The height is drawn, not measured.</p><button id="start">Start in 2002</button></section>
+<blockquote id="quote" style="margin:0"></blockquote></main>
+<nav id="mini" aria-label="Timeline"></nav><section id="panel" aria-live="polite"></section>
+<script type="module" src="/src/main.js"></script></body></html>

@@ -1,0 +1,39 @@
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#fff;color:#000;font:16px/1.45 Archivo,system-ui,sans-serif;overflow:hidden;color-scheme:light}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,g:focus-visible{outline:3px solid #000;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+#view{flex:1;position:relative;min-height:0;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#nogl{position:absolute;left:4vw;bottom:20px}
+#top{position:absolute;left:4vw;right:4vw;top:16px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;pointer-events:none}
+#top>*{pointer-events:auto}
+#home{font-weight:800;font-stretch:112%;font-size:20px;min-height:44px}
+#flt{display:flex;flex-wrap:wrap;gap:8px 16px}#flt span{display:flex;background:#fff}
+#flt button{min-height:44px;padding:0 13px;border:1.5px solid #000;margin-left:-1.5px;font-size:15px}
+#flt [aria-pressed=true]{background:#000;color:#fff}
+#hero{position:absolute;left:4vw;top:84px;max-width:min(560px,92vw)}
+#hero h1{font-size:clamp(40px,5.4vw,80px);line-height:.95;font-weight:800;font-stretch:112%;letter-spacing:-.03em}
+#hero p{margin:18px 0 20px;max-width:27em;font-size:17px}
+#start{background:#e4002b;color:#fff;font-weight:700;font-size:17px;min-height:54px;padding:0 26px}
+body:not(.over) #hero{display:none}.over #home{visibility:hidden}
+#quote{position:absolute;left:4vw;top:84px;width:min(30vw,390px);pointer-events:none}
+#quote:not(:empty){background:#fff;padding:12px 14px;left:calc(4vw - 14px)}
+.mq{display:none}
+#quote p{font-size:clamp(20px,2vw,30px);line-height:1.1;font-weight:800;letter-spacing:-.01em}#quote footer{font-size:15px;margin-top:8px}
+#mini{flex:none;overflow-x:auto;border-top:1.5px solid #000;height:106px;scrollbar-width:none}#mini svg{display:block}
+#mini text{font:600 13px Archivo,sans-serif}#mini g{cursor:pointer}
+#panel{flex:none;height:250px;overflow:auto;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.7fr);gap:3vw;padding:20px 4vw;background:#000;color:#fff}
+#panel.failure{background:#e4002b}#panel.failure,#panel.idea{grid-template-columns:auto minmax(0,1.6fr) minmax(0,1fr)}#panel.idea{background:#fff;color:#000;border-top:1.5px dashed #000}
+.over #panel{display:none}
+.yr{font-size:clamp(60px,7.4vw,112px);font-weight:800;font-stretch:112%;line-height:.82;letter-spacing:-.05em}
+#panel .d{font-size:15px}#panel h2{font-size:clamp(24px,2.3vw,34px);line-height:1.05;font-weight:800;margin:4px 0 8px}
+.lk{text-decoration:underline;text-underline-offset:4px;min-height:40px;font-weight:600;text-align:left}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px;align-content:start;font-size:15px;line-height:1.4}
+.failure .more,.idea .more{grid-template-columns:minmax(0,1fr)}
+.more h3{font-size:15px;font-weight:800;margin-bottom:3px}.src{grid-column:1/-1;font-size:14px}.src+.src{margin-top:-6px}.src a{color:inherit}
+.nav{display:flex;gap:8px;margin-top:22px}.nav button{width:52px;height:52px;border:1.5px solid;display:grid;place-items:center}.nav button:disabled{opacity:.35;cursor:default}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4}
+@media(max-width:1000px){#panel,#panel.failure,#panel.idea{grid-template-columns:minmax(0,1fr);gap:10px 16px;height:42%;padding:14px 16px 20px;align-content:start}.side{display:flex;justify-content:space-between;align-items:center}.nav{margin:0}.yr{font-size:58px}#quote{width:44vw;top:122px}#hero{top:128px}.over #home{display:none}}
+@media(max-width:620px){#top{left:12px;right:12px;top:8px}#home{display:none}#flt button{padding:0 10px;font-size:14px}#hero{left:16px;top:122px}#hero p{font-size:16px;margin:12px 0 14px}#quote{display:none}.mq{display:block;border-top:1.5px solid;padding-top:12px;font-weight:800;font-size:20px;line-height:1.15}.mq span{display:block;font-weight:400;font-size:14px;margin-top:6px}.more{grid-template-columns:minmax(0,1fr)}}
