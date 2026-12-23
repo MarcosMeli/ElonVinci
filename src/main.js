@@ -17,7 +17,8 @@ const S = { lv: '1', kd: 'all', id: DATA[0].id, over: true, story: false, ride: 
 const pick = () => DATA.filter(m => S.lv === '0' ? m.kind === 'idea' : (m.imp >= +S.lv || (S.lv === '1' && m.kind === 'idea')) && (S.kd === 'all' || m.kind === S.kd));
 const idx = () => Math.max(0, plan.stops.findIndex(s => s.m.id === S.id));
 
-function filters() { $('#flt').innerHTML = [['lv', LV, 'Importance'], ['kd', KD, 'Kind']].map(([k, o, n]) => `<span role="group" aria-label="${n}">${o.map(([v, t]) => `<button id="${k}-${v}" data-${k}="${v}" aria-pressed="${S[k] === v}">${t}</button>`).join('')}</span>`).join(''); }
+// The kind filter still works, but its buttons are hidden for now
+function filters() { $('#flt').innerHTML = [['lv', LV, 'Importance'], ['kd', KD, 'Kind']].map(([k, o, n]) => `<span role="group" aria-label="${n}"${k === 'kd' ? ' hidden' : ''}>${o.map(([v, t]) => `<button id="${k}-${v}" data-${k}="${v}" aria-pressed="${S[k] === v}">${t}</button>`).join('')}</span>`).join(''); }
 function panel() {
   const m = DATA.find(d => d.id === S.id), i = idx(), other = DATA.find(d => m.kind === 'idea' ? d.id === m.relatedTo : d.id === m.ideaId), p = $('#panel');
   p.className = m.kind; const b = (h, t) => t ? `<div><h3>${h}</h3><p>${esc(t)}</p></div>` : '';
