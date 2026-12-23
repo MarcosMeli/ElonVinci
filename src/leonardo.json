@@ -1,0 +1,23 @@
+[
+  { "id": "flight", "tab": "Flight", "go": "falcon",
+    "leo": ["1505", "He studied birds to build wings for people", "He wrote more than 35,000 words and drew 500 sketches on flight. A practical flying machine was still centuries away.", "Smithsonian: Codex on the Flight of Birds", "https://airandspace.si.edu/exhibitions/codex"],
+    "elon": ["2008", "He paid for rockets that kept failing", "Falcon 1 failed three times and reached orbit on the fourth try. Falcon 9 had flown 711 times by December 2026."] },
+  { "id": "vehicles", "tab": "Vehicles", "go": "cybercab",
+    "leo": ["1478", "He drew a cart that moves by itself", "Springs and gears drove it for a few metres. It was meant to amaze guests at court, not to carry anyone.", "Museo Galileo: the self-propelled cart", "https://mostre.museogalileo.it/motus/en/il-carro-automotore-en"],
+    "elon": ["2026", "He sells a taxi without a steering wheel", "The Cybercab has carried riders in Austin since September 2026. The US safety regulator is checking whether it meets the rules."] },
+  { "id": "robots", "tab": "Robots", "go": "optimus",
+    "leo": ["1495", "He designed a mechanical knight", "Pulleys let it sit up, move its arms and open its jaw. No complete drawing survives, and nobody knows if he finished one.", "Wikipedia: Leonardo’s robot", "https://en.wikipedia.org/wiki/Leonardo%27s_robot"],
+    "elon": ["2026", "He promises a robot for dull work", "Tesla says early production of Optimus has begun. Some earlier demonstrations relied on people controlling it from afar."] },
+  { "id": "brain", "tab": "The brain", "go": "neuralink",
+    "leo": ["1509", "He looked inside the brain", "He injected molten wax into its hollows to learn their true shape. In all he dissected perhaps thirty bodies.", "Royal Collection Trust: Leonardo’s study of anatomy", "https://www.rct.uk/collection/stories/leonardo-in-the-royal-collection/leonardos-study-of-anatomy"],
+    "elon": ["2024", "He funds a chip that reads it", "Neuralink implants let paralysed people control devices by thought. More than 30 people have one, all in trials."] },
+  { "id": "digging", "tab": "Digging", "go": "boring",
+    "leo": ["1503", "He advised on moving a river", "Florence wanted to turn the Arno away from Pisa. Another engineer started digging in 1504, and the plan was abandoned.", "History: the plot to move the Arno", "https://www.history.com/articles/da-vinci-machiavelli-plot-arno-river-pisa"],
+    "elon": ["2021", "He digs tunnels under traffic", "One system runs, under Las Vegas. Projects in Chicago, Los Angeles and Fort Lauderdale were dropped."] },
+  { "id": "promises", "tab": "Broken promises", "go": "idea-flying-car",
+    "leo": ["1494", "His giant bronze horse was never cast", "Milan used the 75 tons of bronze for cannon. Years later, French soldiers shot at his clay model until it was destroyed.", "Royal Collection Trust: the Sforza monument", "https://www.rct.uk/collection/themes/exhibitions/leonardo-da-vinci-a-life-in-drawing/the-queens-gallery-buckingham/the-sforza-monument"],
+    "elon": ["2017", "His new Roadster is years late", "Tesla promised it for 2020 and took reservations. Musk now says production will start in 2028."] },
+  { "id": "differences", "tab": "Where they differ", "differ": true,
+    "leo": ["1519", "He died with his notes unpublished", "His anatomy stayed among his private papers for centuries. A biographer of both men calls him easily distracted.", "Royal Collection Trust: Leonardo’s study of anatomy", "https://www.rct.uk/collection/stories/leonardo-in-the-royal-collection/leonardos-study-of-anatomy"],
+    "elon": ["Today", "He runs companies that build the ideas", "Large teams design and make what he announces. The same biographer, Walter Isaacson, says Musk works in surges of focus.", "Walter Isaacson on both men", "https://lexfridman.com/walter-isaacson-transcript"] }
+]

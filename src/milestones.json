@@ -16,17 +16,43 @@
     "src": [
       [
         "Wikipedia: SpaceX",
-        "https://en.wikipedia.org/wiki/SpaceX"
+        "https://en.wikipedia.org/wiki/SpaceX",
+        "reference"
       ],
       [
         "Wikipedia: Initial public offering of SpaceX",
-        "https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX"
+        "https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX",
+        "reference"
       ],
       [
         "Nasdaq: SpaceX listing",
-        "https://www.nasdaq.com/newsroom/spacex-makes-history-raising-85-billion-through-nasdaq-listing"
+        "https://www.nasdaq.com/newsroom/spacex-makes-history-raising-85-billion-through-nasdaq-listing",
+        "official"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2002-03-14",
+        "Founded"
+      ],
+      [
+        "2008-12-23",
+        "NASA cargo contract, about $1.6 billion"
+      ],
+      [
+        "2020-05-30",
+        "First crewed launch"
+      ],
+      [
+        "2026-02-02",
+        "Acquires xAI"
+      ],
+      [
+        "2026-06-12",
+        "Begins trading on Nasdaq"
+      ]
+    ],
+    "area": "Space"
   },
   {
     "id": "tesla",
@@ -45,13 +71,38 @@
     "src": [
       [
         "Wikipedia: History of Tesla, Inc.",
-        "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc."
+        "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc.",
+        "reference"
       ],
       [
         "Yahoo Finance: Q3 2026 deliveries",
-        "https://finance.yahoo.com/markets/stocks/articles/tesla-posts-486-532-q3-105000042.html"
+        "https://finance.yahoo.com/markets/stocks/articles/tesla-posts-486-532-q3-105000042.html",
+        "press"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2003-07-01",
+        "Incorporated by Eberhard and Tarpenning"
+      ],
+      [
+        "2004-02",
+        "Musk invests and becomes chairman"
+      ],
+      [
+        "2008-02",
+        "First Roadster deliveries"
+      ],
+      [
+        "2010-06-29",
+        "Stock market listing"
+      ],
+      [
+        "2017-07",
+        "Model 3 debuts"
+      ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "falcon1-failures",
@@ -67,9 +118,11 @@
     "src": [
       [
         "Wikipedia: Falcon 1",
-        "https://en.wikipedia.org/wiki/Falcon_1"
+        "https://en.wikipedia.org/wiki/Falcon_1",
+        "reference"
       ]
-    ]
+    ],
+    "area": "Space"
   },
   {
     "id": "brink-2008",
@@ -89,17 +142,21 @@
     "src": [
       [
         "Space.com: Musk on 2008, his worst year",
-        "https://www.space.com/25355-elon-musk-60-minutes-interview.html"
+        "https://www.space.com/25355-elon-musk-60-minutes-interview.html",
+        "press"
       ],
       [
         "Wikipedia: SpaceX",
-        "https://en.wikipedia.org/wiki/SpaceX"
+        "https://en.wikipedia.org/wiki/SpaceX",
+        "reference"
       ],
       [
         "Wikipedia: History of Tesla, Inc.",
-        "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc."
+        "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc.",
+        "reference"
       ]
-    ]
+    ],
+    "area": "Space"
   },
   {
     "id": "falcon",
@@ -118,17 +175,43 @@
     "src": [
       [
         "Wikipedia: Falcon 1",
-        "https://en.wikipedia.org/wiki/Falcon_1"
+        "https://en.wikipedia.org/wiki/Falcon_1",
+        "reference"
       ],
       [
         "Wikipedia: Falcon 9",
-        "https://en.wikipedia.org/wiki/Falcon_9"
+        "https://en.wikipedia.org/wiki/Falcon_9",
+        "reference"
       ],
       [
         "Space.com: Falcon 9 pad explosion",
-        "https://www.space.com/33945-spacex-investigating-rocket-explosion-elon-musk.html"
+        "https://www.space.com/33945-spacex-investigating-rocket-explosion-elon-musk.html",
+        "press"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2006-03-24",
+        "First Falcon 1 launch fails"
+      ],
+      [
+        "2008-09-28",
+        "Falcon 1 reaches orbit"
+      ],
+      [
+        "2010-06-04",
+        "First Falcon 9 flight"
+      ],
+      [
+        "2015-12-21",
+        "First booster landing"
+      ],
+      [
+        "2017-03",
+        "First booster reflight"
+      ]
+    ],
+    "area": "Space"
   },
   {
     "id": "supercharger",
@@ -147,17 +230,43 @@
     "src": [
       [
         "Tesla press release, 2012",
-        "https://ir.tesla.com/press-release/tesla-motors-launches-revolutionary-supercharger-enabling"
+        "https://ir.tesla.com/press-release/tesla-motors-launches-revolutionary-supercharger-enabling",
+        "official"
       ],
       [
         "EV Charging Stations: 85,000 stalls",
-        "https://evchargingstations.com/chargingnews/85000-tesla-superchargers/"
+        "https://evchargingstations.com/chargingnews/85000-tesla-superchargers/",
+        "press"
       ],
       [
         "Wikipedia: Tesla Supercharger",
-        "https://en.wikipedia.org/wiki/Tesla_Supercharger"
+        "https://en.wikipedia.org/wiki/Tesla_Supercharger",
+        "reference"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2012-09-24",
+        "First six stations"
+      ],
+      [
+        "2021",
+        "First pilot for other brands, in the Netherlands"
+      ],
+      [
+        "2024-04",
+        "Supercharger team laid off"
+      ],
+      [
+        "2025-09",
+        "First full V4 station"
+      ],
+      [
+        "2026-10-02",
+        "85,000 stalls"
+      ]
+    ],
+    "area": "Energy"
   },
   {
     "id": "idea-starlink",
@@ -172,9 +281,11 @@
     "src": [
       [
         "Space.com: satellite plan",
-        "https://www.space.com/28305-spacex-satellite-internet-seattle.html"
+        "https://www.space.com/28305-spacex-satellite-internet-seattle.html",
+        "press"
       ]
-    ]
+    ],
+    "area": "Space"
   },
   {
     "id": "crs7",
@@ -189,13 +300,16 @@
     "src": [
       [
         "Space.com: Falcon 9 pad explosion",
-        "https://www.space.com/33945-spacex-investigating-rocket-explosion-elon-musk.html"
+        "https://www.space.com/33945-spacex-investigating-rocket-explosion-elon-musk.html",
+        "press"
       ],
       [
         "Wikipedia: Falcon 9",
-        "https://en.wikipedia.org/wiki/Falcon_9"
+        "https://en.wikipedia.org/wiki/Falcon_9",
+        "reference"
       ]
-    ]
+    ],
+    "area": "Space"
   },
   {
     "id": "openai",
@@ -214,17 +328,43 @@
     "src": [
       [
         "OpenAI: founding announcement",
-        "https://openai.com/index/introducing-openai/"
+        "https://openai.com/index/introducing-openai/",
+        "official"
       ],
       [
         "Wikipedia: OpenAI",
-        "https://en.wikipedia.org/wiki/OpenAI"
+        "https://en.wikipedia.org/wiki/OpenAI",
+        "reference"
       ],
       [
         "Wikipedia: Musk v. Altman",
-        "https://en.wikipedia.org/wiki/Musk_v._Altman"
+        "https://en.wikipedia.org/wiki/Musk_v._Altman",
+        "reference"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2015-12-11",
+        "Publicly announced"
+      ],
+      [
+        "2018-02",
+        "Musk leaves the board"
+      ],
+      [
+        "2024-02-29",
+        "Musk sues"
+      ],
+      [
+        "2025-10-28",
+        "Becomes a public benefit corporation"
+      ],
+      [
+        "2026-05-18",
+        "Jury rejects Musk's claims as too late"
+      ]
+    ],
+    "area": "AI"
   },
   {
     "id": "landing",
@@ -243,9 +383,11 @@
     "src": [
       [
         "Wikipedia: Falcon 9",
-        "https://en.wikipedia.org/wiki/Falcon_9"
+        "https://en.wikipedia.org/wiki/Falcon_9",
+        "reference"
       ]
-    ]
+    ],
+    "area": "Space"
   },
   {
     "id": "idea-neuralink",
@@ -260,9 +402,11 @@
     "src": [
       [
         "Wikipedia: Neuralink",
-        "https://en.wikipedia.org/wiki/Neuralink"
+        "https://en.wikipedia.org/wiki/Neuralink",
+        "reference"
       ]
-    ]
+    ],
+    "area": "Health"
   },
   {
     "id": "amos6",
@@ -277,13 +421,16 @@
     "src": [
       [
         "Space.com: Falcon 9 pad explosion",
-        "https://www.space.com/33945-spacex-investigating-rocket-explosion-elon-musk.html"
+        "https://www.space.com/33945-spacex-investigating-rocket-explosion-elon-musk.html",
+        "press"
       ],
       [
         "Wikipedia: Falcon 9",
-        "https://en.wikipedia.org/wiki/Falcon_9"
+        "https://en.wikipedia.org/wiki/Falcon_9",
+        "reference"
       ]
-    ]
+    ],
+    "area": "Space"
   },
   {
     "id": "idea-starship",
@@ -298,9 +445,11 @@
     "src": [
       [
         "Space.com: Mars ship unveiled",
-        "https://www.space.com/34210-elon-musk-unveils-spacex-mars-colony-ship.html"
+        "https://www.space.com/34210-elon-musk-unveils-spacex-mars-colony-ship.html",
+        "press"
       ]
-    ]
+    ],
+    "area": "Space"
   },
   {
     "id": "idea-solar-roof",
@@ -315,9 +464,11 @@
     "src": [
       [
         "CNBC: Solar Roof unveiled",
-        "https://www.cnbc.com/2016/10/28/with-teslas-solar-roof-youll-never-have-to-know-these-houses-are-solar-powered.html"
+        "https://www.cnbc.com/2016/10/28/with-teslas-solar-roof-youll-never-have-to-know-these-houses-are-solar-powered.html",
+        "press"
       ]
-    ]
+    ],
+    "area": "Energy"
   },
   {
     "id": "idea-boring",
@@ -332,9 +483,11 @@
     "src": [
       [
         "Fortune: Musk's traffic tweets",
-        "https://fortune.com/2016/12/18/elon-musk-traffic-boring/"
+        "https://fortune.com/2016/12/18/elon-musk-traffic-boring/",
+        "press"
       ]
-    ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "production-hell",
@@ -354,17 +507,21 @@
     "src": [
       [
         "CNBC: Tesla about a month from bankruptcy",
-        "https://www.cnbc.com/amp/2020/11/03/musk-tesla-was-about-a-month-from-bankruptcy-during-model-3-ramp.html"
+        "https://www.cnbc.com/amp/2020/11/03/musk-tesla-was-about-a-month-from-bankruptcy-during-model-3-ramp.html",
+        "press"
       ],
       [
         "Axios: Tesla within single-digit weeks of death",
-        "https://www.axios.com/2018/11/26/elon-musk-tesla-death-bleeding-cash"
+        "https://www.axios.com/2018/11/26/elon-musk-tesla-death-bleeding-cash",
+        "press"
       ],
       [
         "Wikipedia: History of Tesla, Inc.",
-        "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc."
+        "https://en.wikipedia.org/wiki/History_of_Tesla,_Inc.",
+        "reference"
       ]
-    ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "solar-roof",
@@ -384,17 +541,35 @@
     "src": [
       [
         "CNBC: Solar Roof unveiled",
-        "https://www.cnbc.com/2016/10/28/with-teslas-solar-roof-youll-never-have-to-know-these-houses-are-solar-powered.html"
+        "https://www.cnbc.com/2016/10/28/with-teslas-solar-roof-youll-never-have-to-know-these-houses-are-solar-powered.html",
+        "press"
       ],
       [
         "Electrek: Tesla discontinues Solar Roof",
-        "https://electrek.co/2026/08/20/tesla-discontinues-solar-roof-panels-only/"
+        "https://electrek.co/2026/08/20/tesla-discontinues-solar-roof-panels-only/",
+        "press"
       ],
       [
         "Electrek: first Solar Roofs installed",
-        "https://electrek.co/2017/08/02/tesla-solar-roof-installation/"
+        "https://electrek.co/2017/08/02/tesla-solar-roof-installation/",
+        "press"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2016-10-28",
+        "Unveiled at Universal Studios"
+      ],
+      [
+        "2017-08",
+        "First homes fitted"
+      ],
+      [
+        "2026-08-20",
+        "Reported discontinued"
+      ]
+    ],
+    "area": "Energy"
   },
   {
     "id": "idea-flying-car",
@@ -409,13 +584,16 @@
     "src": [
       [
         "Electrek: new Roadster unveiled",
-        "https://electrek.co/2026/10/15/tesla-unveils-cyberfied-new-roadster-kickflip/"
+        "https://electrek.co/2026/10/15/tesla-unveils-cyberfied-new-roadster-kickflip/",
+        "press"
       ],
       [
         "TechCrunch: Roadster unveiled, 2017",
-        "https://techcrunch.com/2017/11/16/tesla-unveils-the-new-roadster/?ncid=rss"
+        "https://techcrunch.com/2017/11/16/tesla-unveils-the-new-roadster/?ncid=rss",
+        "press"
       ]
-    ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "idea-cybertruck",
@@ -430,13 +608,16 @@
     "src": [
       [
         "NPR: deliveries begin after delay",
-        "https://www.npr.org/2023/11/30/1216083781/tesla-cybertruck-release-musk"
+        "https://www.npr.org/2023/11/30/1216083781/tesla-cybertruck-release-musk",
+        "press"
       ],
       [
         "Forbes: Cybertruck production to wind down",
-        "https://www.forbes.com/sites/siladityaray/2026/11/06/musk-says-tesla-will-wind-down-cybertruck-production-next-year/"
+        "https://www.forbes.com/sites/siladityaray/2026/11/06/musk-says-tesla-will-wind-down-cybertruck-production-next-year/",
+        "press"
       ]
-    ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "crew-dragon",
@@ -454,13 +635,22 @@
     "src": [
       [
         "NASA: historic test flight",
-        "https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-in-historic-test-flight-of-spacex-crew-dragon/"
+        "https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-in-historic-test-flight-of-spacex-crew-dragon/",
+        "official"
       ],
       [
         "Wikipedia: SpaceX Dragon 2",
-        "https://en.wikipedia.org/wiki/SpaceX_Dragon_2"
+        "https://en.wikipedia.org/wiki/SpaceX_Dragon_2",
+        "reference"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2020-05-30",
+        "Demo-2 launches"
+      ]
+    ],
+    "area": "Space"
   },
   {
     "id": "starlink",
@@ -480,25 +670,57 @@
     "src": [
       [
         "Space.com: first 60 satellites",
-        "https://www.space.com/spacex-launches-60-starlink-internet-satellites.html"
+        "https://www.space.com/spacex-launches-60-starlink-internet-satellites.html",
+        "press"
       ],
       [
         "Smithsonian: how Starlink changes connectivity",
-        "https://www.smithsonianmag.com/science-nature/how-is-starlink-changing-connectivity-180980735/"
+        "https://www.smithsonianmag.com/science-nature/how-is-starlink-changing-connectivity-180980735/",
+        "press"
       ],
       [
         "Advanced Television: 13.6m customers",
-        "https://www.advanced-television.com/2026/12/03/starlink-reports-13-6m-customers/"
+        "https://www.advanced-television.com/2026/12/03/starlink-reports-13-6m-customers/",
+        "press"
       ],
       [
         "The National: outages",
-        "https://www.thenationalnews.com/future/space/2025/08/21/starlink-power-cuts-reveal-vulnerabilities-of-space-based-internet-systems"
+        "https://www.thenationalnews.com/future/space/2025/08/21/starlink-power-cuts-reveal-vulnerabilities-of-space-based-internet-systems",
+        "press"
       ],
       [
         "CNBC: Starlink public beta",
-        "https://www.cnbc.com/amp/2020/10/27/spacex-starlink-service-priced-at-99-a-month-public-beta-test-begins.html"
+        "https://www.cnbc.com/amp/2020/10/27/spacex-starlink-service-priced-at-99-a-month-public-beta-test-begins.html",
+        "press"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2015-01-16",
+        "Satellite internet plan announced"
+      ],
+      [
+        "2019-05-23",
+        "First 60 satellites"
+      ],
+      [
+        "2020-10-26",
+        "Public beta opens at $99 a month"
+      ],
+      [
+        "2022",
+        "Used in Ukraine after the invasion"
+      ],
+      [
+        "2025-07",
+        "Widespread outage"
+      ],
+      [
+        "2026-09-28",
+        "First V3 satellites, on Starship"
+      ]
+    ],
+    "area": "Space"
   },
   {
     "id": "boring",
@@ -518,21 +740,52 @@
     "src": [
       [
         "The Boring Company: projects",
-        "https://www.boringcompany.com/projects"
+        "https://www.boringcompany.com/projects",
+        "official"
       ],
       [
         "Yahoo News: Nashville tunnel progress",
-        "https://www.yahoo.com/news/us/articles/music-city-loop-tunnels-stretching-000241832.html"
+        "https://www.yahoo.com/news/us/articles/music-city-loop-tunnels-stretching-000241832.html",
+        "press"
       ],
       [
         "Wikipedia: The Boring Company",
-        "https://en.wikipedia.org/wiki/The_Boring_Company"
+        "https://en.wikipedia.org/wiki/The_Boring_Company",
+        "reference"
       ],
       [
         "Wikipedia: Vegas Loop",
-        "https://en.wikipedia.org/wiki/Vegas_Loop"
+        "https://en.wikipedia.org/wiki/Vegas_Loop",
+        "reference"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2016-12-17",
+        "Musk tweets the idea"
+      ],
+      [
+        "2017-01-11",
+        "Registered"
+      ],
+      [
+        "2018-12-18",
+        "Hawthorne test tunnel shown"
+      ],
+      [
+        "2021-06",
+        "Las Vegas Convention Center Loop opens"
+      ],
+      [
+        "2025-07",
+        "Nashville project announced"
+      ],
+      [
+        "2026-02",
+        "Dubai construction starts"
+      ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "idea-optimus",
@@ -547,9 +800,11 @@
     "src": [
       [
         "Wikipedia: Optimus (robot)",
-        "https://en.wikipedia.org/wiki/Optimus_(robot)"
+        "https://en.wikipedia.org/wiki/Optimus_(robot)",
+        "reference"
       ]
-    ]
+    ],
+    "area": "AI"
   },
   {
     "id": "x",
@@ -568,22 +823,44 @@
     "src": [
       [
         "Axios: Musk completes takeover",
-        "https://www.axios.com/2022/10/28/elon-musk-twitter-ownership"
+        "https://www.axios.com/2022/10/28/elon-musk-twitter-ownership",
+        "press"
       ],
       [
         "CBS News: now X.com",
-        "https://www.cbsnews.com/news/elon-musk-confirms-twitters-transformation-complete-its-now-x-com"
+        "https://www.cbsnews.com/news/elon-musk-confirms-twitters-transformation-complete-its-now-x-com",
+        "press"
       ],
       [
         "Wikipedia: Twitter under Elon Musk",
-        "https://en.wikipedia.org/wiki/Twitter_under_Elon_Musk"
+        "https://en.wikipedia.org/wiki/Twitter_under_Elon_Musk",
+        "reference"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2022-10-27",
+        "Acquisition closes"
+      ],
+      [
+        "2023-07-23",
+        "Renamed X"
+      ],
+      [
+        "2024-05-17",
+        "Moves to x.com"
+      ],
+      [
+        "2025-03-28",
+        "Merged with xAI"
+      ]
+    ],
+    "area": "Social media"
   },
   {
     "id": "xai",
     "date": "2023-03-09",
-    "name": "XAI",
+    "name": "xAI",
     "summary": "Musk's own AI company, set up to compete with OpenAI.",
     "what": "Founded in March 2023 and announced that July. It built the Colossus supercomputer in Memphis.",
     "benefit": "More competition among leading AI labs, and an openly released early model (Grok-1).",
@@ -597,9 +874,33 @@
     "src": [
       [
         "Wikipedia: xAI",
-        "https://en.wikipedia.org/wiki/XAI_(company)"
+        "https://en.wikipedia.org/wiki/XAI_(company)",
+        "reference"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2023-03-09",
+        "Founded"
+      ],
+      [
+        "2024-12",
+        "Colossus fully operational"
+      ],
+      [
+        "2025-03-28",
+        "Merges with X"
+      ],
+      [
+        "2026-02-02",
+        "Acquired by SpaceX"
+      ],
+      [
+        "2026-07",
+        "Renamed SpaceXAI"
+      ]
+    ],
+    "area": "AI"
   },
   {
     "id": "starship-first",
@@ -614,13 +915,16 @@
     "src": [
       [
         "Wikipedia: Starship flight test 1",
-        "https://en.wikipedia.org/wiki/Starship_flight_test_1"
+        "https://en.wikipedia.org/wiki/Starship_flight_test_1",
+        "reference"
       ],
       [
         "Wikipedia: List of Starship launches",
-        "https://en.wikipedia.org/wiki/List_of_Starship_launches"
+        "https://en.wikipedia.org/wiki/List_of_Starship_launches",
+        "reference"
       ]
-    ]
+    ],
+    "area": "Space"
   },
   {
     "id": "twitter-value",
@@ -635,9 +939,11 @@
     "src": [
       [
         "Wikipedia: Twitter under Elon Musk",
-        "https://en.wikipedia.org/wiki/Twitter_under_Elon_Musk"
+        "https://en.wikipedia.org/wiki/Twitter_under_Elon_Musk",
+        "reference"
       ]
-    ]
+    ],
+    "area": "Social media"
   },
   {
     "id": "grok",
@@ -656,17 +962,39 @@
     "src": [
       [
         "Wikipedia: Grok (chatbot)",
-        "https://en.wikipedia.org/wiki/Grok_(chatbot)"
+        "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+        "reference"
       ],
       [
         "Grok Mag: model release list",
-        "https://grokmag.com/grok-models/"
+        "https://grokmag.com/grok-models/",
+        "press"
       ],
       [
         "Al Jazeera: UK investigates Grok",
-        "https://www.aljazeera.com/news/2026/1/12/uk-to-investigate-elon-musks-grok-over-deeply-disturbing-deepfakes"
+        "https://www.aljazeera.com/news/2026/1/12/uk-to-investigate-elon-musks-grok-over-deeply-disturbing-deepfakes",
+        "press"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2023-11-04",
+        "Unveiled"
+      ],
+      [
+        "2024-03-17",
+        "Grok-1 released openly"
+      ],
+      [
+        "2025-07-09",
+        "Grok 4"
+      ],
+      [
+        "2026-09-21",
+        "Grok 4.7"
+      ]
+    ],
+    "area": "AI"
   },
   {
     "id": "cybertruck",
@@ -686,17 +1014,39 @@
     "src": [
       [
         "NPR: deliveries begin after delay",
-        "https://www.npr.org/2023/11/30/1216083781/tesla-cybertruck-release-musk"
+        "https://www.npr.org/2023/11/30/1216083781/tesla-cybertruck-release-musk",
+        "press"
       ],
       [
         "Forbes: Cybertruck production to wind down",
-        "https://www.forbes.com/sites/siladityaray/2026/11/06/musk-says-tesla-will-wind-down-cybertruck-production-next-year/"
+        "https://www.forbes.com/sites/siladityaray/2026/11/06/musk-says-tesla-will-wind-down-cybertruck-production-next-year/",
+        "press"
       ],
       [
         "Wikipedia: Tesla Cybertruck",
-        "https://en.wikipedia.org/wiki/Tesla_Cybertruck"
+        "https://en.wikipedia.org/wiki/Tesla_Cybertruck",
+        "reference"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2019-11-21",
+        "Unveiled"
+      ],
+      [
+        "2023-11-30",
+        "First deliveries"
+      ],
+      [
+        "2025",
+        "Recall of over 46,000 trucks for loose panels"
+      ],
+      [
+        "2026-11-06",
+        "Wind-down announced"
+      ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "neuralink",
@@ -716,25 +1066,53 @@
     "src": [
       [
         "Neuralink: updates",
-        "https://neuralink.com/updates/"
+        "https://neuralink.com/updates/",
+        "official"
       ],
       [
         "SingularityHub: pivotal trial",
-        "https://singularityhub.com/2026/12/07/fda-approves-pivotal-clinical-trial-for-neuralinks-brain-computer-interface/"
+        "https://singularityhub.com/2026/12/07/fda-approves-pivotal-clinical-trial-for-neuralinks-brain-computer-interface/",
+        "press"
       ],
       [
         "PBS/AP: first human implant",
-        "https://www.pbs.org/newshour/science/elon-musk-says-the-first-human-has-received-an-implant-from-neuralink-but-details-are-scant"
+        "https://www.pbs.org/newshour/science/elon-musk-says-the-first-human-has-received-an-implant-from-neuralink-but-details-are-scant",
+        "press"
       ],
       [
         "Tesla North: Blindsight status",
-        "https://teslanorth.com/2026/12/22/neuralink-blindsight-first-human-implant-fda-musk/"
+        "https://teslanorth.com/2026/12/22/neuralink-blindsight-first-human-implant-fda-musk/",
+        "press"
       ],
       [
         "Wikipedia: Neuralink",
-        "https://en.wikipedia.org/wiki/Neuralink"
+        "https://en.wikipedia.org/wiki/Neuralink",
+        "reference"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2016-06-21",
+        "Founded"
+      ],
+      [
+        "2024-01-28",
+        "First human implant"
+      ],
+      [
+        "2024-09",
+        "Blindsight gets FDA breakthrough designation"
+      ],
+      [
+        "2026-01-28",
+        "21 trial participants"
+      ],
+      [
+        "2026-11",
+        "FDA approves pivotal trial"
+      ]
+    ],
+    "area": "Health"
   },
   {
     "id": "neuralink-threads",
@@ -749,13 +1127,16 @@
     "src": [
       [
         "NBC News: Neuralink threads retract",
-        "https://www.nbcnews.com/science/science-news/implant-elon-musks-neuralink-suffers-setback-threads-retract-patients-rcna151443"
+        "https://www.nbcnews.com/science/science-news/implant-elon-musks-neuralink-suffers-setback-threads-retract-patients-rcna151443",
+        "press"
       ],
       [
         "Wikipedia: Neuralink",
-        "https://en.wikipedia.org/wiki/Neuralink"
+        "https://en.wikipedia.org/wiki/Neuralink",
+        "reference"
       ]
-    ]
+    ],
+    "area": "Health"
   },
   {
     "id": "idea-cybercab",
@@ -770,9 +1151,11 @@
     "src": [
       [
         "TechCrunch: Cybercab revealed",
-        "https://techcrunch.com/2024/10/10/tesla-reveals-20-cybercabs-at-we-robot-event/"
+        "https://techcrunch.com/2024/10/10/tesla-reveals-20-cybercabs-at-we-robot-event/",
+        "press"
       ]
-    ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "grok-harm",
@@ -788,13 +1171,16 @@
     "src": [
       [
         "Wikipedia: Grok (chatbot)",
-        "https://en.wikipedia.org/wiki/Grok_(chatbot)"
+        "https://en.wikipedia.org/wiki/Grok_(chatbot)",
+        "reference"
       ],
       [
         "Al Jazeera: UK investigates Grok",
-        "https://www.aljazeera.com/news/2026/1/12/uk-to-investigate-elon-musks-grok-over-deeply-disturbing-deepfakes"
+        "https://www.aljazeera.com/news/2026/1/12/uk-to-investigate-elon-musks-grok-over-deeply-disturbing-deepfakes",
+        "press"
       ]
-    ]
+    ],
+    "area": "AI"
   },
   {
     "id": "openai-verdict",
@@ -809,13 +1195,16 @@
     "src": [
       [
         "Wikipedia: Musk v. Altman",
-        "https://en.wikipedia.org/wiki/Musk_v._Altman"
+        "https://en.wikipedia.org/wiki/Musk_v._Altman",
+        "reference"
       ],
       [
         "Forbes: Musk to appeal",
-        "https://www.forbes.com/sites/conormurray/2026/05/18/musk-to-appeal-openai-verdict-lawyer-says-war-is-not-over/"
+        "https://www.forbes.com/sites/conormurray/2026/05/18/musk-to-appeal-openai-verdict-lawyer-says-war-is-not-over/",
+        "press"
       ]
-    ]
+    ],
+    "area": "AI"
   },
   {
     "id": "grok-bot",
@@ -834,13 +1223,22 @@
     "src": [
       [
         "DataCamp: Grok Bot explained",
-        "https://www.datacamp.com/blog/grok-bot"
+        "https://www.datacamp.com/blog/grok-bot",
+        "press"
       ],
       [
         "Analytics India Magazine: release",
-        "https://analyticsindiamag.com/ai-news/spacexai-releases-grok-bot-a-24x7-ai-teammate"
+        "https://analyticsindiamag.com/ai-news/spacexai-releases-grok-bot-a-24x7-ai-teammate",
+        "press"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2026-08-11",
+        "Beta launch"
+      ]
+    ],
+    "area": "AI"
   },
   {
     "id": "solar-roof-end",
@@ -855,9 +1253,11 @@
     "src": [
       [
         "Electrek: Tesla discontinues Solar Roof",
-        "https://electrek.co/2026/08/20/tesla-discontinues-solar-roof-panels-only/"
+        "https://electrek.co/2026/08/20/tesla-discontinues-solar-roof-panels-only/",
+        "press"
       ]
-    ]
+    ],
+    "area": "Energy"
   },
   {
     "id": "cybercab",
@@ -877,25 +1277,49 @@
     "src": [
       [
         "TechCrunch: Cybercab revealed",
-        "https://techcrunch.com/2024/10/10/tesla-reveals-20-cybercabs-at-we-robot-event/"
+        "https://techcrunch.com/2024/10/10/tesla-reveals-20-cybercabs-at-we-robot-event/",
+        "press"
       ],
       [
         "Electric Vehicles: first private delivery",
-        "https://eletric-vehicles.com/tesla/tesla-delivers-first-private-cybercab-ever-with-no-steering-wheel-or-pedals/"
+        "https://eletric-vehicles.com/tesla/tesla-delivers-first-private-cybercab-ever-with-no-steering-wheel-or-pedals/",
+        "press"
       ],
       [
         "autoevolution: the sceptical view",
-        "https://www.autoevolution.com/news/tesla-prepares-to-deliver-the-first-cybercab-to-a-supposed-customer-but-it-s-all-a-pr-stunt-280330.html"
+        "https://www.autoevolution.com/news/tesla-prepares-to-deliver-the-first-cybercab-to-a-supposed-customer-but-it-s-all-a-pr-stunt-280330.html",
+        "press"
       ],
       [
         "Wikipedia: Tesla Robotaxi",
-        "https://en.wikipedia.org/wiki/Tesla_Robotaxi"
+        "https://en.wikipedia.org/wiki/Tesla_Robotaxi",
+        "reference"
       ],
       [
         "Not a Tesla App: Q3 2026 earnings call recap",
-        "https://www.notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know"
+        "https://www.notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know",
+        "press"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2024-10-10",
+        "Unveiled"
+      ],
+      [
+        "2026-02",
+        "First production unit"
+      ],
+      [
+        "2026-09-03",
+        "Joins the Austin robotaxi service"
+      ],
+      [
+        "2026-12-23",
+        "First private delivery reported"
+      ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "starship",
@@ -915,25 +1339,57 @@
     "src": [
       [
         "Spaceflight Now: Starship Flight 16",
-        "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/"
+        "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/",
+        "press"
       ],
       [
         "Teslarati: first double catch",
-        "https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/"
+        "https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/",
+        "press"
       ],
       [
         "SpacePolicyOnline: Starship reaches orbit",
-        "https://spacepolicyonline.com/news/starship-achieves-orbit-for-the-first-time/"
+        "https://spacepolicyonline.com/news/starship-achieves-orbit-for-the-first-time/",
+        "press"
       ],
       [
         "Wikipedia: List of Starship launches",
-        "https://en.wikipedia.org/wiki/List_of_Starship_launches"
+        "https://en.wikipedia.org/wiki/List_of_Starship_launches",
+        "reference"
       ],
       [
         "Wikipedia: Starship flight test 1",
-        "https://en.wikipedia.org/wiki/Starship_flight_test_1"
+        "https://en.wikipedia.org/wiki/Starship_flight_test_1",
+        "reference"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2016-09-27",
+        "First version of the design unveiled"
+      ],
+      [
+        "2023-04-20",
+        "First full flight, destroyed"
+      ],
+      [
+        "2024-10-13",
+        "First booster catch"
+      ],
+      [
+        "2026-09-28",
+        "First time in orbit"
+      ],
+      [
+        "2026-11-13",
+        "First ship catch"
+      ],
+      [
+        "2026-12-22",
+        "Both stages recovered"
+      ]
+    ],
+    "area": "Space"
   },
   {
     "id": "flying-car",
@@ -953,13 +1409,34 @@
     "src": [
       [
         "TechCrunch: the Roadster that flies",
-        "https://techcrunch.com/2026/10/15/tesla-reveals-spacex-powered-roadster-that-flies-and-falls-with-style/"
+        "https://techcrunch.com/2026/10/15/tesla-reveals-spacex-powered-roadster-that-flies-and-falls-with-style/",
+        "press"
       ],
       [
         "Electrek: new Roadster unveiled",
-        "https://electrek.co/2026/10/15/tesla-unveils-cyberfied-new-roadster-kickflip/"
+        "https://electrek.co/2026/10/15/tesla-unveils-cyberfied-new-roadster-kickflip/",
+        "press"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2017-11-16",
+        "Prototype unveiled"
+      ],
+      [
+        "2020",
+        "Original production target, missed"
+      ],
+      [
+        "2026-10-15",
+        "Thruster version demonstrated"
+      ],
+      [
+        "2028",
+        "Current production target"
+      ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "optimus",
@@ -979,21 +1456,48 @@
     "src": [
       [
         "Not a Tesla App: Q3 2026 earnings call recap",
-        "https://www.notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know"
+        "https://www.notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know",
+        "press"
       ],
       [
         "Drive Tesla: Fremont line completed",
-        "https://driveteslacanada.ca/news/tesla-optimus-fremont-production-line-commissioned/"
+        "https://driveteslacanada.ca/news/tesla-optimus-fremont-production-line-commissioned/",
+        "press"
       ],
       [
         "Tesla North: Gen 3 still unrevealed",
-        "https://teslanorth.com/2026/12/04/tesla-optimus-gen-3-humanoids-summit/"
+        "https://teslanorth.com/2026/12/04/tesla-optimus-gen-3-humanoids-summit/",
+        "press"
       ],
       [
         "Wikipedia: Optimus (robot)",
-        "https://en.wikipedia.org/wiki/Optimus_(robot)"
+        "https://en.wikipedia.org/wiki/Optimus_(robot)",
+        "reference"
       ]
-    ]
+    ],
+    "keyDates": [
+      [
+        "2021-08-19",
+        "Announced"
+      ],
+      [
+        "2022-09",
+        "First walking prototype"
+      ],
+      [
+        "2023-12",
+        "Gen 2 shown"
+      ],
+      [
+        "2026-10-21",
+        "Early production reported"
+      ],
+      [
+        "2027",
+        "Target for outside deliveries"
+      ]
+    ],
+    "area": "AI"
   },
   {
     "id": "cybertruck-end",
@@ -1008,9 +1512,11 @@
     "src": [
       [
         "Forbes: Cybertruck production to wind down",
-        "https://www.forbes.com/sites/siladityaray/2026/11/06/musk-says-tesla-will-wind-down-cybertruck-production-next-year/"
+        "https://www.forbes.com/sites/siladityaray/2026/11/06/musk-says-tesla-will-wind-down-cybertruck-production-next-year/",
+        "press"
       ]
-    ]
+    ],
+    "area": "Transport"
   },
   {
     "id": "double-catch",
@@ -1029,12 +1535,15 @@
     "src": [
       [
         "Spaceflight Now: Starship Flight 16",
-        "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/"
+        "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/",
+        "press"
       ],
       [
         "Teslarati: first double catch",
-        "https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/"
+        "https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/",
+        "press"
       ]
-    ]
+    ],
+    "area": "Space"
   }
 ]

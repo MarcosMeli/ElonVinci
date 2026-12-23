@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { build, mats, RED } from './models.js';
+import { build, mats, rider, RED } from './models.js';
 
 export const time = m => { const [y, mo = 7, d = 15] = m.date.split('-').map(Number); return y + (mo - 1) / 12 + d / 365; };
 const SHELF = 2.7, TOP = 9;
@@ -29,10 +29,11 @@ export class World {
     const gl = this.gl = new T.WebGLRenderer({ canvas, antialias: true }); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
     this.canvas = canvas; this.calm = matchMedia('(prefers-reduced-motion: reduce)');
     const s = this.scene = new T.Scene(); s.background = new T.Color(0xffffff); s.fog = new T.Fog(0xffffff, 40, 150);
-    this.cam = new T.PerspectiveCamera(30, 1, .5, 400);
+    this.cam = new T.PerspectiveCamera(30, 1, .5, 2000);
     s.add(new T.HemisphereLight(0xffffff, 0xdddddd, .55)); const sun = this.sun = new T.DirectionalLight(0xffffff, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .04; s.add(sun, sun.target);
     const floor = new T.Mesh(new T.PlaneGeometry(900, 260), new T.ShadowMaterial({ color: 0x000000, opacity: .16 })); floor.rotation.x = -Math.PI / 2; floor.position.set(200, -.6, -60); floor.receiveShadow = true; s.add(floor);
-    this.pos = 0; this.goal = 0; this.zoom = 1; this.zoomGoal = 1; this.dirty = true; this.side = 0;
+    this.pos = 0; this.goal = 0; this.zoom = 1; this.zoomGoal = 1; this.dirty = true; this.view = { z: 1, yaw: 0, pitch: 0 }; this.viewGoal = { ...this.view }; this.pair = null; this.mid = null; this.fit = 1; this.inset = [0, 0]; this.insetGoal = [0, 0]; this.last = 0;
+    this.rider = rider(); this.rider.visible = false; s.add(this.rider); const puff = new T.SphereGeometry(1, 12, 8); this.puffs = Array.from({ length: 22 }, () => { const o = new T.Mesh(puff, new T.MeshBasicMaterial({ color: 0xcfcfcf, transparent: true })); o.visible = false; s.add(o); return { o, t: 9 }; });
     this.input(onPick); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
   }
   set(plan) {
@@ -51,33 +52,83 @@ export class World {
       if (s.m.kind === 'failure' && s.m.imp === 3) { const t = text('Out of money', { color: '#e4002b', h: 1.5 }); t.rotation.x = -Math.PI / 2; t.position.set(s.x + .6, -.55, 4.2); if (s.m.id !== 'falcon1-failures') g.add(t); } });
     // an arc from each idea to the day it became real
     this.arcs = []; stops.forEach(s => { if (s.m.kind !== 'idea') return; const e = stops.find(o => o.m.id === s.m.relatedTo); if (!e) return; const w = e.x - s.x, c = new T.CubicBezierCurve3(new T.Vector3(s.x, s.y + 2.6, 0), new T.Vector3(s.x + w * .18, Math.max(s.y, e.y) + 4 + w * .1, -1), new T.Vector3(e.x - w * .18, Math.max(s.y, e.y) + 4 + w * .1, -1), new T.Vector3(e.x, e.y + 4.3, 0));
-      const l = new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(160)), new T.LineDashedMaterial({ color: 0x9a9a9a, dashSize: .5, gapSize: .35 })); l.computeLineDistances(); g.add(l); this.arcs.push({ l, ids: [s.m.id, e.m.id] }); });
-    this.scene.add(g); this.dirty = true;
+      const l = new T.Line(new T.BufferGeometry().setFromPoints(c.getPoints(160)), new T.LineDashedMaterial({ color: 0x9a9a9a, dashSize: .5, gapSize: .35 })); l.computeLineDistances(); g.add(l); this.arcs.push({ l, c, a: s, b: e, ids: [s.m.id, e.m.id] }); });
+    this.pair = null; this.scene.add(g); this.dirty = true;
   }
-  go(i, jump) { const s = this.plan.stops[i]; if (!s) return; this.goal = s.x; this.zoomGoal = 0; if (jump || this.calm.matches) { this.pos = s.x; this.zoom = 0; this.y = null; } this.arcs.forEach(a => { const on = a.ids.includes(s.m.id); a.l.material.color.set(on ? 0x111111 : 0xb5b5b5); a.l.material.dashSize = on ? .7 : .35; }); this.dirty = true; }
-  overview(jump) { this.zoomGoal = 1; this.goal = 0; if (jump || this.calm.matches) { this.zoom = 1; this.pos = 0; } this.dirty = true; }
+  go(i, jump) { const s = this.plan.stops[i]; if (!s) return; this.goal = s.x; this.zoomGoal = 0; if (jump || this.calm.matches) { this.pos = s.x; this.zoom = 0; this.y = null; } this.pair = this.arcs.find(a => a.ids.includes(s.m.id)) || null; this.arcs.forEach(a => { const on = a.ids.includes(s.m.id); a.l.material.color.set(on ? 0x111111 : 0xb5b5b5); a.l.material.dashSize = on ? .7 : .35; }); this.dirty = true; }
+  overview(jump) { this.zoomGoal = 1; this.goal = 0; this.pair = null; this.resetView(); this.setInset(0, 0); if (jump || this.calm.matches) { this.zoom = 1; this.pos = 0; } this.dirty = true; }
+  // The ride: Musk travels the whole line without stopping, slower where there is something to read.
+  startRide(i, onStop, onEnd) { this.ride = { onStop, onEnd, at: -1, hold: 0, paused: false, speed: 1, puff: 0 }; this.pair = null; this.resetView(); this.pos = this.goal = i ? this.plan.stops[i].x : -7; this.zoomGoal = 0; this.y = null; this.rider.visible = true; this.dirty = true; }
+  stopRide() { this.ride = null; this.rider.visible = false; this.puffs.forEach(p => { p.o.visible = false; p.t = 9; }); this.dirty = true; }
+  skip(i) { const s = this.plan.stops[i]; if (!this.ride || !s) return; this.pos = this.goal = s.x; this.ride.at = i; this.ride.hold = 0; this.ride.onStop(i); this.dirty = true; }
+  flyRide(dt) {
+    const r = this.ride, S = this.plan.stops, step = dt * r.speed;
+    if (this.zoom > .02 && !this.calm.matches) return;
+    if (this.calm.matches) { r.hold -= step; if (r.hold <= 0) { if (r.at >= S.length - 1) { r.paused = true; return r.onEnd(); } r.at++; this.pos = S[r.at].x; r.hold = 3.6; r.onStop(r.at); } }
+    else {
+      const near = S.reduce((a, s) => Math.abs(s.x - this.pos) < Math.abs(a.x - this.pos) ? s : a), k = ease(Math.min(1, Math.abs(near.x - this.pos) / 3.4)), slow = near.m.kind === 'idea' ? 3.4 : near.m.imp === 3 ? 1.75 : 2.3;
+      this.pos += (slow + (10 - slow) * k) * step;
+      const i = S.findLastIndex(s => s.x - 3 <= this.pos); if (i > r.at) { r.at = i; r.onStop(i); }
+      if (this.pos > S.at(-1).x + 3) { r.paused = true; r.onEnd(); }
+    }
+    this.goal = this.pos;
+  }
+  poseRide(now, dt) {
+    const p = this.plan, r = this.ride, o = this.rider, u = o.userData, y = p.yAt(this.pos), k = (p.yAt(this.pos + 1) - p.yAt(this.pos - 1)) / 2, bob = this.calm.matches ? 0 : Math.sin(now / 420) * .1;
+    o.position.set(this.pos, y + 1.35 + bob, 3.7); const tilt = Math.max(-1.05, Math.min(.85, Math.atan(k))), e = Math.min(1, dt * 7); o.rotation.z += (tilt - o.rotation.z) * e;
+    const fall = k < -.15, up = fall ? 0 : k > .15 ? 1 : .35, f = (fall ? .001 : .75 + up * .55 + Math.sin(now / 45) * .12); u.flame.scale.set(f, Math.min(1, f), Math.min(1, f)); u.flame.visible = !fall;
+    [u.L, u.R].forEach((a, i) => { a.rotation.z += ((fall ? 2.5 : k > .15 && i ? 1.5 : -.35) - a.rotation.z) * e; }); u.man.rotation.z += ((fall ? .3 : k > .15 ? -.12 : 0) - u.man.rotation.z) * e;
+    if (!this.calm.matches && !r.paused && (r.puff -= dt) <= 0) { r.puff = fall ? .06 : .12; const q = this.puffs.reduce((a, b) => b.t > a.t ? b : a), c = Math.cos(o.rotation.z), s = Math.sin(o.rotation.z); q.t = 0; q.o.visible = true; q.big = fall ? .5 : .3; q.o.material.color.set(fall ? 0x4a4a4a : 0xcfcfcf); q.o.position.set(o.position.x - c * 2.4, o.position.y - s * 2.4, 3.6 + (Math.random() - .5) * .3); }
+    this.puffs.forEach(q => { if (!q.o.visible || r.paused) return; q.t += dt; const a = q.t / 1.1; if (a > 1) { q.o.visible = false; return; } q.o.scale.setScalar(q.big * (.35 + a)); q.o.material.opacity = .85 * (1 - a); });
+  }
+  // The visitor's own zoom and turn, on top of wherever the camera is
+  zoomBy(f) { const g = this.viewGoal; g.z = Math.max(.4, Math.min(this.zoomGoal ? 2.6 : 22, g.z * f)); this.moved(); }
+  turnBy(yaw, pitch) { const g = this.viewGoal, v = this.view; g.yaw += yaw; g.pitch = Math.max(-.35, Math.min(1.25, g.pitch + pitch)); v.yaw = g.yaw; v.pitch = g.pitch; this.moved(); }
+  resetView() { const v = this.view; v.yaw = Math.atan2(Math.sin(v.yaw), Math.cos(v.yaw)); this.viewGoal = { z: 1, yaw: 0, pitch: 0 }; this.moved(); }
+  // far enough back to hold the idea and the day it went live
+  showPair() { if (!this.pair) return; this.fit = this.fitPair(); this.viewGoal = { z: this.fit * 1.02, yaw: 0, pitch: 0 }; this.moved(); }
+  fitPair() { const { a, b } = this.pair, w = b.x - a.x, t = Math.tan(Math.PI / 12), free = 1 - Math.abs(this.insetGoal[0]) * 2 / Math.max(1, this.canvas.clientWidth); return Math.max((w * 1.22 + 9) / (2 * t * this.cam.aspect * Math.max(.4, free)), (this.peak() + 7) / (2 * t)) / 19.5; }
+  peak() { const { a, b } = this.pair; return Math.max(a.y, b.y) + 4 + (b.x - a.x) * .075 - Math.min(a.y, b.y); }
+  moved() { if (this.calm.matches) this.view = { ...this.viewGoal }; this.dirty = true; const g = this.viewGoal; this.onView?.(Math.abs(g.z - 1) > .02 || Math.abs(g.yaw) > .01 || Math.abs(g.pitch) > .01); }
+  // where the arc from idea to launch falls on the screen, once there is room to see it
+  arcOnScreen() { if (!this.pair || this.ride || this.zoom > .2 || this.view.z < Math.min(1.5, this.fit * .6)) return null; const w = this.canvas.clientWidth, h = this.canvas.clientHeight, v = new T.Vector3(); return this.pair.c.getPoints(60).map(p => { v.copy(p).project(this.cam); return v.z > 1 ? null : [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; }); }
+  // room taken by the full story, so the object stays in the free part of the view
+  setInset(x, y) { this.insetGoal = [x, y]; if (this.calm.matches) this.inset = [x, y]; this.dirty = true; }
   size() { const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setPixelRatio(Math.min(devicePixelRatio, 2)); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.dirty = true; }
   place() {
     const p = this.plan, a = this.cam.aspect, want = p.yAt(this.pos); this.y = this.y == null || this.calm.matches ? want : this.y + (want - this.y) * .16; if (Math.abs(want - this.y) > .01) this.dirty = true;
     const wide = Math.min(1, Math.max(0, (a - .8) / 1.2)), d = 24 - wide * 5, near = new T.Vector3(this.pos - 4.5 * wide - 1.5, this.y + 3.7, d), nearLook = new T.Vector3(this.pos - 1.6 * wide, this.y + 1.55 + (1 - wide) * 1.5, 0);
     // from far: stand at the beginning and look along the whole climb
     const t = p.top, far = new T.Vector3(-17 - 8 * wide, t * .52 + 5, 30 + (1 - wide) * 26), farLook = new T.Vector3(18 + 14 * wide, t * .36 + (1 - wide) * 4, -8), z = ease(this.zoom);
-    this.scene.fog.near = 40 + 40 * z; this.scene.fog.far = 150 + 130 * z; this.cam.position.lerpVectors(near, far, z); const look = nearLook.lerp(farLook, z); this.cam.lookAt(look);
-    const c = z > .5 ? 40 : this.pos, cy = z > .5 ? 6 : this.y, sp = z > .5 ? 60 : 15, k = this.sun.shadow.camera; this.sun.position.set(c - 9, cy + 22, 16); this.sun.target.position.set(c, cy, 0); if (k.right !== sp) { Object.assign(k, { left: -sp, right: sp, top: sp, bottom: -sp, near: 1, far: 80 }); k.updateProjectionMatrix(); }
+    const look = nearLook.lerp(farLook, z), off = near.lerp(far, z).sub(look), v = this.view, len = off.length(), smooth01 = q => ease(Math.max(0, Math.min(1, q)));
+    // zooming out drifts from the current stop to the middle of its idea and launch, then to the middle of the whole line
+    const home = look.clone(); let fit = 5; if (this.pair) { fit = this.fitPair(); const { a: i, b: e } = this.pair; home.set((i.x + e.x) / 2, Math.min(i.y, e.y) + this.peak() / 2, 0); }
+    this.fit = fit; if (!this.mid || this.calm.matches) this.mid = home.clone(); else { this.mid.lerp(home, .12); if (this.mid.distanceTo(home) > .05) this.dirty = true; }
+    if (z < .5 && !this.ride) { look.lerp(this.mid, smooth01((v.z - 1) / Math.max(.3, fit - 1))); look.lerp(new T.Vector3(p.width / 2, p.top / 2, 0), smooth01((v.z - fit * 1.25) / 9)); }
+    const r = len * v.z, yaw = Math.atan2(off.x, off.z) + v.yaw, pitch = Math.max(-.02, Math.min(1.5, Math.asin(off.y / len) + v.pitch)), far1 = Math.max(1, v.z);
+    this.cam.position.set(look.x + r * Math.cos(pitch) * Math.sin(yaw), Math.max(.2, look.y + r * Math.sin(pitch)), look.z + r * Math.cos(pitch) * Math.cos(yaw)); this.cam.near = Math.max(.3, r * .02); this.cam.updateProjectionMatrix();
+    this.scene.fog.near = (40 + 40 * z) * far1; this.scene.fog.far = (150 + 130 * z) * far1; this.cam.lookAt(look);
+    const wideSun = far1 > 1.6, c = z > .5 ? 40 : wideSun ? look.x : this.pos, cy = z > .5 ? 6 : wideSun ? look.y : this.y, sp = z > .5 ? 60 : wideSun ? Math.min(120, 15 * Math.ceil(far1)) : 15, m = Math.max(1, sp / 30), k = this.sun.shadow.camera; this.sun.position.set(c - 9 * m, cy + 22 * m, 16 * m); this.sun.target.position.set(c, cy, 0); if (k.right !== sp) { Object.assign(k, { left: -sp, right: sp, top: sp, bottom: -sp, near: 1, far: 80 * m }); k.updateProjectionMatrix(); }
+    const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (this.inset[0] || this.inset[1]) this.cam.setViewOffset(w, h, this.inset[0], this.inset[1], w, h); else this.cam.clearViewOffset();
   }
-  loop() {
-    requestAnimationFrame(this.loop); if (!this.plan) return;
-    if (!this.drag) { const d = this.goal - this.pos; if (Math.abs(d) > .004) { this.pos += Math.abs(d) < .01 ? d : d * (Math.abs(d) > 40 ? .12 : .075); this.dirty = true; } }
+  loop(now = 0) {
+    requestAnimationFrame(this.loop); if (!this.plan) return; const dt = Math.min(.05, (now - this.last) / 1000); this.last = now;
+    if (this.ride && !this.ride.paused) { this.flyRide(dt); this.dirty = true; }
+    this.inset.forEach((v, i) => { const g = this.insetGoal[i]; if (v !== g) { this.inset[i] = Math.abs(g - v) < .5 ? g : v + (g - v) * .16; this.dirty = true; } });
+    { const d = this.goal - this.pos; if (Math.abs(d) > .004) { this.pos += Math.abs(d) < .01 ? d : d * (Math.abs(d) > 40 ? .12 : .075); this.dirty = true; } }
+    const v = this.view, vg = this.viewGoal; for (const n in v) { const q = vg[n] - v[n]; if (q) { v[n] = Math.abs(q) < .0008 ? vg[n] : v[n] + q * .14; this.dirty = true; } }
     const e = this.zoomGoal - this.zoom; if (Math.abs(e) > .0005) { this.zoom += Math.sign(e) * Math.min(Math.abs(e), .018); this.dirty = true; }
-    if (!this.dirty) return; this.dirty = false; this.place(); this.gl.render(this.scene, this.cam);
+    if (!this.dirty) return; this.dirty = false; if (this.ride) this.poseRide(now, dt); this.place(); this.gl.render(this.scene, this.cam); this.onFrame?.();
   }
   input(pick) {
-    const c = this.canvas; let d = null;
-    c.addEventListener('pointerdown', e => { d = { x: e.clientX, p: this.pos, m: 0 }; c.setPointerCapture(e.pointerId); });
-    c.addEventListener('pointermove', e => { if (!d) return; const v = e.clientX - d.x; d.m = Math.max(d.m, Math.abs(v)); if (d.m > 6 && this.zoomGoal === 0) { this.drag = true; this.pos = Math.max(-2, Math.min(this.plan.width + 2, d.p - v * .028)); this.dirty = true; } });
-    const end = e => { if (!d) return; const m = d.m; d = null; const was = this.drag; this.drag = false; const S = this.plan.stops;
-      if (was) return pick(S.reduce((a, s) => Math.abs(s.x - this.pos) < Math.abs(a.x - this.pos) ? s : a).i);
-      if (m <= 6 && e.type === 'pointerup') { const b = c.getBoundingClientRect(), r = new T.Raycaster(); r.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), this.cam); let o = r.intersectObject(this.group, true).find(h => h.object.isMesh)?.object; while (o && o.userData.i == null) o = o.parent; if (o) pick(o.userData.i); } };
+    const c = this.canvas, down = new Map(); let moved = 0, gap = 0;
+    const spread = () => { const [a, b] = [...down.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    c.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button) return; if (!down.size) moved = 0; down.set(e.pointerId, { x: e.clientX, y: e.clientY }); c.setPointerCapture(e.pointerId); if (down.size === 2) { gap = spread(); moved = 99; } });
+    c.addEventListener('pointermove', e => { const p = down.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; if (down.size === 1) { moved += Math.abs(dx) + Math.abs(dy); if (moved <= 6) return; this.turnBy(-dx * .006, dy * .005); } p.x = e.clientX; p.y = e.clientY; if (down.size === 2) { const n = spread(); if (n > 10) { this.zoomBy(gap / n); gap = n; } } });
+    const end = e => { if (!down.delete(e.pointerId)) return; if (moved > 6 || e.type !== 'pointerup') return;
+      const b = c.getBoundingClientRect(), r = new T.Raycaster(); r.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), this.cam); let o = r.intersectObject(this.group, true).find(h => h.object.isMesh)?.object; while (o && o.userData.i == null) o = o.parent; if (o) pick(o.userData.i); };
     c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+    c.addEventListener('wheel', e => { e.preventDefault(); this.zoomBy(Math.exp(Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode ? 30 : 1))) * (e.ctrlKey ? .01 : .0016))); }, { passive: false });
+    c.addEventListener('contextmenu', e => { e.preventDefault(); this.resetView(); });
   }
 }

@@ -92,6 +92,18 @@ export const MODELS = {
   'cybertruck-end': P => grp(rot(at(grp(slab(BODY.truck[0], 2, P.a, .1, [(190 - 124) * S, .34]), slab(BODY.truck[1], 2.06, P.b, 0, [(190 - 124) * S, .34]), wheels(P, [155])), 0, .1), 0, 0, .13), rot(at(cyl(.4, .34, P.b), -1.9, .2, 1.2), .15), chips(P, [[-.9, .15, 1.4, .16], [-.5, .1, 1.5, .12], [-1.2, .1, 1.7, .1]]))
 };
 
+// A small simple figure of Musk riding a Starship. It flies along +x. userData holds the parts that move.
+export function rider() {
+  const P = { a: mats.pale, b: mats.ink, c: mats.red, d: mats.mid }, skin = toon(0xd9d9d9), rocket = grp(ship(P)); rocket.rotation.set(0, Math.PI / 2 - .3, -Math.PI / 2, 'ZYX');
+  const flame = grp(rot(mesh(new T.ConeGeometry(.3, 1.5, 20), mats.red, -.75), 0, 0, Math.PI / 2), rot(mesh(new T.ConeGeometry(.15, .85, 16), mats.pale, -.42), 0, 0, Math.PI / 2));
+  const arm = s => { const g = grp(rod([0, 0, 0], [.3, -.06, s * .06], .085, mats.black), rod([.3, -.06, s * .06], [.6, .1, s * .02], .07, mats.black), ball(.09, skin, .66, .13, s * .02)); g.position.set(.02, .74, s * .26); return g; };
+  const L = arm(1), R = arm(-1), head = grp(ball(.25, skin, 0, .27, 0), rot(mesh(new T.SphereGeometry(.28, 24, 12, 0, Math.PI * 2, 0, Math.PI * .5), mats.black, -.02, .3, 0), 0, 0, .55), box(.07, .07, .09, skin, .25, .25), cyl(.09, .16, skin, 0, .02)); head.position.set(.02, .92, 0);
+  const man = grp(at(mesh(new T.CapsuleGeometry(.23, .42, 6, 16), mats.black), 0, .5), head, L, R, [-1, 1].map(s => [rod([0, .16, s * .16], [.42, .12, s * .42], .12, mats.ink), rod([.42, .12, s * .42], [.36, -.42, s * .46], .1, mats.ink), box(.3, .12, .17, mats.black, .42, -.5, s * .46)]));
+  man.position.set(1.05, .36, 0); man.scale.setScalar(1.12);
+  const g = grp(rocket, man), solids = []; g.traverse(o => o.isMesh && solids.push(o)); solids.forEach(o => { o.castShadow = true; o.add(new T.Mesh(o.geometry, hull)); });
+  const body = grp(g, flame); body.position.x = -1.2; const out = grp(body); out.userData = { flame, L, R, man }; return out;
+}
+
 // ink outline drawn by a slightly inflated shell seen from the inside
 const hull = new T.ShaderMaterial({ side: T.BackSide, vertexShader: 'void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*.028;gl_Position=projectionMatrix*p;}', fragmentShader: 'void main(){gl_FragColor=vec4(.05,.05,.05,1.);}' });
 const line = new T.LineBasicMaterial({ color: 0x3d3d3d }), blank = new T.MeshBasicMaterial({ color: 0xffffff, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });

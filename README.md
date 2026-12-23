@@ -13,9 +13,14 @@ npm run dev
 
 `npm run build` writes the site to `dist/`. Every push to `main` builds and deploys it to GitHub Pages. In the repository settings, Pages > Source must be set to GitHub Actions.
 
+## Controls
+
+Scroll or pinch to zoom, drag to turn, right click to reset. Arrow keys move between entries, `+`, `-` and `0` zoom and reset, `F` goes full screen, `Esc` closes the full story or ends the ride.
+
 ## Where things are
 
 - `src/milestones.json`: every entry, with dates, text, importance (`imp`: 3 defining, 2 major, 1 minor, 0 idea) and sources
-- `src/models.js`: one simple 3D object per entry
-- `src/world.js`: the line, the falls, the camera
-- `src/main.js`: page state, filters, quotes and timeline
+- `src/leonardo.json`: the Leonardo and Musk comparison on the landing page
+- `src/models.js`: one simple 3D object per entry, and Musk on his Starship
+- `src/world.js`: the line, the falls, the camera and the ride
+- `src/main.js`: page state, filters, quotes, timeline and full stories
