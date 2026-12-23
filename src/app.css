@@ -77,7 +77,7 @@ body.over{display:block;overflow-y:auto}.over #duo{height:auto;overflow:visible}
 #story{height:70%}#story header>p{font-size:16px}.body{font-size:18px}
 #panel,#panel.failure,#panel.idea{padding:18px 20px 24px}
 body.sheet:not(.over):not(.riding):not(.reading) #view{flex:none;height:auto}.sheet:not(.over):not(.riding):not(.reading) #gl,.sheet:not(.over) #quote{display:none}.sheet #top{position:static;padding:14px 16px}.sheet:not(.over):not(.riding):not(.reading) #panel{flex:1;height:auto;max-height:none}
-#panel{height:auto;max-height:52dvh}.more,.mq,#panel .lk{display:none}.yr{font-size:52px}#ride .yr{font-size:44px}
+#panel{height:auto;max-height:62dvh}.more,.mq,#panel .lk{display:none}.yr{font-size:52px}#ride .yr{font-size:44px}
 .over #gl{position:static;display:block;height:30dvh;touch-action:pan-y}
 .reading #ride{display:none}
 }
