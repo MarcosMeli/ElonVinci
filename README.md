@@ -2,7 +2,7 @@
 
 Elon Musk's milestones and failures as one 3D line, from 2002 to today. Built with Three.js and Vite.
 
-Live page: https://marcosmeli.github.io/ElonVinci/
+Live page: http://elon.devoo.com/
 
 ## Run it
 
