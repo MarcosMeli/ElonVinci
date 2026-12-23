@@ -37,6 +37,15 @@ export const MOTION = {
   optimus: [3.4, ($, t) => { const up = io(cl(t, .1, .7)) * (1 - io(cl(t, 2.7, 3.4))); $('arm').rotation.z += up * (2.6 + .35 * Math.sin(t * 9)); }],
   'double-catch': [4.4, ($, t) => { const q = cl(t, 0, 3), o = $('rk'); o.position.y += 11 * (1 - q) ** 2; o.rotation.z += .08 * Math.sin(q * 7) * (1 - q); const open = 1 - io(cl(t, 2.6, 3.6)); $('a0').rotation.y += .7 * open; $('a1').rotation.y -= .7 * open; flame($, t < 3.1 ? .7 : 0); }],
   'solar-roof': [2.8, ($, t) => { for (let i = 0; i < 12; i++) { const q = bounce(cl(t, i * .16, i * .16 + .6)); $('t' + i).position.y += 3.4 * (1 - q); pop($, 't' + i, t > i * .16 ? 1 : 0); } }],
+  // planned: the movement shows what is meant to happen, and the object stays see-through
+  'future-fsd': [3.2, ($, t) => { $('all').position.x -= 3.4 * (1 - out(cl(t, 0, 2.4))); $('turn').rotation.z += 1.5 * Math.sin(cl(t, .2, 3.2) * Math.PI * 2) * (1 - .4 * cl(t, .2, 3.2)); }],
+  'future-terafab': [3, ($, t) => { [0, 1].forEach(i => { const q = Math.max(.01, io(cl(t, i * .4, 1 + i * .4))), o = $('stack' + i); o.scale.y *= q; o.position.y -= 1.65 * (1 - q); }); const q = out(cl(t, 1.4, 2.8)); $('chip').position.z += 1.6 * Math.sin(q * Math.PI); $('chip').position.y += .9 * Math.sin(q * Math.PI); pop($, 'chip', out(cl(t, 1.3, 1.8))); }],
+  'future-starmind': [3.2, ($, t) => { $('all').position.x -= 3.5 * (1 - out(cl(t, 0, 1.7))); $('all').position.y += 1.2 * (1 - out(cl(t, 0, 1.7))); ['w-1', 'w1'].forEach(n => { $(n).scale.x *= Math.max(.02, io(cl(t, 1.2, 2.8))); }); }],
+  'future-moon-landing': [3.8, ($, t) => { const q = cl(t, 0, 3), o = $('rk'); o.position.y += 9 * (1 - q) ** 2; o.rotation.z += .1 * Math.sin(q * 8) * (1 - q); flame($, t < 3.05 ? .25 + .75 * Math.min(1, 4 * (1 - q)) : 0); }],
+  'future-optimus': [4, ($, t) => { [0, 1, 2].forEach(i => { const a = i * .5, up = io(cl(t, .1 + a, .6 + a)) * (1 - io(cl(t, 2.2 + a, 2.9 + a))); $('wave' + i).rotation.z += up * (2.6 + .3 * Math.sin(t * 9 + i)); }); }],
+  'future-artemis': [3.4, ($, t) => { $('man').position.y += .9 * Math.abs(Math.sin(cl(t, 0, 2.2) * Math.PI * 2)) * (1 - .5 * cl(t, 0, 2.2)); const q = bounce(cl(t, 1.9, 2.9)); $('flag').position.y += 3 * (1 - q); pop($, 'flag', t > 1.9 ? 1 : 0); }],
+  'future-mars': [4, ($, t) => { [0, 1].forEach(i => { $('s' + i).position.y += 8 * (1 - cl(t, i * .8, 2 + i * .8)) ** 2; }); pop($, 'd0', out(cl(t, 2.6, 3.8))); }],
+  'future-moon-city': [3.6, ($, t) => { [0, 1, 2, 3].forEach(i => pop($, 'd' + i, out(cl(t, .1 + i * .5, 1.1 + i * .5)))); $('s0').position.y += 7 * (1 - cl(t, 1, 3.4)) ** 2; }],
   // what broke
   'idea-cybertruck': [2.6, ($, t) => { const hit = cl(t, .3, .9), o = $('ball'), off = cl(t, .9, 2); const a = 1 - off; o.position.x += 1.8 * (1 - hit) - .8 * a; o.position.y += .9 * (1 - hit) + 1.57 * (1 - bounce(off)); o.position.z += 6 * (1 - hit) - .3 * a; o.visible = t > .3; pop($, 'crack', t >= .9 ? .35 + .65 * out(cl(t, .9, 1.15)) : 0); $('all').rotation.z += .05 * wave(t, .9, 1.6, 2); }],
   'falcon1-failures': [2.4, ($, t) => { [0, 1, 2].forEach(i => { const q = bounce(cl(t, i * .45, i * .45 + 1)); $('k' + i).position.y += 8 * (1 - q); $('k' + i).rotation.z += 2.4 * (1 - q); }); pop($, 'chips', out(cl(t, .7, 1.4))); }],
@@ -52,6 +61,8 @@ export const MOTION = {
   'solar-roof-end': [2, ($, t) => { [0, 1, 2].forEach(i => { const q = bounce(cl(t, .2 + i * .4, 1 + i * .4)); $('f' + i).position.y += 2.4 * (1 - q); $('f' + i).position.z -= .9 * (1 - q); $('f' + i).rotation.x += .6 * (1 - q); }); }],
   'cybertruck-end': [2, ($, t) => { const q = bounce(cl(t, .5, 1.3)); $('truck').rotation.z += .13 * (1 - q); $('wheel').position.x -= .7 * (1 - out(cl(t, .5, 1.8))); $('wheel').rotation.x += Math.PI / 2 * (1 - q); $('wheel').position.y += .2 * (1 - q); pop($, 'chips', out(cl(t, .9, 1.4))); }]
 };
+
+MOTION['future-roadster'] = MOTION['flying-car'];
 
 // Poses one object at time t. Without a movement it does nothing.
 export function pose(obj, id, t) {

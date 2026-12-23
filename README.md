@@ -17,6 +17,8 @@ npm run dev
 
 Scroll or pinch to zoom, drag to turn, right click to reset. Arrow keys move between entries, `+`, `-` and `0` zoom and reset, `F` goes full screen, `Esc` closes the full story or ends the ride.
 
+The Future button shows or hides what is only planned. It is on by default.
+
 ## Light and dark
 
 The page is dark unless the device asks for light. Page colours are at the top of `src/app.css`, and the 3D colours are in `src/world.js` and `src/models.js`.
