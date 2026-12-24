@@ -1,0 +1,10 @@
+/* Only what the Neuralink page has of its own: the thread counter, and the two tables on the first screen */
+#thr{position:absolute;right:4vw;top:82px;width:176px;background:var(--bg);padding:10px 12px;pointer-events:none}#thr svg{display:block;width:100%}#thr rect{fill:none;stroke:var(--fg);stroke-width:.8}#thr .on{fill:#ffb300;stroke:#ffb300}#thr p{font-size:15px;font-weight:700;margin-top:7px}#thr small{font-size:13px}.over #thr{display:none}
+#mini .pin{fill:var(--bg)}
+#score{display:none;flex:none;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--fg)}.over #score{display:grid}#score table{border-collapse:collapse;width:100%;font-size:15px}#score caption{text-align:left;font-weight:800;font-size:20px;padding:12px 4vw 4px}
+#score td,#score th{padding:6px 10px;text-align:left;border-top:1.5px solid var(--fg);font-weight:500;line-height:1.2}#score tbody th{font-weight:800;font-size:17px;white-space:nowrap}#score tr>:first-child{padding-left:4vw}#score thead>tr>*{border:0;font-size:14px;vertical-align:bottom;padding-block:2px}#score .due td:last-child{font-weight:800}
+#score .bad{color:var(--red)}#score .ver{background:var(--panel);color:#fff}#score .ver caption{background:var(--panel);color:#fff}#score .ver td,#score .ver th{border-color:#ffffff55}#score .note{grid-column:1/-1;font-size:14px;padding:9px 4vw;border-top:1.5px solid var(--fg)}
+@media(prefers-color-scheme:dark){#score .bad{color:#ff4a63}}
+@media(max-height:820px) and (min-width:621px){#score table{font-size:14px}#score td,#score tbody th{padding-block:4px;font-size:14px}#score caption{font-size:17px;padding-top:8px}#score .note{font-size:13px;padding-block:6px}}
+@media(max-width:1000px){#score{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#score caption{padding-inline:20px}#score tr>:first-child{padding-left:20px}#score td,#score th{padding-inline:6px}#score .note{padding:14px 20px 24px;font-size:15px}#thr{right:12px;top:112px;width:112px;padding:6px 8px}#thr p{font-size:12px;margin-top:4px}#thr small{display:none}}

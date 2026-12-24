@@ -16,6 +16,16 @@ https://marcosmeli.github.io/ElonVinci/Starship/ is a separate page, with every 
 
 Add `#flight-5` (or any other id) to the address to open one entry directly.
 
+## The Neuralink page
+
+https://marcosmeli.github.io/ElonVinci/Neuralink/ is a separate page, with every step of Neuralink, the setbacks, and each version of the implant and the robot. It is in English only.
+
+- `entries.js`: every entry, with its text, sources and captions, and the two tables on the first screen
+- `scenes.js`: one animation per entry. `dive()` goes from the room into the brain, and `thr` in a scene feeds the thread counter
+- `body.js`: the brain, a slice of skull and brain, neurons, the threads, people and animals
+- `hardware.js`: the implants, needle, robots, robotic arm and screens
+- `land.js`: a coarse map of the land, for the globe
+
 ## The workshop page
 
 https://marcosmeli.github.io/ElonVinci/Workshop/ is a table with one sheet per topic: a drawing after Leonardo, and on it the matching object. It opens the other pages. It is in English only, and uses the objects, movements and entries in `src/`.
@@ -38,7 +48,7 @@ Everything in `shared/` is used by every page, so a change there changes them al
 - `world.js`: the 3D view, the line, and how a visitor zooms, turns and moves
 - `shapes.js`: simple solids, time curves and text for models
 
-Pages made of animated scenes, like Starship, share more:
+Pages made of animated scenes, like Starship and Neuralink, share more:
 
 - `scene-page.js`, `scene-page.css`: the whole page, with its play buttons, panel, filters and tour
 - `scene-world.js`: the stages on the line, the camera and the clock
@@ -64,7 +74,7 @@ An entry, in order of date:
 ```
 
 - `kind`: `win` and `mixed` (with `lift`, how far the line climbs), `loss` (with `drop`), `plan` (dashed, with `lift`), or a kind of the page's own named in `quiet`, like the engines and pads of Starship
-- `when` replaces the date shown, and `first` adds a line under the result
+- `when` replaces the date shown, `year` replaces the large year for a plan without a date, and `first` adds a line under the result
 - `beats`: captions, each with the second it appears
 
 A scene is a function that returns what `stage(left, right)` gives, plus:
