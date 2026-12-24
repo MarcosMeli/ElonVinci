@@ -5,10 +5,9 @@ import { mats, mesh, box, cyl, ball, ring, lathe, rot, at, grp, rod, bake, words
 import { raptor, burn, plume, RINGS } from './raptor.js';
 import { ship, booster, starhopper, tank, mk1, pad, tower, stand, satellite, PAD, R } from './vehicles.js';
 import { burst, boom, splash } from './effects.js';
+import { stage, put, cord } from './stage.js';
+import { PAD_SCENES } from './pads.js';
 
-// puts a vehicle at x, y (its base when upright), turned about its middle. `roll` spins it on its own axis.
-function put(o, x, y, a = 0, roll = -.6) { const h = (o.userData.H || 3) / 2; o.position.set(x + Math.sin(a) * h, y + h - Math.cos(a) * h, o.position.z); o.rotation.set(0, roll, a, 'ZYX'); }
-function stage(l, r) { const root = new T.Group(), fx = []; return { l, r, root, fx, add: (...o) => { root.add(...o); return o[0]; }, at(t0, o) { root.add(o); fx.push([t0, o]); return o; }, ages(t) { fx.forEach(([t0, o]) => o.userData.age(t - t0)); }, rest: 0 }; }
 const concrete = (x, w, d = 2.6) => box(w, .1, d, mats.mid, x, .05, 0);
 
 // ---------------------------------------------------------------- engines
@@ -68,7 +67,6 @@ const GROUND = {
 const ground = id => { const s = stage(5, 5); testStand(s); GROUND[id](s); return s; };
 
 // ---------------------------------------------------------------- hops
-const cord = (s, r = .014) => { const o = s.add(cyl(1, 1, mats.line, 0, 0, 0, 1, 5)), a = new T.Vector3(), b = new T.Vector3(), up = new T.Vector3(0, 1, 0); return (p, q) => { a.set(...p); b.set(...q); o.scale.set(r, a.distanceTo(b), r); o.position.copy(a).add(b).multiplyScalar(.5); o.quaternion.setFromUnitVectors(up, b.sub(a).normalize()); }; };
 function tethered() {
   const s = stage(5, 5), v = starhopper(), k = 1.6; v.scale.setScalar(k); s.add(v); s.add(concrete(0, 5)); const cords = [0, 1, 2].map(() => cord(s, .025)); s.at(.8, burst('dust', { size: 1.7, life: 3 }));
   s.dur = 5; s.pose = t => { const y = key(t, [.9, 0], [1.6, .34], [2.7, .34], [3.4, 0]), taut = y > .3; v.position.set(0, .1 + y + (taut ? .012 * Math.sin(t * 50) : 0), 0); burn(v.userData.flame, .3 * span(t, .7, .9) * (1 - span(t, 3.4, 3.5)), t); cords.forEach((c, i) => { const a = i / 3 * Math.PI * 2 + .5; c([Math.cos(a) * .95, .16 + y, Math.sin(a) * .95], [Math.cos(a) * 1.55, .1, Math.sin(a) * 1.3]); }); s.ages(t); }; s.cam = () => [0, 1.6, 4.4, 5]; return s;
@@ -113,7 +111,7 @@ const D = [4, 27], G = [6, 40]; // where in the sky the ship releases satellites
 // o.boost: catch | splash | burst | boom | none    o.ship: catch | fire | float | reentry | climb | none
 function flight(o) {
   const V = o.v, s = stage(8.6, 13.2), two = V === 3, b = booster(V, { solid: o.solid }), v = ship(V, { scorched: o.scorched }), bh = b.userData.H - (V === 3 ? .02 : .02), sh = v.userData.H, bf = b.userData.flame, sf = v.userData.flame, tw = tower(two);
-  s.add(b, v, tw); s.add(at(pad(two), PX, 0)); tw.position.set(PX - 1.35, 0, 0);
+  s.add(b, v, tw); s.add(at(pad(two, { plate: !o.wreck }), PX, 0)); tw.position.set(PX - 1.35, 0, 0);
   s.add(box(12.2, 1.25, 3.7, mats.sea, 7, -.52)); s.add(bake(grp(Array.from({ length: 12 }, (_, i) => box(.7 + i % 3 * .3, .02, .05, mats.pale, 1.7 + i * 1.0, .115, (i * 7 % 5 - 2) * .6)))));
   const sep = 4, tB = 9, land = o.boost === 'catch' ? HELD : 0, home = o.boost === 'catch' || o.divert, bx = o.boost === 'catch' ? PX : SEA1, only = o.only;
   const up = [[.7, PX, PAD], [1.7, PX + .02, PAD + .9], [3, PX + 1.4, 8.4], [sep, PX + 4.2, 15.4]], lean = [[1.3, 0], [sep, -.48]];
@@ -128,7 +126,7 @@ function flight(o) {
   const tx = caught ? PX : SEA2, end = caught ? SHIPHELD : -.45, down = caught ? [[C, tx - 11, 25], [C + 1.6, tx - 4.4, 13.4], [C + 2.7, tx - .7, 6.8], [C + 3.5, tx - .02, 4.5], [E, tx, end]] : [[C, tx - 9.4, 25], [C + 1.6, tx - 3.6, 13], [C + 2.7, tx - .5, 5], [C + 3.5, tx, 1.7], [E, tx, end]];
   const dive = [[C, -1.12], [C + 1.4, -1.36], [C + 2.6, -1.45], [C + 3.3, .12], [E, 0]];
 
-  s.at(.45, burst('dust', { x: PX, size: o.wreck ? 3.6 : 2.6, n: o.wreck ? 120 : 80, life: 3.4 })); if (o.wreck) s.at(.8, (() => { const d = boom({ x: PX, y: .4, size: 1.6, n: 1, bits: 40, floor: .1, scale: .17, tile: 1 }); return d; })());
+  s.at(.45, burst(o.wreck ? 'dust' : 'vapour', { x: PX, size: o.wreck ? 3.6 : 2.2, n: o.wreck ? 120 : 80, life: 3.4 })); // water on the pad makes steam from Flight 2 on if (o.wreck) s.at(.8, (() => { const d = boom({ x: PX, y: .4, size: 1.6, n: 1, bits: 40, floor: .1, scale: .17, tile: 1 }); return d; })());
   if (o.boost === 'splash' || hard) s.at(tB - .1, at(splash({ x: bx, size: hard ? 1.9 : 1.1 }), bx, 0)); if (hard) s.at(tB, boom({ x: bx, y: .3, size: 1.1, n: 50, bits: 26, sink: true, tile: 0 }));
   if (o.boost === 'burst') s.at(cut, boom({ x: 2, y: 19.4, size: 1.9, floor: null, n: 110, bits: 34, tile: 0, push: [1, -.4] })); if (o.boost === 'boom') { s.at(cut, boom({ x: bx, y: low + 1.7, size: 1.8, n: 110, bits: 34, sink: true, tile: 0 })); s.at(cut + .5, splash({ x: bx, size: 1.5 })); }
   if (climb) s.at(gone, boom({ x: 9.2, y: 27.6, size: 2, floor: null, n: 120, bits: 70, push: [2.4, .3], seed: o.seed || 6, g: 1.4, life: 3.4 })); if (o.ship === 'reentry') s.at(gone, boom({ x: tx - 4.2, y: 15.6, size: 1.7, floor: null, n: 110, bits: 60, push: [2.6, -2.2], g: 2 }));
@@ -195,6 +193,7 @@ function planned() {
 }
 
 export const SCENES = {
+  ...PAD_SCENES,
   'raptor-2016': () => firing({ v: 2, scale: .62, from: 1, to: 4, dur: 6, flame: 4 }), 'raptor-2019': () => firing({ v: 1, scale: 1.05, from: 1.2, to: 5, dur: 7, gauge: true }),
   'raptor-vacuum': vacuum, 'raptor-2': redesign, 'raptor-31': () => base([20, 7]), 'raptor-3': lineup, 'raptor-33': () => base([], true),
   'hopper-tether': tethered, 'hopper-20': () => hop({ make: starhopper, k: 1.35, high: 1.7, side: true, dur: 6.4 }), 'hopper-150': () => hop({ make: starhopper, k: 1.35, high: 7.5, side: true, dur: 7.6 }),

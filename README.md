@@ -6,11 +6,13 @@ Live page: https://marcosmeli.github.io/ElonVinci/
 
 ## The Starship page
 
-https://marcosmeli.github.io/ElonVinci/Starship/ is a separate page, with every Starship flight, every vehicle lost on the ground and the Raptor engine versions. All of it is in `Starship/`, and it shares no code or text with the main page. It is in English only.
+https://marcosmeli.github.io/ElonVinci/Starship/ is a separate page, with every Starship flight, every vehicle lost on the ground, the Raptor engine versions, and the launch tower and pads. All of it is in `Starship/`, and it shares no code or text with the main page. It is in English only.
 
 - `flights.js`: every entry, with its text, vehicle versions, sources and the captions (`beats`) shown during its animation
 - `scenes.js`: one animation per entry. Each is a function of time, so it can be paused and dragged. `flight({...})` builds a full flight from a few options
-- `raptor.js` and `vehicles.js`: the engines, ships, boosters, prototypes and tower
+- `pads.js`: the animations of the launch tower and the two pads
+- `stage.js`: what every scene starts from
+- `raptor.js` and `vehicles.js`: the engines, ships, boosters, prototypes, tower and pads
 - `effects.js`: explosions, vapour, debris and splashes
 - `world.js`, `main.js`, `page.css`: the line and camera, the page, and its look
 

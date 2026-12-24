@@ -10,7 +10,7 @@ const VIEW = { z: 1, yaw: 0, pitch: 0, x: 0, y: 0 }, FOV = 30, TAN = Math.tan(FO
 // Successes lift the line, losses drop it. Stages are as wide as their scene needs.
 export function layout(list, sizes) {
   let level = 4, x = 0, prev = null; const stops = list.map((m, i) => {
-    if (m.kind === 'win' || m.kind === 'mixed' || m.kind === 'plan') level += m.lift; if (m.kind === 'engine') level += .35;
+    if (m.kind === 'win' || m.kind === 'mixed' || m.kind === 'plan') level += m.lift; if (m.kind === 'engine' || m.kind === 'pad') level += .35;
     const y = m.kind === 'loss' ? Math.max(1.4, level - m.drop) : level, { l, r } = sizes(m.id);
     if (prev) x += prev.r + 6 + Math.abs(y - prev.y) * .8 + l; return prev = { m, i, x, y, l, r, level };
   });
