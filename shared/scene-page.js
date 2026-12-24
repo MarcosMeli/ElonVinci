@@ -21,7 +21,7 @@ export async function scenePage({ entries, scenes, intro, filters, newest, quiet
 
   function panel() {
     const m = entries.find(f => f.id === S.id), i = idx(), p = $('#panel'); p.className = quiet.includes(m.kind) ? m.kind + ' quiet' : m.kind; p.scrollTop = 0;
-    p.innerHTML = `<div class="side"><p class="yr">${m.date.slice(0, 4)}</p><div class="nav">${stepButtons(i, plan.stops.length)}</div></div>
+    p.innerHTML = `<div class="side"><p class="yr">${m.year || m.date.slice(0, 4)}</p><div class="nav">${stepButtons(i, plan.stops.length)}</div></div>
     <div class="head"><p>${m.when || day(m.date)}</p><h2>${esc(m.name)}</h2><p class="res">${esc(m.result)}</p>${m.first ? `<p class="first">${esc(m.first)}</p>` : ''}</div>
     <dl>${m.spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     <div class="txt"><p>${esc(m.what)}</p><p>${esc(m.why)}</p><p class="src">${t('sources')}: ${m.src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}</p></div>`;

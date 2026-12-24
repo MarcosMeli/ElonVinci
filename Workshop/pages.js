@@ -7,7 +7,7 @@ export const PAGES = [
   { id: 'tesla', model: 'tesla', name: 'Tesla',
     leo: ['1478', 'He drew a cart that moves by itself', 'Springs and gears drove it for a few metres. It was meant to amaze guests at court, not to carry anyone.', 'Museo Galileo: the self-propelled cart', 'https://mostre.museogalileo.it/motus/en/il-carro-automotore-en'],
     musk: ['Every car, and the year it almost ended', 'From the Roadster to the Cybercab, with the near-bankruptcy and the Model 3 “production hell”.'] },
-  { id: 'neuralink', model: 'neuralink', name: 'Neuralink',
+  { id: 'neuralink', model: 'neuralink', name: 'Neuralink', href: '../Neuralink/',
     leo: ['1509', 'He looked inside the brain', 'He injected molten wax into its hollows to learn their true shape. In all he dissected perhaps thirty bodies.', 'Royal Collection Trust: Leonardo’s study of anatomy', 'https://www.rct.uk/collection/stories/leonardo-in-the-royal-collection/leonardos-study-of-anatomy'],
     musk: ['A journey inside the brain', 'Follow the threads to the implant, and see what the patients can do with it.'] },
   { id: 'optimus', model: 'optimus', name: 'Optimus', href: '../Optimus/',
