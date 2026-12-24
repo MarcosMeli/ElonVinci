@@ -1,0 +1,22 @@
+{
+  "language": "Language",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "reset": "Reset view",
+  "timeline": "Timeline",
+  "prev": "Previous",
+  "next": "Next",
+  "screen": "Full screen",
+  "screenOff": "Leave full screen",
+  "pause": "Pause",
+  "sources": "Sources",
+  "nogl3d": "This browser cannot show the 3D view. The text and the timeline still work.",
+  "hint": "Drag to turn, scroll to zoom",
+  "play": "Play",
+  "replay": "Play again",
+  "slow": "Slow",
+  "seek": "Position in the animation",
+  "tour": "Play it all",
+  "tourStop": "Stop the tour",
+  "show": "What to show"
+}

@@ -1,7 +1,8 @@
+import '../shared/base.css';
 import './app.css';
 import { DATA, PAIRS, QUOTES, t, count, day, lower, onLanguage, kept } from './i18n.js';
+import { $, esc, icon, stepButtons, choices, timeline, controls, start3D } from '../shared/controls.js';
 import { World, layout, time } from './world.js';
-const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const TODAY = '2026-12-23';
 const when = m => m.dateText || (m.endDate ? t('to', { a: day(m.date), b: day(m.endDate) }) : day(m.date));
 const gap = (a, b) => { const days = Math.round((Date.parse(b.date) - Date.parse(a.date)) / 864e5); if (days < 90) return count('day', days); const n = Math.round((time(b) - time(a)) * 12), y = n / 12 | 0, r = n % 12; return y && r ? t('and', { a: count('year', y), b: count('month', r) }) : y ? count('year', y) : count('month', r); };
@@ -12,12 +13,12 @@ const pick = () => DATA.filter(m => m.kind === 'future' ? S.future && S.kd === '
 const idx = () => Math.max(0, plan.stops.findIndex(s => s.m.id === S.id));
 
 // The kind filter still works, but its buttons are hidden for now
-function filters() { $('#flt').innerHTML = [['lv', LV, t('importance')], ['kd', KD, t('kind')]].map(([k, o, n]) => `<span role="group" aria-label="${n}"${k === 'kd' ? ' hidden' : ''}>${o.map(([v, name]) => `<button id="${k}-${v}" data-${k}="${v}" aria-pressed="${S[k] === v}">${name}</button>`).join('')}</span>`).join('') + `<span><button id="future" aria-pressed="${S.future}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${S.future ? 'M4 13L10 19L20 6' : 'M4 4H20V20H4Z'}"/></svg>${t('future')}</button></span>`; }
+function filters() { $('#flt').innerHTML = [['lv', LV, t('importance')], ['kd', KD, t('kind')]].map(([k, o, n]) => `<span role="group" aria-label="${n}"${k === 'kd' ? ' hidden' : ''}>${choices(k, o, S[k])}</span>`).join('') + `<span><button id="future" aria-pressed="${S.future}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${S.future ? 'M4 13L10 19L20 6' : 'M4 4H20V20H4Z'}"/></svg>${t('future')}</button></span>`; }
 const look = m => m.kind === 'future' ? 'idea future' : m.kind; // plans share the outlined look of ideas
 function panel() {
   const m = DATA.find(d => d.id === S.id), i = idx(), other = DATA.find(d => m.kind === 'idea' ? d.id === m.relatedTo : d.id === m.ideaId), p = $('#panel');
   p.className = look(m); const b = (h, x) => x ? `<div><h3>${h}</h3><p>${esc(x)}</p></div>` : '';
-  const nav = `<div class="nav"><button id="prev" data-step="-1" ${i ? '' : 'disabled'} aria-label="${t('prev')}"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><button id="next" data-step="1" ${i < plan.stops.length - 1 ? '' : 'disabled'} aria-label="${t('next')}"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button></div>`;
+  const nav = `<div class="nav">${stepButtons(i, plan.stops.length)}</div>`;
   p.innerHTML = `<div class="side"><div class="yr">${m.date.slice(0, 4)}</div>${nav}</div><div class="txt"><p class="d">${when(m)}${m.dateMeaning ? ', ' + esc(lower(m.dateMeaning)) : m.kind === 'idea' ? ', ' + t('onlyIdea') : m.kind === 'future' ? ', ' + t('planned') : ''}</p><h2>${esc(m.name)}</h2><p>${esc(m.summary)}</p><div class="act"><button class="full" id="full">${t('full')}</button>${m.id === 'brink-2008' && world && !world.calm.matches ? `<button class="full line" id="again">${t('play2008')}</button>` : ''}${other && world ? `<button class="full line" id="both">${t('both')}</button>` : ''}${other ? `<button class="lk" id="twin" data-go="${other.id}">${m.kind === 'idea' ? t('liveLater', { gap: gap(m, other) }) : t('ideaEarlier', { gap: gap(other, m) })}</button>` : ''}</div></div>
     <div class="more">${m.kind === 'failure' ? b(t('after'), m.status) : m.kind === 'idea' ? b(t('wentLive'), m.status) : m.kind === 'future' ? b(t('couldHelp'), m.benefit) + b(t('today'), m.status) + b(t('hasToHappen'), m.next) : b(t('helps'), m.benefit) + b(m.statusLabel || t('today'), m.status) + b(t('comesNext'), m.next)}</div>`;
   p.scrollTop = 0; const q = QUOTES[m.id]; if (q) p.querySelector('.txt').insertAdjacentHTML('beforeend', `<p class="mq">${q[0]}<span>${q[1]}, ${q[2]}</span></p>`); $('#quote').innerHTML = q && !S.over ? `<p>${q[0]}</p><footer>${q[1]}, ${q[2]}</footer>` : '';
@@ -48,7 +49,7 @@ function story() {
   const kin = DATA.filter(d => d !== m && (d.relatedTo === root.id || d.id === root.id)), bad = kin.filter(d => d.kind === 'failure'), rest = kin.filter(d => d.kind !== 'failure');
   const sec = (h, x) => x ? `<section><h3>${h}</h3>${x}</section>` : '', para = x => x ? `<p>${esc(x)}</p>` : '', links = a => a.length && `<ul class="kin">${a.map(d => `<li><button data-go="${d.id}"><b>${d.date.slice(0, 4)}</b><span>${esc(d.name)}${d.kind === 'idea' ? ', ' + t('theIdea') : d.kind === 'future' ? ', ' + t('plannedShort') : ''}</span></button></li>`).join('')}</ul>`;
   const q = QUOTES[m.id], url = q && (LINK[m.id] || (q[3] === 'leo' && NOTE)), kinds = ['official', 'press', 'reference'];
-  el.className = look(m); el.innerHTML = `<header><div class="bar"><button id="story-prev" data-step="-1" ${i ? '' : 'disabled'} aria-label="${t('prev')}"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><button id="story-next" data-step="1" ${i < plan.stops.length - 1 ? '' : 'disabled'} aria-label="${t('next')}"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button><button id="story-close" aria-label="${t('closeStory')}"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
+  el.className = look(m); el.innerHTML = `<header><div class="bar">${stepButtons(i, plan.stops.length, 'story-')}<button id="story-close" aria-label="${t('closeStory')}">${icon('close')}</button></div>
     <p>${when(m)}${m.dateMeaning ? ', ' + esc(lower(m.dateMeaning)) : ''}</p><h2 id="story-h">${esc(m.name)}</h2><p>${esc(m.area)}, ${t(m.kind === 'future' ? 'planned' : m.imp ? `rank${m.imp}${m.kind}` : 'onlyIdea')}</p></header>
     <div class="body"><p class="lead">${esc(m.summary)}</p>${para(m.what)}
     ${sec(m.kind === 'failure' ? t('after') : m.kind === 'idea' ? t('wentLive') : m.statusLabel ? t('todayIs', { status: esc(lower(m.statusLabel)) }) : t('today'), para(m.status))}${sec(m.kind === 'future' ? t('couldHelpPeople') : t('helpsPeople'), para(m.benefit))}${sec(m.kind === 'future' ? t('hasToHappen') : t('comesNext'), para(m.next))}
@@ -76,14 +77,9 @@ function caption(y, h, text, kind = '') { const r = $('#ride'); r.className = ki
 function pause(on) { if (world?.ride) world.ride.paused = on; $('#ride-pause').textContent = on ? t('resume') : t('pause'); }
 function rideOff() { S.ride = false; world?.stopRide(); go(S.id); }
 
-function mini() {
-  const box = $('#mini'), W = Math.max(box.clientWidth, plan.stops.length * 22), H = 104, P = 22, X = x => P + x / Math.max(1, plan.width) * (W - P * 2), Y = y => 78 - y / Math.max(1, plan.top) * 62, on = idx();
-  const pts = [], k0 = plan.stops.findIndex(s => s.m.kind === 'future'), end = k0 < 0 ? plan.width : k0 ? plan.stops[k0 - 1].x : 0; for (let i = 0; i <= 500; i++) { const x = end * i / 500; pts.push(`${X(x).toFixed(1)} ${Y(plan.yAt(x)).toFixed(1)}`); }
-  let last = -99; box.innerHTML = `<svg width="${W}" height="${H}" role="group" aria-label="${t('timeline')}">${plan.falls.map(f => `<path fill="#e4002b" d="M${X(f.a.x)} ${Y(f.a.y)}L${X(f.b.x)} ${Y(f.b.y)}L${f.pts.slice().reverse().map(p => X(p[0]) + ' ' + Y(p[1])).join('L')}Z"/>`).join('')}<path d="M0 80H${W}" stroke="#e4002b" stroke-width="2"/><path style="stroke:var(--fg)" fill="none" stroke-width="2.5" stroke-linejoin="round" d="M${pts.join('L')}"/>${k0 < 0 ? '' : `<path style="stroke:var(--fg)" fill="none" stroke-width="2.5" stroke-dasharray="5 4" d="M${X(end)} ${Y(plan.yAt(end))}H${X(plan.width)}"/>`}
-    ${plan.stops.map((s, i) => { const y = s.m.date.slice(0, 4), x = X(s.x), lab = (!i || plan.stops[i - 1].m.date.slice(0, 4) !== y) && x - last > 38 ? (last = x, `<text x="${x}" y="98" text-anchor="middle">${y}</text>`) : '', f = s.m.kind === 'failure', p = s.m.kind === 'future', d = p || s.m.kind === 'idea';
-      return `${lab}<g role="button" tabindex="0" data-go="${s.m.id}" aria-label="${esc(s.m.name)}, ${y}" ${!S.over && i === on ? 'aria-current="true"' : ''}><title>${esc(s.m.name)}, ${y}</title><rect x="${x - 11}" y="0" width="22" height="104" fill="transparent"/>${!S.over && i === on ? `<circle style="fill:var(--bg);stroke:var(--fg)" cx="${x}" cy="${Y(s.y)}" r="11" stroke-width="2.5"/>` : ''}<circle style="fill:${d ? 'var(--bg)' : f ? '#e4002b' : 'var(--fg)'};stroke:${d ? 'var(--fg)' : 'var(--bg)'}" cx="${x}" cy="${Y(s.y)}" r="${p ? 4.5 : d ? 3.5 : 3 + s.m.imp}" stroke-width="1.5" ${p ? 'stroke-dasharray="2.4 2"' : ''}/></g>`; }).join('')}</svg>`;
-  box.scrollLeft = S.over ? 0 : X(plan.stops[on].x) - box.clientWidth / 2;
-}
+// failures leave a red area under the line, which starts on a red floor
+const falls = ({ X, Y, W }) => plan.falls.map(f => `<path fill="#e4002b" d="M${X(f.a.x)} ${Y(f.a.y)}L${X(f.b.x)} ${Y(f.b.y)}L${f.pts.slice().reverse().map(p => X(p[0]) + ' ' + Y(p[1])).join('L')}Z"/>`).join('') + `<path d="M0 80H${W}" stroke="#e4002b" stroke-width="2"/>`;
+const mini = () => timeline($('#mini'), { plan, on: S.over ? -1 : idx(), room: 22, height: 104, fine: 500, bottom: 78, rise: 62, planned: m => m.kind === 'future', kind: look, tip: m => `${m.name}, ${m.date.slice(0, 4)}`, under: falls, dot: ({ m }, x, y) => `<circle class="dot" cx="${x}" cy="${y}" r="${m.kind === 'future' ? 4.5 : m.kind === 'idea' ? 3.5 : 3 + m.imp}"/>` });
 function draw() { document.body.classList.toggle('over', S.over); document.body.classList.toggle('riding', S.ride); if (!S.over) scrollTo(0, 0); $('#bar-prev').disabled = !idx(); $('#bar-next').disabled = idx() >= plan.stops.length - 1; filters(); panel(); mini(); story(); if (S.over) duo(); }
 function go(id, jump) { if (S.ride && world?.ride) { S.id = id; world.skip(idx()); draw(); return; } S.id = id; S.over = false; draw(); world?.go(idx(), jump); inset(); flat(); }
 const step = d => { if (S.over) return d > 0 && go(plan.stops[0].m.id); if (d < 0 && !idx()) return home(); const s = plan.stops[idx() + d]; if (s) go(s.m.id); };
@@ -92,7 +88,7 @@ function rebuild() { const L = pick(); if (!L.some(m => m.id === S.id)) { const 
 const flat = () => { if (!world) $('#nogl').textContent = t('nogl'); };
 
 addEventListener('click', e => { const b = e.target.closest('button,g[data-go]'); if (!b) return; const d = b.dataset, id = b.id;
-  if (d.duo) { S.duo = d.duo; duo(); return document.getElementById(id).focus(); } if (id === 'bar-sheet') { b.setAttribute('aria-expanded', document.body.classList.toggle('sheet')); return mini(); } if (id === 'screen') return toggleScreen(); if (id === 'future') { S.future = !S.future; rebuild(); return document.getElementById(id).focus(); } if (id === 'zoom-in') return world.zoomBy(.7); if (id === 'zoom-out') return world.zoomBy(1.45); if (id === 'zoom-reset') return world.resetView();
+  if (d.duo) { S.duo = d.duo; duo(); return document.getElementById(id).focus(); } if (id === 'bar-sheet') { b.setAttribute('aria-expanded', document.body.classList.toggle('sheet')); return mini(); } if (id === 'future') { S.future = !S.future; rebuild(); return document.getElementById(id).focus(); }
   if (id === 'again') return world.play2008(); if (id === 'both') { closeSheet(); const m = DATA.find(x => x.id === S.id), o = m.ideaId || m.relatedTo; if (!plan.stops.some(s => s.m.id === o) || !plan.stops.some(s => s.m.id === m.id)) { S.lv = '1'; S.kd = 'all'; rebuild(); } return world.showPair(); }
   if ('ride' in d) return rideOn(); if (id === 'ride-end') return rideOff(); if (id === 'full' || id === 'ride-story') return openStory(); if (id === 'story-close') return closeStory();
   if (id === 'ride-pause') { if (b.textContent === t('again')) { S.over = true; return rideOn(); } if (S.story) closeStory(); return pause(b.textContent === t('pause')); }
@@ -100,23 +96,16 @@ addEventListener('click', e => { const b = e.target.closest('button,g[data-go]')
   if (d.go) { if (!plan.stops.some(s => s.m.id === d.go)) { S.lv = '1'; S.kd = 'all'; if (DATA.find(m => m.id === d.go).kind === 'future') S.future = true; S.id = d.go; S.over = false; rebuild(); } else go(d.go); }
   else if (d.step) step(+d.step); else if (d.lv) { S.lv = d.lv; if (d.lv === '0') S.kd = 'all'; rebuild(); } else if (d.kd) { S.kd = d.kd; if (S.lv === '0') S.lv = '1'; rebuild(); } else if (id === 'start') go(plan.stops[0].m.id); else if (id === 'home') home();
   if (id && (S.story || e.detail === 0)) document.getElementById(id)?.focus(); });
-addEventListener('keydown', e => { if (e.target.matches?.('select')) return; const k = e.key; if (k.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) return void (document.fullscreenEnabled && toggleScreen()); if (world && !e.ctrlKey && !e.metaKey && '+=-_0'.includes(k) && k) return k === '0' ? world.resetView() : world.zoomBy('+='.includes(k) ? .7 : 1.45); if (k === 'Escape') { if (S.story) closeStory(); else if (S.ride) rideOff(); return; } if (k === ' ' && S.ride && !e.target.closest?.('button,g,a')) { e.preventDefault(); return $('#ride-pause').click(); } if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); step(k === 'ArrowRight' ? 1 : -1); } else if (k === 'Home') home(); else if ((k === 'Enter' || k === ' ') && e.target.matches?.('g[data-go]')) { e.preventDefault(); const id = e.target.dataset.go; go(id); document.querySelector(`#mini [data-go="${id}"]`)?.focus(); } });
-
-// Full screen, where the browser allows it (iPhones do not)
-const screenBtn = $('#screen'); screenBtn.hidden = !document.fullscreenEnabled;
-const screenIcon = () => { const on = !!document.fullscreenElement; screenBtn.querySelector('path').setAttribute('d', on ? 'M9 3V9H3M15 3V9H21M9 21V15H3M15 21V15H21' : 'M3 9V3H9M21 9V3H15M3 15V21H9M21 15V21H15'); screenBtn.setAttribute('aria-label', t(on ? 'screenOff' : 'screen')); screenBtn.title = `${t(on ? 'screenOff' : 'screen')} (F)`; };
-const toggleScreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
-document.addEventListener('fullscreenchange', screenIcon); screenIcon();
+controls({ world: () => world, step, home, go, escape: () => { if (S.story) closeStory(); else if (S.ride) rideOff(); }, space: e => { if (S.ride) { e.preventDefault(); $('#ride-pause').click(); } } });
 
 // After a language change, come back to the same entry and filters
 const place = kept(); if (place && DATA.some(m => m.id === place.id)) for (const k of ['lv', 'kd', 'future', 'id', 'over', 'duo']) S[k] = place[k];
 onLanguage(() => ({ lv: S.lv, kd: S.kd, future: S.future, id: S.id, over: S.over, duo: S.duo }));
 plan = layout(pick()); draw();
-await Promise.race([document.fonts.load('800 60px Archivo', '2008'), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
-try { world = new World($('#gl'), i => { const id = plan.stops[i].m.id; if (S.ride) { pause(true); S.id = id; world.skip(i); } else go(id); openStory(); });
-  const light = matchMedia('(prefers-color-scheme: light)'); world.setTheme(light.matches); light.addEventListener('change', () => world.setTheme(light.matches));
-  world.onDark = on => document.body.classList.toggle('dark', on);
+world = await start3D(gl => new World(gl, i => { const id = plan.stops[i].m.id; if (S.ride) { pause(true); S.id = id; world.skip(i); } else go(id); openStory(); }));
+if (world) {
   world.low.onBeat = b => { document.body.classList.toggle('scene', !!b); if (b) { $('#beat h3').textContent = b[1]; $('#beat p').textContent = b[2]; } };
-  world.onView = on => document.body.classList.toggle('moved', on); world.onFrame = wait; } catch (e) { console.warn(e); $('#gl').remove(); document.querySelectorAll('[data-ride],#tools').forEach(b => b.remove()); flat(); }
+  world.onFrame = wait;
+} else { document.querySelectorAll('[data-ride],#tools').forEach(b => b.remove()); flat(); }
 rebuild(); const ro = new ResizeObserver(() => { world?.size(); inset(); mini(); }); ro.observe($('#view'));
 window.rise = { ready: true, test(x) { const [k, v] = x.split(':'); if (k === 'over') home(true); else if (k === 'story') { go(v, true); openStory(); if (world) world.inset = [...world.insetGoal]; } else if (k === 'anim') { const [n, at] = v.split('@'); world.still = true; go(n, true); world.still = false; world.moving = []; world.probe(n, +at); } else if (k === 'low') { world.low.stop(); world.play2008(); world.low.t = +v; world.low.tick(.001); world.dark = world.low.dark; world.hold = true; } else if (k === 'both') { go(v, true); world.showPair(); world.view = { ...world.viewGoal }; world.mid = null; world.dirty = true; } else if (k === 'turn') world.turnBy(+v, 0); else if (k === 'duo') { home(true); S.duo = v; duo(); } else if (k === 'ride') { if (!S.ride) rideOn(); world.zoom = 0; const s = plan.stops.find(s => s.m.id === v); pause(true); S.id = v; world.skip(s.i); world.pos = world.goal = s.x + (+x.split(':')[2] || 0); world.y = null; world.dirty = true; } else if (k === 'go') go(v, true); else { S[k] = v; rebuild(); } } };

@@ -1,7 +1,7 @@
 // Ships, boosters, prototypes and the launch tower. One unit is about 15.6 m, so a V1 stack is 7.8 tall.
 // A ship stands on y = 0 with its heat shield on the +x side, so it faces down when the ship lies on its belly.
 import * as T from 'three';
-import { mats, mesh, box, cyl, lathe, rot, at, grp, rod, ring, bake } from './kit.js';
+import { mats, mesh, box, cyl, lathe, rot, at, grp, rod, ring, bake } from '../shared/kit.js';
 import { plume, RINGS } from './raptor.js';
 
 export const R = .3;

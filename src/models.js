@@ -1,8 +1,7 @@
 // Every object is built from a few plain solids. Units: a big object is about 4 tall, standing on y = 0.
 import * as T from 'three';
-const ramp = new T.DataTexture(new Uint8Array([55, 55, 60, 70, 95, 140, 190, 255]), 8, 1, T.RedFormat); ramp.minFilter = ramp.magFilter = T.NearestFilter; ramp.needsUpdate = true;
-const toon = (c, o = {}) => new T.MeshToonMaterial({ color: c, gradientMap: ramp, ...o });
-export const RED = 0xe4002b;
+import { toon, RED, mesh, box, cyl, rot, grp, at, rod as bar, lathe as spin } from '../shared/shapes.js';
+export { RED };
 export const mats = { ink: toon(0x5c5c5c), mid: toon(0x8c8c8c), pale: toon(0xf2f2f2), red: toon(RED), black: toon(0x191919), line: toon(0x191919), glass: toon(0xffffff, { transparent: true, opacity: .35, depthWrite: false, side: T.DoubleSide }) };
 // a palette per kind: main body, detail, accent
 const LIVE = { a: mats.ink, b: mats.pale, c: mats.red, d: mats.mid }, FAIL = { a: mats.pale, b: mats.ink, c: mats.black, d: mats.mid };
@@ -11,15 +10,9 @@ const LIVE = { a: mats.ink, b: mats.pale, c: mats.red, d: mats.mid }, FAIL = { a
 const ghost = o => toon(0xffffff, { transparent: true, opacity: o }), GHOST = { a: ghost(.42), b: ghost(.3), c: ghost(.55), d: ghost(.36) };
 mats.plan = ghost(.4);
 
-const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); return o; };
-const box = (w, h, d, m, x, y, z) => mesh(new T.BoxGeometry(w, h, d), m, x, y, z);
-const cyl = (r, h, m, x, y, z, r2 = r, n = 28) => mesh(new T.CylinderGeometry(r2, r, h, n), m, x, y, z);
 const ball = (r, m, x, y, z, n = 24) => mesh(new T.SphereGeometry(r, n, n * .6 | 0), m, x, y, z);
-const rot = (o, x = 0, y = 0, z = 0) => { o.rotation.set(x, y, z); return o; };
-const grp = (...a) => { const g = new T.Group(); a.flat(9).forEach(o => o && g.add(o)); return g; };
-const at = (o, x, y, z = 0, s = 1) => { o.position.set(x, y, z); o.scale.multiplyScalar(s); return o; };
-const rod = (p, q, r, m) => { const a = new T.Vector3(...p), b = new T.Vector3(...q), o = cyl(r, a.distanceTo(b), m, 0, 0, 0, r, 10); o.position.copy(a).add(b).multiplyScalar(.5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), b.sub(a).normalize()); return o; };
-const lathe = (pts, m) => mesh(new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), 32), m);
+const rod = (p, q, r, m) => bar(p, q, r, m, 10);
+const lathe = (pts, m) => spin(pts, m, 0, Math.PI * 2, 32);
 const smooth = p => new T.SplineCurve(p.map(q => new T.Vector2(...q))).getPoints(48).map(v => [v.x, v.y]);
 const nose = (r, y, h) => Array.from({ length: 9 }, (_, i) => { const t = i / 8; return [r * Math.sqrt(1 - t * t) || .001, y + h * t]; });
 const tag = (name, o) => { o.name = name; return o; };
@@ -63,7 +56,7 @@ const HEAD = 'M58 190V158C34 140 24 112 28 82C32 40 66 12 106 12C146 12 168 40 1
 const head = P => grp(slab(HEAD, 1.7, P.a, .32), tag('chip', at(grp(rot(cyl(.34, .1, P.b), Math.PI / 2), rot(cyl(.16, .14, P.c, 0, 0, .02), Math.PI / 2)), .28, 3.1, .86)));
 const bubble = P => grp(slab('M30 26H170C180 26 186 32 186 42V130C186 140 180 146 170 146H96L56 184V146H30C20 146 14 140 14 130V42C14 32 20 26 30 26Z', .8, P.a, .12));
 const cross = P => grp(tag('x1', rot(box(.95, 4.7, .7, P.a, 0, 2.05, 0), 0, 0, .66)), tag('x2', rot(box(.34, 4.7, .55, P.b, 0, 2.05, 0), 0, 0, -.66)));
-const tunnel = P => rot(grp(tag('cut', at(grp(mesh(new T.TorusGeometry(1.75, .24, 14, 48), P.a), [0, 1, 2, 3, 4, 5, 6, 7].map(i => box(.22, .22, .2, P.d, Math.cos(i * Math.PI / 4) * 1.75, Math.sin(i * Math.PI / 4) * 1.75, .22))), 0, 1.95, .75)), tag('tube', at(mesh(new T.CylinderGeometry(1.75, 1.75, 2.6, 48, 1, true), new T.MeshToonMaterial({ color: 0x8c8c8c, gradientMap: ramp, side: T.DoubleSide })), 0, 1.95, -.55).rotateX(Math.PI / 2)), tag('road', box(2.7, .12, 2.7, P.b, 0, .82, -.45)), tag('car', at(rot(auto(P, 'sedan'), 0, -Math.PI / 2), 0, .88, .1, .42))), 0, -.55);
+const tunnel = P => rot(grp(tag('cut', at(grp(mesh(new T.TorusGeometry(1.75, .24, 14, 48), P.a), [0, 1, 2, 3, 4, 5, 6, 7].map(i => box(.22, .22, .2, P.d, Math.cos(i * Math.PI / 4) * 1.75, Math.sin(i * Math.PI / 4) * 1.75, .22))), 0, 1.95, .75)), tag('tube', at(mesh(new T.CylinderGeometry(1.75, 1.75, 2.6, 48, 1, true), toon(0x8c8c8c, { side: T.DoubleSide })), 0, 1.95, -.55).rotateX(Math.PI / 2)), tag('road', box(2.7, .12, 2.7, P.b, 0, .82, -.45)), tag('car', at(rot(auto(P, 'sedan'), 0, -Math.PI / 2), 0, .88, .1, .42))), 0, -.55);
 
 const camera = P => grp(rod([0, 0, 0], [0, 1.3, 0], .13, P.d), cyl(.7, .14, P.d, 0, .07), tag('eye', at(grp(box(2.3, 1.7, 1.5, P.a, 0, 0, 0), rot(cyl(.72, .5, P.d, 0, 0, .95), Math.PI / 2), rot(cyl(.56, .54, P.b, 0, 0, .95), Math.PI / 2), rot(cyl(.34, .58, P.a, 0, 0, .95), Math.PI / 2), ball(.13, P.c, .85, .58, .76), box(1.5, .16, 1.2, P.d, 0, .93, 0)), 0, 2.15)));
 const wheel = P => rot(grp(tag('turn', at(grp(mesh(new T.TorusGeometry(1.55, .17, 16, 56), P.a), rod([-1.5, 0, 0], [1.5, 0, 0], .15, P.d), rod([0, 0, 0], [0, -1.5, 0], .15, P.d), rot(cyl(.48, .3, P.b), Math.PI / 2), rot(cyl(.17, .36, P.c), Math.PI / 2)), 0, 2, 0)), cyl(.55, .3, P.d, 0, .15)), 0, .2);

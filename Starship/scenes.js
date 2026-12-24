@@ -1,11 +1,11 @@
 // One small stage per entry. Every scene is a pure function of time: pose(t) puts each part where it belongs,
 // cam(t) says what to look at: [x, y, height, width] in the stage's own units.
 import * as T from 'three';
-import { mats, mesh, box, cyl, ball, ring, lathe, rot, at, grp, rod, bake, words, clamp, span, ease, out, inn, lerp, key, keys, path, RED } from './kit.js';
+import { mats, mesh, box, cyl, ball, ring, lathe, rot, at, grp, rod, bake, words, clamp, span, ease, out, inn, lerp, key, keys, path, RED } from '../shared/kit.js';
 import { raptor, burn, plume, RINGS } from './raptor.js';
 import { ship, booster, starhopper, tank, mk1, pad, tower, stand, satellite, PAD, R } from './vehicles.js';
-import { burst, boom, splash } from './effects.js';
-import { stage, put, cord } from './stage.js';
+import { burst, boom, splash } from '../shared/effects.js';
+import { stage, put, cord } from '../shared/stage.js';
 import { PAD_SCENES } from './pads.js';
 
 const concrete = (x, w, d = 2.6) => box(w, .1, d, mats.mid, x, .05, 0);

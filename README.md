@@ -6,17 +6,62 @@ Live page: https://marcosmeli.github.io/ElonVinci/
 
 ## The Starship page
 
-https://marcosmeli.github.io/ElonVinci/Starship/ is a separate page, with every Starship flight, every vehicle lost on the ground, the Raptor engine versions, and the launch tower and pads. All of it is in `Starship/`, and it shares no code or text with the main page. It is in English only.
+https://marcosmeli.github.io/ElonVinci/Starship/ is a separate page, with every Starship flight, every vehicle lost on the ground, the Raptor engine versions, and the launch tower and pads. It is in English only.
 
 - `flights.js`: every entry, with its text, vehicle versions, sources and the captions (`beats`) shown during its animation
-- `scenes.js`: one animation per entry. Each is a function of time, so it can be paused and dragged. `flight({...})` builds a full flight from a few options
+- `scenes.js`: one animation per entry. `flight({...})` builds a full flight from a few options
 - `pads.js`: the animations of the launch tower and the two pads
-- `stage.js`: what every scene starts from
 - `raptor.js` and `vehicles.js`: the engines, ships, boosters, prototypes, tower and pads
-- `effects.js`: explosions, vapour, debris and splashes
-- `world.js`, `main.js`, `page.css`: the line and camera, the page, and its look
+- `main.js` and `page.css`: what only this page has, the engine diagrams and the results table
 
 Add `#flight-5` (or any other id) to the address to open one entry directly.
+
+## What the pages share
+
+Everything in `shared/` is used by every page, so a change there changes them all. Check each page after one.
+
+- `base.css`: colours, type, buttons, the timeline and the language selector
+- `parts.js`: the HTML of the shared buttons, the head of the page and the visitor counts. `<!-- @zoom -->` in an `index.html` becomes the zoom buttons when the site is built
+- `controls.js`: what the buttons and keys do, the timeline, full screen, light and dark. `icons.js` has the icons
+- `i18n.js` and `i18n/`: the language choice and selector, and the words of the shared controls in each language
+- `world.js`: the 3D view, the line, and how a visitor zooms, turns and moves
+- `shapes.js`: simple solids, time curves and text for models
+
+Pages made of animated scenes, like Starship, share more:
+
+- `scene-page.js`, `scene-page.css`: the whole page, with its play buttons, panel, filters and tour
+- `scene-world.js`: the stages on the line, the camera and the clock
+- `kit.js`, `stage.js`, `effects.js`: materials, what every scene starts from, and explosions, vapour, debris and splashes
+
+## Add a page
+
+Make a folder with an `index.html`, and it is built as a page of its own. Nothing else needs to list it. For a page made of scenes, copy `Starship/index.html`, change the name, texts and first screen, and write a `main.js`:
+
+```js
+import { scenePage } from '../shared/scene-page.js';
+import { ENTRIES } from './entries.js';
+import { SCENES } from './scenes.js';
+
+scenePage({ entries: ENTRIES, scenes: SCENES, filters: [['all', 'Everything', () => true], ['losses', 'Losses', m => m.kind === 'loss']] });
+```
+
+An entry, in order of date:
+
+```js
+{ id: 'model-s', date: '2012-06-22', kind: 'win', lift: 1.5, name: 'Model S', result: 'Success',
+  spec: [['Range', '426 km']], what: '...', why: '...', beats: [[0, 'Caption', 'Second line']], src: [['Source name', 'https://...']] }
+```
+
+- `kind`: `win` and `mixed` (with `lift`, how far the line climbs), `loss` (with `drop`), `plan` (dashed, with `lift`), or a kind of the page's own named in `quiet`, like the engines and pads of Starship
+- `when` replaces the date shown, and `first` adds a line under the result
+- `beats`: captions, each with the second it appears
+
+A scene is a function that returns what `stage(left, right)` gives, plus:
+
+- `dur`: its length in seconds, 0 for one that does not move
+- `pose(t)`: puts everything where it is at time `t`, so it can be paused and dragged
+- `cam(t)`: `[x, y, height, width]` of what the camera should show
+- `rest`: the time it is shown at when it is not playing
 
 ## Run it
 
@@ -35,25 +80,25 @@ The Future button shows or hides what is only planned. It is on by default.
 
 ## Light and dark
 
-The page is dark unless the device asks for light. Page colours are at the top of `src/app.css`, and the 3D colours are in `src/world.js` and `src/models.js`.
+The page is dark unless the device asks for light. Page colours are at the top of `shared/base.css`. The 3D colours are in `src/world.js` and `src/models.js` for the main page, and in `shared/scene-world.js` and `shared/kit.js` for pages made of scenes.
 
 ## Languages
 
 English, Spanish, German and French. The page takes the first of these in the browser's language list, and English if there is none. The selector in the corner of the 3D view changes it, and the browser remembers the choice. Add `?lang=es` (or `de`, `fr`, `en`) to the address to see one directly.
 
-English entries stay in `src/milestones.json` and `src/leonardo.json`, and the rest of the English text is in `src/i18n/en.json`. Each other language is one file in `src/i18n/` with the same ids, and anything missing there shows in English. After adding or changing English text, update the three files; `npm run check-i18n` lists what is missing.
+English entries stay in `src/milestones.json` and `src/leonardo.json`, the rest of the page's English text is in `src/i18n/en.json`, and the words of the shared controls are in `shared/i18n/en.json`. Each other language is one file with the same ids next to each `en.json`, and anything missing there shows in English. After adding or changing English text, update the other three files; `npm run check-i18n` lists what is missing.
 
 ## Visitor counts
 
-Page visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies. The numbers are at https://marcosmeli.goatcounter.com. The script is at the end of `index.html`, and it skips visits from `localhost`.
+Page visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies. The numbers are at https://marcosmeli.goatcounter.com. Every page has the script, from `shared/parts.js`, and it skips visits from `localhost`.
 
-## Where things are
+## Where things are on the main page
 
 - `src/milestones.json`: every entry, with dates, text, importance (`imp`: 3 defining, 2 major, 1 minor, 0 idea) and sources. `kind` is `milestone`, `failure`, `idea` or `future` (planned, drawn see-through, with `dateText` for the stated date)
-- `src/i18n.js`: picks the language and formats dates
+- `src/i18n.js`: puts the entries in the chosen language
 - `src/leonardo.json`: the Leonardo and Musk comparison on the landing page
 - `src/models.js`: one simple 3D object per entry, and Musk on his Starship
 - `src/world.js`: the line, the falls, the camera and the ride
 - `src/motion.js`: how each object moves when you arrive at it
 - `src/scene2008.js`: the 2008 scene and its timing
-- `src/main.js`: page state, filters, timeline and full stories
+- `src/main.js`: page state, filters, the ride and full stories

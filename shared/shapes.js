@@ -1,28 +1,12 @@
-// Materials, small shape helpers and time curves shared by every model and scene on the Starship page.
+// Small shape helpers and time curves shared by every model and scene, on every page.
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const ramp = new T.DataTexture(new Uint8Array([55, 55, 60, 70, 95, 140, 190, 255]), 8, 1, T.RedFormat);
 ramp.minFilter = ramp.magFilter = T.NearestFilter; ramp.needsUpdate = true;
-const toon = (color, o = {}) => new T.MeshToonMaterial({ color, gradientMap: ramp, ...o });
-const metal = (color, roughness, metalness = 1) => new T.MeshStandardMaterial({ color, roughness, metalness });
-const flat = (color, o = {}) => new T.MeshBasicMaterial({ color, ...o });
+export const toon = (color, o = {}) => new T.MeshToonMaterial({ color, gradientMap: ramp, ...o });
 
 export const RED = 0xe4002b;
-export const mats = {
-  // the line and the ground equipment, in the same flat style as the main page
-  line: toon(0x191919), red: toon(RED), ink: toon(0x5c5c5c), mid: toon(0x8c8c8c), pale: toon(0xf2f2f2), sea: toon(0x6d7780),
-  // the vehicles and engines, in real steel
-  steel: metal(0xc9ccd0, .34), dull: metal(0x9a9da1, .5), dark: metal(0x4a4c50, .45), bright: metal(0xe6e8ea, .18), copper: metal(0xb5794f, .36), rust: metal(0xa5613a, .7, .6),
-  tile: new T.MeshStandardMaterial({ color: 0x1b1c1f, roughness: .8 }), cable: new T.MeshStandardMaterial({ color: 0x151515, roughness: .65 }), hole: flat(0x050505),
-  flame: flat(0xff3b1f, { transparent: true, opacity: .8, depthWrite: false }), core: flat(0xfff1dc, { transparent: true, opacity: .95, depthWrite: false }), green: flat(0x5be08a, { transparent: true, opacity: .85, depthWrite: false }),
-  plasma: flat(0xff5a3c, { transparent: true, opacity: .34, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide }), glow: flat(0xffd9b0),
-  soil: toon(0xb3aca1), slab: toon(0xd9d9d6), ghost: new T.MeshToonMaterial({ color: 0x9a9a9a, transparent: true, opacity: .4, depthWrite: false }),
-  earth: toon(0x7d8790), land: toon(0xe9e9e9), banana: toon(0xf3cf2e), sat: metal(0xd9dcdf, .3), panel: metal(0x2c3440, .35, .6),
-};
-export function shade(light) {
-  mats.line.color.set(light ? 0x191919 : 0xd6d6d6); mats.ink.color.set(light ? 0x5c5c5c : 0x8f8f8f); mats.mid.color.set(light ? 0x8c8c8c : 0xb4b4b4); mats.sea.color.set(light ? 0x8d99a3 : 0x5d6973);
-}
 
 export const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); return o; };
 export const box = (w, h, d, m, x, y, z) => mesh(new T.BoxGeometry(w, h, d), m, x, y, z);
@@ -61,7 +45,8 @@ export function path(t, list) {
 }
 export const random = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-export function words(text, { h = 1, color = '#e4002b', weight = 800 } = {}) {
-  const c = document.createElement('canvas'), g = c.getContext('2d'), px = 110, f = `${weight} ${px}px Archivo, Arial, sans-serif`; g.font = f; c.width = Math.ceil(g.measureText(text).width) + 16; c.height = px * 1.15; g.font = f; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(text, 8, c.height / 2);
+// Text as a flat plane in the 3D view
+export function words(text, { h = 1, color = '#e4002b', weight = 800, px = 110, pad = 8, line = 1.15 } = {}) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), f = `${weight} ${px}px Archivo, Arial, sans-serif`; g.font = f; c.width = Math.ceil(g.measureText(text).width) + pad * 2; c.height = px * line; g.font = f; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(text, pad, c.height / 2);
   const tx = new T.CanvasTexture(c); tx.anisotropy = 8; return new T.Mesh(new T.PlaneGeometry(h * c.width / c.height, h), new T.MeshBasicMaterial({ color, alphaMap: tx, transparent: true, depthWrite: false, fog: false }));
 }

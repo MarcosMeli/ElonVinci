@@ -1,15 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Starship, flight by flight</title>
 <meta name="description" content="Every Starship flight as an interactive 3D scene, from Starhopper's first hop to the first rocket recovered whole. Each explosion, splashdown and tower catch, with the ship, booster and Raptor version that flew.">
-<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#121212"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<!-- @head -->
 </head>
-<body class="over"><main id="view"><canvas id="gl" aria-label="The line of Starship flights in 3D"></canvas><p id="nogl" hidden>This browser cannot show the 3D view. The text and the timeline still work.</p>
-<div id="top"><button id="home">Starship</button><button id="tour" class="solid">Play it all</button><div id="flt" role="group" aria-label="What to show"></div></div>
+<body class="over"><main id="view"><!-- @scene-view {"name":"Starship","line":"The line of Starship flights in 3D"} -->
 <section id="hero"><h1>Starship</h1><p class="sub">Every flight, every catch, every explosion</p><p>It began as a steel shape that hopped 20 metres in Texas. Four prototypes were lost in high flights before one landed and survived. The first full rocket was destroyed after four minutes. Three years and eight months later, the tower caught both halves of the same rocket.</p><div class="cta"><button id="start">Start in 2016</button><button id="tour-start" class="solid">Play it all</button><button id="newest" class="solid">See Flight 16</button></div></section>
-<div id="beat" hidden><b></b><span></span></div><div id="eng" hidden></div>
-<div id="ctl"><button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path/></svg></button><label class="track"><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Position in the animation"></label><button id="slow" aria-pressed="false">Slow</button><button id="zoom-in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 4V20M4 12H20"/></svg></button><button id="zoom-out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12H20"/></svg></button><button id="reset">Reset view</button><p class="hint">Drag to turn, scroll to zoom</p></div></main>
-<nav id="mini" aria-label="Timeline"></nav><section id="score" aria-label="Results so far"></section><section id="panel" aria-live="polite"></section>
+<div id="eng" hidden></div><!-- @scene-controls --></main>
+<!-- @scene-timeline --><section id="score" aria-label="Results so far"></section><!-- @scene-panel -->
 <script type="module" src="./main.js"></script>
-<script data-goatcounter="https://marcosmeli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+<!-- @analytics --></body></html>

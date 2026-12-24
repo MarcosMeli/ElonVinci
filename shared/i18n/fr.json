@@ -1,0 +1,22 @@
+{
+  "language": "Langue",
+  "zoomIn": "Zoomer",
+  "zoomOut": "Dézoomer",
+  "reset": "Réinitialiser la vue",
+  "timeline": "Frise",
+  "prev": "Précédent",
+  "next": "Suivant",
+  "screen": "Plein écran",
+  "screenOff": "Quitter le plein écran",
+  "pause": "Pause",
+  "sources": "Sources",
+  "nogl3d": "Ce navigateur ne peut pas afficher la vue en 3D. Le texte et la frise fonctionnent quand même.",
+  "hint": "Glisser pour tourner, molette pour zoomer",
+  "play": "Lire",
+  "replay": "Relire",
+  "slow": "Ralenti",
+  "seek": "Position dans l’animation",
+  "tour": "Tout lire",
+  "tourStop": "Arrêter la visite",
+  "show": "Quoi afficher"
+}
