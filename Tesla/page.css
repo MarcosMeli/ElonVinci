@@ -1,0 +1,6 @@
+/* Only what the Tesla page has of its own: the battery and motor tables on the first screen */
+#score{display:none;flex:none;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--fg)}.over #score{display:grid}#score table{border-collapse:collapse;width:100%;font-size:16px}#score caption{text-align:left;font-weight:800;font-size:20px;padding:14px 4vw 6px}
+#score td,#score th{padding:7px 10px;text-align:left;border-top:1.5px solid var(--fg);font-weight:500;line-height:1.25}#score th{font-weight:800;font-size:19px;white-space:nowrap}#score tr>:first-child{padding-left:4vw}
+#score .ver,#score .ver caption{background:var(--panel);color:#fff}#score .ver td,#score .ver th{border-color:#ffffff55}#score .note{grid-column:1/-1;font-size:14px;padding:9px 4vw;border-top:1.5px solid var(--fg)}
+@media(max-height:820px) and (min-width:621px){#score td,#score th{padding-block:5px}}
+@media(max-width:620px){.over #score{grid-template-columns:minmax(0,1fr)}#score caption{padding-inline:20px}#score tr>:first-child{padding-left:20px}#score .note{padding:14px 20px 24px;font-size:15px}}

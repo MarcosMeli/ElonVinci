@@ -14,6 +14,16 @@ https://marcosmeli.github.io/ElonVinci/Starship/ is a separate page, with every 
 - `raptor.js` and `vehicles.js`: the engines, ships, boosters, prototypes, tower and pads
 - `main.js` and `page.css`: what only this page has, the engine diagrams and the results table
 
+## The Tesla page
+
+https://marcosmeli.github.io/ElonVinci/Tesla/ has 50 scenes: every car, the crises, the factories, and each generation of battery and motor. It is in English only.
+
+- `entries.js`: every entry, with its text, specs, sources and captions, and the two tables on the first screen
+- `scenes-early.js`, `scenes-middle.js`, `scenes-late.js`: one animation per entry, joined in `scenes.js`
+- `cars.js`: the cars, drawn from side and top outlines in `CARS`, and the chassis, trucks and opening doors
+- `power.js`: battery cells and the inside of the motors, both at true relative size
+- `props.js`: factories, people, robot arms, gauges, charts and houses
+
 Add `#flight-5` (or any other id) to the address to open one entry directly.
 
 ## The Optimus page
