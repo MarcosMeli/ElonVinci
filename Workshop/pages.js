@@ -4,7 +4,7 @@ export const PAGES = [
   { id: 'line', name: 'Timeline', href: '../',
     leo: ['1485', 'He filled notebooks with everything', 'From about the mid-1480s he noted machines, bodies and water side by side, in mirror writing that runs from right to left.', 'V&A: Leonardo da Vinci’s notebooks', 'https://www.vam.ac.uk/articles/leonardo-da-vincis-notebooks'],
     musk: ['One line through every success and failure', 'It climbs with what went live and drops with what failed. The other pages on this table each take one part of it.'] },
-  { id: 'tesla', model: 'tesla', name: 'Tesla',
+  { id: 'tesla', model: 'tesla', name: 'Tesla', href: '../Tesla/',
     leo: ['1478', 'He drew a cart that moves by itself', 'Springs and gears drove it for a few metres. It was meant to amaze guests at court, not to carry anyone.', 'Museo Galileo: the self-propelled cart', 'https://mostre.museogalileo.it/motus/en/il-carro-automotore-en'],
     musk: ['Every car, and the year it almost ended', 'From the Roadster to the Cybercab, with the near-bankruptcy and the Model 3 “production hell”.'] },
   { id: 'neuralink', model: 'neuralink', name: 'Neuralink',
