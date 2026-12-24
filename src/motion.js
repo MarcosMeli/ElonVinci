@@ -1,7 +1,6 @@
 // How each object moves when you arrive at it. Every movement ends in the object's normal resting pose.
 // Ideas stay still because they were only drawings. The one exception is the Cybertruck, whose window broke on stage in 2019.
-const cl = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
-const out = q => 1 - (1 - q) ** 3, inn = q => q ** 3, io = q => q * q * (3 - 2 * q);
+import { span as cl, out, inn, ease as io } from '../shared/shapes.js';
 const bounce = q => q < .7 ? (q / .7) ** 2 : 1 - .16 * Math.sin((q - .7) / .3 * Math.PI);
 const wave = (t, a, b, n) => Math.sin(cl(t, a, b) * Math.PI * 2 * n) * (1 - cl(t, a, b)); // fades to rest
 

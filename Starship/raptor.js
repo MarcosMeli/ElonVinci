@@ -2,7 +2,7 @@
 // The big parts are the same in all three: nozzle, chamber, oxygen pump on top of it, methane pump beside it.
 // What changes is everything around them: Raptor 1 is covered in pipes, Raptor 2 keeps a few, Raptor 3 has them inside.
 import * as T from 'three';
-import { mats, mesh, box, cyl, ball, ring, lathe, rot, at, grp, rod, tube, bake, random } from './kit.js';
+import { mats, mesh, box, cyl, ball, ring, lathe, rot, at, grp, rod, tube, bake, random } from '../shared/kit.js';
 
 const bell = (exit, len) => Array.from({ length: 22 }, (_, i) => { const q = i / 21; return [.13 + (exit - .13) * (1 - (1 - q) ** 1.75), len * (1 - q)]; });
 const flange = (r, y, m, bolts = 16) => grp(cyl(r, .045, m, 0, y), Array.from({ length: bolts }, (_, i) => { const a = i / bolts * Math.PI * 2; return cyl(.013, .085, mats.dark, Math.cos(a) * (r - .02), y, Math.sin(a) * (r - .02), .013, 6); }));

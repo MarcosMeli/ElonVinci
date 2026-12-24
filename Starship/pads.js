@@ -1,10 +1,10 @@
 // The launch tower and the two pads: how they were built, what broke, and where the fire goes.
 import * as T from 'three';
-import { mats, mesh, box, cyl, at, grp, rod, bake, words, clamp, span, ease, out, inn, lerp, key, keys, path } from './kit.js';
+import { mats, mesh, box, cyl, at, grp, rod, bake, words, clamp, span, ease, out, inn, lerp, key, keys, path } from '../shared/kit.js';
 import { burn } from './raptor.js';
 import { ship, booster, tower, legs1, ring1, plate1, mount2, PAD } from './vehicles.js';
-import { burst, debris, splash, stream } from './effects.js';
-import { stage, put, cord } from './stage.js';
+import { burst, debris, splash, stream } from '../shared/effects.js';
+import { stage, put, cord } from '../shared/stage.js';
 
 // ---- the ground, cut open at the front so that craters and trenches show
 const solid = (pts, m, d = 3.6) => { const g = new T.ExtrudeGeometry(new T.Shape(pts.map(p => new T.Vector2(...p))), { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2); return mesh(g, m); };

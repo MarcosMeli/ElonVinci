@@ -1,16 +1,16 @@
-// The line, the stages on it, the camera, and the clock of the scene that is playing.
+// The 3D view of a page where every entry is an animated scene (Starship is one): a stage on the line for each entry,
+// a camera that follows the scene, and the clock of the scene that is playing.
 import * as T from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { LineWorld, VIEW, TAN, colors } from './world.js';
 import { mats, shade, words, clamp, ease, span, lerp, RED } from './kit.js';
-import { SCENES } from './scenes.js';
 
-const C = v => new T.Color(v), LIGHT = { bg: C(0xffffff), space: C(0x15171b), year: C(0xe6e6e6) }, DARK = { bg: C(0x333333), space: C(0x07080a), year: C(0x4d4d4d) };
-const VIEW = { z: 1, yaw: 0, pitch: 0, x: 0, y: 0 }, FOV = 30, TAN = Math.tan(FOV * Math.PI / 360), THICK = .34, DEEP = 3.4;
+const LIGHT = colors({ bg: 0xffffff, space: 0x15171b, year: 0xe6e6e6 }), DARK = colors({ bg: 0x333333, space: 0x07080a, year: 0x4d4d4d });
 
-// Successes lift the line, losses drop it. Stages are as wide as their scene needs.
-export function layout(list, sizes) {
+// Successes lift the line, losses drop it, and the quiet kinds (engines and pads, on the Starship page) hardly move it. Stages are as wide as their scene needs.
+export function layout(list, sizes, quiet = []) {
   let level = 4, x = 0, prev = null; const stops = list.map((m, i) => {
-    if (m.kind === 'win' || m.kind === 'mixed' || m.kind === 'plan') level += m.lift; if (m.kind === 'engine' || m.kind === 'pad') level += .35;
+    if (m.kind === 'win' || m.kind === 'mixed' || m.kind === 'plan') level += m.lift; if (quiet.includes(m.kind)) level += .35;
     const y = m.kind === 'loss' ? Math.max(1.4, level - m.drop) : level, { l, r } = sizes(m.id);
     if (prev) x += prev.r + 6 + Math.abs(y - prev.y) * .8 + l; return prev = { m, i, x, y, l, r, level };
   });
@@ -18,25 +18,21 @@ export function layout(list, sizes) {
   return { stops, yAt, width: stops.at(-1).x, top: Math.max(...stops.map(s => s.y)) };
 }
 
-export class World {
-  constructor(canvas, onPick) {
-    const gl = this.gl = new T.WebGLRenderer({ canvas, antialias: true }); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
-    this.canvas = canvas; this.calm = matchMedia('(prefers-reduced-motion: reduce)'); this.scenes = new Map(); this.theme = DARK;
-    const s = this.scene = new T.Scene(); s.background = new T.Color(); s.fog = new T.Fog(0xffffff, 60, 220); this.cam = new T.PerspectiveCamera(FOV, 1, .5, 2500);
+export class SceneWorld extends LineWorld {
+  // scenes: a function for every entry id, which builds that entry's scene
+  constructor(canvas, onPick, scenes) {
+    super(canvas, onPick, DARK); const { gl, scene: s, sun } = this; this.make = scenes; this.scenes = new Map();
     const env = new T.PMREMGenerator(gl); s.environment = env.fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .6;
-    this.sky = new T.HemisphereLight(0xffffff, 0xdddddd, .55); s.add(this.sky); const sun = this.sun = new T.DirectionalLight(0xffffff, 1.9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .03; Object.assign(sun.shadow.camera, { near: 1, far: 90 }); s.add(sun, sun.target);
+    sun.intensity = 1.9; sun.shadow.normalBias = .03; Object.assign(sun.shadow.camera, { near: 1, far: 90 });
     const star = new Float32Array(900); for (let i = 0; i < 300; i++) { const a = i * 2.39996, r = 14 + (i * 37 % 100) * .62; star.set([Math.cos(a) * r * 1.5, Math.sin(a) * r, -60 - i % 7 * 6], i * 3); }
     this.stars = new T.Points(new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(star, 3)), new T.PointsMaterial({ color: 0xffffff, size: 2, sizeAttenuation: false, transparent: true, fog: false, depthWrite: false })); this.stars.frustumCulled = false; s.add(this.stars);
-    this.pos = this.goal = 0; this.far = this.farGoal = 1; this.view = { ...VIEW }; this.viewGoal = { ...VIEW }; this.t = 0; this.speed = 1; this.playing = false; this.dirty = true; this.last = 0; this.frame = null; this.dark = -1;
-    this.input(onPick); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
+    this.far = this.farGoal = 1; this.t = 0; this.speed = 1; this.playing = false; this.frame = null; this.dark = -1; this.pitchLimits = [-.5, 1.2];
   }
-  stage(id) { if (!this.scenes.has(id)) { const s = SCENES[id](); s.pose(s.rest); this.scenes.set(id, s); } return this.scenes.get(id); }
-  size4(id) { return this.stage(id); }
+  stage(id) { if (!this.scenes.has(id)) { const s = this.make[id](); s.pose(s.rest); this.scenes.set(id, s); } return this.scenes.get(id); }
   set(plan) {
     this.plan = plan; if (this.group) { this.group.children.slice().forEach(o => this.group.remove(o)); this.scene.remove(this.group); }
     const g = this.group = new T.Group(), { stops, yAt } = plan; this.years = [];
-    const strip = (x0, x1, f, mat) => { const n = Math.max(2, Math.ceil((x1 - x0) * 3)), up = [], dn = []; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x); up.push(new T.Vector2(x, y)); dn.unshift(new T.Vector2(x, y - THICK * (1 + Math.min(1.4, Math.abs(f(x + .05) - f(x - .05)) * 6)))); } const o = new T.Mesh(new T.ExtrudeGeometry(new T.Shape([...up, ...dn]), { depth: DEEP, bevelEnabled: false }), mat); o.position.z = -DEEP / 2; o.castShadow = o.receiveShadow = true; g.add(o); };
-    const dashes = (a, b) => { for (let x = a; x < b; x += 1.6) strip(x, Math.min(x + 1, b), yAt, mats.line); };
+    const strip = (...a) => this.strip(...a), dashes = (a, b) => this.dashes(a, b, yAt, mats.line);
     this.redFlat ||= new T.MeshBasicMaterial({ color: RED, side: T.DoubleSide });
     stops.forEach((s, i) => { const n = stops[i + 1], bad = s.m.kind === 'loss', a = s.x - s.l - (i ? 0 : 12), b = s.x + s.r + (n ? 0 : 12); if (s.m.kind === 'plan') dashes(a, b); else strip(a, b, yAt, bad ? mats.red : mats.line); if (n) (n.m.kind === 'plan' ? dashes : strip)(s.x + s.r, n.x - n.l, yAt, bad || n.m.kind === 'loss' ? mats.red : mats.line);
       const o = this.stage(s.m.id).root; o.position.set(s.x, s.y, 0); o.userData.i = i; g.add(o); });
@@ -58,13 +54,10 @@ export class World {
   seek(t, play) { const a = this.now; if (!a) return; this.t = clamp(t, 0, a.dur); this.wait = false; this.playing = !!play; a.pose(this.t); this.dirty = true; this.onClock?.(); }
   toggle() { const a = this.now; if (!a?.dur) return; if (this.t >= a.dur) return this.seek(0, true); this.wait = false; this.playing = !this.playing; this.onClock?.(); }
 
-  // ---- the visitor's own zoom and turn, on top of the scene's camera
-  zoomBy(f) { this.viewGoal.z = clamp(this.viewGoal.z * f, .25, this.farGoal ? 2.4 : 14); this.moved(); }
-  turnBy(yaw, pitch) { const g = this.viewGoal; g.yaw += yaw; g.pitch = clamp(g.pitch + pitch, -.5, 1.2); this.view.yaw = g.yaw; this.view.pitch = g.pitch; this.moved(); }
-  panBy(dx, dy) { const k = 2 * this.reach * TAN / this.canvas.clientHeight; for (const v of [this.view, this.viewGoal]) { v.x = clamp(v.x - dx * k, -60, 60); v.y = clamp(v.y + dy * k, -30, 40); } this.moved(); }
-  resetView() { this.viewGoal = { ...VIEW }; this.moved(); }
-  moved() { if (this.calm.matches) this.view = { ...this.viewGoal }; this.dirty = true; const g = this.viewGoal; this.onView?.(Math.abs(g.z - 1) > .02 || Math.abs(g.yaw) > .01 || Math.abs(g.pitch) > .01 || Math.hypot(g.x, g.y) > .05); }
-  size() { const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setPixelRatio(Math.min(devicePixelRatio, 2)); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.dirty = true; }
+  // ---- the visitor's own zoom and move
+  zoomLimits() { return [.25, this.farGoal ? 2.4 : 14]; }
+  panAxes() { return [[1, 0, 0], [0, 1, 0]]; }
+  panLimits() { return [[-60, 60], [-30, 40], [0, 0]]; }
 
   place(dt) {
     const p = this.plan, a = this.cam.aspect, y = p.yAt(this.pos), v = this.view, arrived = this.at ? 1 - span(Math.abs(this.goal - this.pos), 0, 16) : 0;
@@ -83,24 +76,12 @@ export class World {
     // stages out of sight are not drawn
     p.stops.forEach(s => { const o = this.stage(s.m.id).root; o.visible = z > .3 || all > 0 || Math.abs(s.x - look.x) < 90 * Math.max(1, v.z); });
   }
-  loop(now = 0) {
-    requestAnimationFrame(this.loop); if (!this.plan || this.hold) return; const dt = Math.min(.05, (now - this.last) / 1000); this.last = now;
+  update(dt) {
     const d = this.goal - this.pos; if (Math.abs(d) > .01) { this.pos += Math.sign(d) * Math.min(Math.abs(d), Math.max(.02, Math.abs(d) * (1 - Math.exp(-dt * 3.4)))); this.dirty = true; }
     const e = this.farGoal - this.far; if (e) { this.far = Math.abs(e) < .01 ? this.farGoal : this.far + Math.sign(e) * Math.min(Math.abs(e), dt * 1.1); this.dirty = true; }
-    for (const n in this.view) { const g = this.viewGoal[n] - this.view[n]; if (g) { this.view[n] = Math.abs(g) < .0008 ? this.viewGoal[n] : this.view[n] + g * .14; this.dirty = true; } }
     if (this.wait && Math.abs(d) < 1 && this.far < .1) { this.wait = false; this.playing = true; this.onClock?.(); }
     if (this.playing) { const a = this.now; this.t = Math.min(a.dur, this.t + dt * this.speed); a.pose(this.t); this.dirty = true; if (this.t >= a.dur) this.playing = false; this.onClock?.(); if (!this.playing) this.onEnd?.(); }
-    if (!this.dirty) return; this.dirty = false; this.place(dt); this.gl.render(this.scene, this.cam);
   }
   // for tests: one exact frame
-  still(i, t) { this.hold = true; this.go(i, { jump: true, still: true }); this.t = Math.min(t, this.now.dur); this.now.pose(this.t); this.frame = null; this.onClock?.(); this.place(1); this.gl.render(this.scene, this.cam); }
-  input(pick) {
-    const c = this.canvas, down = new Map(); let moved = 0, gap = 0; const spread = () => { const [a, b] = [...down.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-    c.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button) return; if (!down.size) moved = 0; down.set(e.pointerId, { x: e.clientX, y: e.clientY }); c.setPointerCapture(e.pointerId); if (down.size === 2) { gap = spread(); moved = 99; } });
-    c.addEventListener('pointermove', e => { const p = down.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; if (down.size === 1) { moved += Math.abs(dx) + Math.abs(dy); if (moved <= 6) return; if (e.shiftKey) this.panBy(dx, dy); else this.turnBy(-dx * .006, dy * .005); } p.x = e.clientX; p.y = e.clientY; if (down.size === 2) { const n = spread(); if (n > 10) { this.zoomBy(gap / n); gap = n; } } });
-    const end = e => { if (!down.delete(e.pointerId) || moved > 6 || e.type !== 'pointerup') return; const b = c.getBoundingClientRect(), r = new T.Raycaster(); r.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), this.cam); let o = r.intersectObject(this.group, true).find(h => h.object.isMesh)?.object; while (o && o.userData.i == null) o = o.parent; if (o) pick(o.userData.i); };
-    c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
-    c.addEventListener('wheel', e => { e.preventDefault(); this.zoomBy(Math.exp(clamp(e.deltaY * (e.deltaMode ? 30 : 1), -120, 120) * (e.ctrlKey ? .01 : .0016))); }, { passive: false });
-    c.addEventListener('contextmenu', e => { e.preventDefault(); this.resetView(); });
-  }
+  still(i, t) { this.frozen = true; this.go(i, { jump: true, still: true }); this.t = Math.min(t, this.now.dur); this.now.pose(this.t); this.frame = null; this.onClock?.(); this.place(1); this.gl.render(this.scene, this.cam); }
 }

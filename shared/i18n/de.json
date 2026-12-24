@@ -1,0 +1,22 @@
+{
+  "language": "Sprache",
+  "zoomIn": "Vergrößern",
+  "zoomOut": "Verkleinern",
+  "reset": "Ansicht zurücksetzen",
+  "timeline": "Zeitleiste",
+  "prev": "Zurück",
+  "next": "Weiter",
+  "screen": "Vollbild",
+  "screenOff": "Vollbild verlassen",
+  "pause": "Pause",
+  "sources": "Quellen",
+  "nogl3d": "Dieser Browser kann die 3D-Ansicht nicht zeigen. Text und Zeitleiste funktionieren trotzdem.",
+  "hint": "Ziehen zum Drehen, scrollen zum Zoomen",
+  "play": "Abspielen",
+  "replay": "Noch einmal abspielen",
+  "slow": "Langsam",
+  "seek": "Position in der Animation",
+  "tour": "Alles abspielen",
+  "tourStop": "Tour beenden",
+  "show": "Was gezeigt wird"
+}

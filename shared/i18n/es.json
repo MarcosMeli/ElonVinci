@@ -1,0 +1,22 @@
+{
+  "language": "Idioma",
+  "zoomIn": "Acercar",
+  "zoomOut": "Alejar",
+  "reset": "Restablecer vista",
+  "timeline": "Cronología",
+  "prev": "Anterior",
+  "next": "Siguiente",
+  "screen": "Pantalla completa",
+  "screenOff": "Salir de pantalla completa",
+  "pause": "Pausar",
+  "sources": "Fuentes",
+  "nogl3d": "Este navegador no puede mostrar la vista en 3D. El texto y la cronología funcionan igual.",
+  "hint": "Arrastrar para girar, rueda para acercar",
+  "play": "Reproducir",
+  "replay": "Reproducir otra vez",
+  "slow": "Lento",
+  "seek": "Posición en la animación",
+  "tour": "Reproducir todo",
+  "tourStop": "Detener el recorrido",
+  "show": "Qué mostrar"
+}

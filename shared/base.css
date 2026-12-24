@@ -1,0 +1,46 @@
+/* The look every page shares: colours, type, buttons, the 3D view and the timeline. A page's own file comes after this one and only adds to it.
+   Dark unless the device asks for light. start3D() gives the 3D view the same choice. */
+:root{--bg:#121212;--fg:#f4f4f4;--panel:#262626;--red:#e4002b}
+@media(prefers-color-scheme:light){:root{--bg:#fff;--fg:#000;--panel:#000}}
+/* Shown anyway after 3 seconds, if the script never arrives */
+.waiting body{visibility:hidden;animation:show 0s 3s forwards}@keyframes show{to{visibility:visible}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:16px/1.45 Archivo,system-ui,sans-serif;overflow:hidden;color-scheme:light dark}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,g:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+
+/* The 3D view and what lies on it. .over is the first screen, .moved means the visitor turned or zoomed, .dark means the scene behind the text is dark */
+#view{flex:1;position:relative;min-height:0;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#nogl{position:absolute;left:4vw;bottom:20px}
+#top{position:absolute;left:4vw;right:4vw;top:16px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;pointer-events:none}#top>*{pointer-events:auto}
+#home{font-weight:800;font-stretch:112%;font-size:20px;min-height:44px;transition:color .3s}.dark #home{color:#fff}
+#hero{position:absolute;left:4vw;max-width:min(620px,92vw)}body:not(.over) #hero{display:none}
+#hero h1{font-weight:800;font-stretch:112%;letter-spacing:-.03em}#hero .sub{font-size:clamp(19px,1.7vw,24px);line-height:1.2;font-weight:800}
+
+/* Buttons */
+.solid{background:var(--fg);color:var(--bg);font-weight:700;min-height:44px;padding:0 16px;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.cta button{min-height:54px;padding:0 26px;font-weight:700;font-size:17px}#start{background:var(--red);color:#fff}
+#flt{margin-left:auto;display:flex}#flt button{min-height:40px;padding:0 12px;border:1.5px solid var(--fg);margin-left:-1.5px;font-size:14px}#flt [aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.tool{pointer-events:auto;height:44px;min-width:44px;background:var(--bg);border:1.5px solid var(--fg);display:grid;place-items:center;font-size:15px;font-weight:600;padding:0 10px}.tool svg{width:20px;height:20px;fill:none;stroke:var(--fg);stroke-width:2.4}.tool[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#zoom-reset{display:none!important}.moved #zoom-reset{display:grid!important}
+.nav{display:flex;gap:8px;margin-top:20px}.nav button{width:52px;height:52px;border:1.5px solid;display:grid;place-items:center}.nav button:disabled{opacity:.35;cursor:default}.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4}
+#screen{position:relative;width:34px;height:34px;border:1.5px solid var(--fg);background:var(--bg);display:grid;place-items:center}#screen svg{width:16px;height:16px;fill:none;stroke:var(--fg);stroke-width:2.4}#screen:after{content:"";position:absolute;inset:-5px 0}
+/* Language selector: bottom right of the 3D view, top right on phones. The real select lies invisible over the small box. */
+#lang{position:absolute;right:4vw;bottom:19px;height:34px;padding:0 8px 0 10px;display:flex;align-items:center;gap:5px;background:var(--bg);border:1.5px solid var(--fg);font-size:14px;font-weight:600}
+#lang svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3}#lang select{position:absolute;inset:-6px;width:calc(100% + 12px);opacity:0;cursor:pointer;font-size:16px}#lang option{color:#000;background:#fff}
+#lang:has(select:focus-visible){outline:3px solid var(--fg);outline-offset:2px}
+
+/* The timeline. A success is filled, a loss is red, an idea or a plan is only an outline */
+#mini{flex:none;overflow-x:auto;border-top:1.5px solid var(--fg);height:94px;scrollbar-width:none}#mini svg{display:block}#mini text{font:600 13px Archivo,sans-serif;fill:var(--fg)}#mini g{cursor:pointer}
+#mini .ln{fill:none;stroke:var(--fg);stroke-width:2.5;stroke-linejoin:round}#mini .dash{stroke-dasharray:5 4}#mini .cur{fill:var(--bg);stroke:var(--fg);stroke-width:2.5}
+#mini .dot{fill:var(--fg);stroke:var(--bg);stroke-width:1.5}#mini :is(.loss,.failure) .dot{fill:var(--red)}#mini .mixed .dot{fill:var(--bg);stroke:var(--red);stroke-width:3}#mini :is(.idea,.plan) .dot{fill:var(--bg);stroke:var(--fg)}#mini :is(.future,.plan) .dot{stroke-dasharray:2.4 2}
+
+/* The text about one entry */
+#panel{flex:none;overflow:auto;display:grid;padding:20px 4vw;background:var(--panel);color:#fff}.over #panel{display:none}
+.yr{font-weight:800;font-stretch:112%;line-height:.82;letter-spacing:-.05em}
+
+@media(max-width:1000px){.side{display:flex;justify-content:space-between;align-items:center}.nav{margin:0}}
+@media(max-width:620px){html,body{height:100dvh}body.over{display:block;overflow-y:auto}.over #view{overflow:visible}.over #gl{position:static;touch-action:pan-y}.cta{display:grid}#zoom-in,#zoom-out{display:none!important}#lang{top:12px;right:12px;bottom:auto}}

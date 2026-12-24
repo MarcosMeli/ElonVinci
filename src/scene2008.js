@@ -1,9 +1,9 @@
 // The lowest point of the line: three launches fail, the money runs out, and the fourth flight works.
 import * as T from 'three';
+import { span as cl, ease as io } from '../shared/shapes.js';
 import { falconOne, mats } from './models.js';
 import { BEATS as TEXT } from './i18n.js';
 
-const cl = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), io = q => q * q * (3 - 2 * q);
 export const LENGTH = 25;
 // start, title, line. The text is in src/i18n; everything it says is in the researched entries for 2006 and 2008.
 const BEATS = [0, 4.6, 8.8, 13, 17, 21.4].map((at, i) => [at, ...TEXT[i]]);
