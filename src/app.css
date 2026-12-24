@@ -80,3 +80,6 @@ body.sheet:not(.over):not(.riding):not(.reading) #view{flex:none;height:auto}.sh
 @media(max-width:620px){#hero h1:lang(es){font-size:min(10.4vw,54px)}#hero h1:lang(de){font-size:min(11.6vw,60px)}#hero h1:lang(fr){font-size:min(15vw,62px)}}
 #tools{right:calc(4vw + 78px)}.riding #lang,.reading #lang{display:none}
 @media(max-width:620px){.scene #lang,.sheet:not(.over) #lang{display:none}}
+
+/* The link to the workshop page, next to the buttons of the first screen */
+#workshop{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:1.5px solid var(--fg);background:var(--bg);color:inherit;font-size:17px;font-weight:700;text-decoration:none}@media(min-width:621px) and (max-height:860px){#workshop{min-height:46px;font-size:16px}}

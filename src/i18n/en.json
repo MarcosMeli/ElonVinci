@@ -5,7 +5,7 @@
     "canvas": "The line of milestones and failures in 3D",
     "heroTitle": "Dream big", "heroSub": "Leonardo da Vinci and Elon Musk, five centuries apart",
     "heroText": "Both imagined machines that did not exist yet, and both saw big plans fail. Compare them below, then follow Musk’s line. It climbs with what went live and drops with what failed. The dashed end is only planned. The height is drawn, not measured.",
-    "start": "Start in 2002", "ride": "Navigate Elon Journey",
+    "start": "Start in 2002", "ride": "Navigate Elon Journey", "workshop": "See the workshop",
     "hintMouse": "Scroll to zoom, drag to turn, Shift and drag to move, right click to reset", "hintTouch": "Pinch to zoom, drag to turn",
     "compared": "Leonardo and Musk compared", "move": "Move along the line",
     "resume": "Resume", "again": "Ride again", "speed": "2× speed", "full": "Full story", "endRide": "End ride",

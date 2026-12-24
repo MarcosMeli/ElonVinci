@@ -26,6 +26,17 @@ https://marcosmeli.github.io/ElonVinci/Neuralink/ is a separate page, with every
 - `hardware.js`: the implants, needle, robots, robotic arm and screens
 - `land.js`: a coarse map of the land, for the globe
 
+## The workshop page
+
+https://marcosmeli.github.io/ElonVinci/Workshop/ is a table with one sheet per topic: a drawing after Leonardo, and on it the matching object. It opens the other pages. It is in English only, and uses the objects, movements and entries in `src/`.
+
+- `pages.js`: what lies on the table. A page that is not live yet has no `href`, and its object is see-through. When a page goes live, add its `href` here
+- `drawings.js`: the pen drawings, simplified and not copies of the originals
+- `table.js`: the table, the camera and the opening of a sheet
+- `main.js` and `page.css`: the page and its look
+
+Add `#falcon` (or any other id in `pages.js`) to the address to pick one directly.
+
 ## What the pages share
 
 Everything in `shared/` is used by every page, so a change there changes them all. Check each page after one.
