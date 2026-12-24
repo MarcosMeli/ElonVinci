@@ -60,14 +60,22 @@ export function tank({ h = 2, cap, legs } = {}) {
 export function mk1() { const low = grp(cyl(R, 1.7, mats.bright, 0, .87), seams(1.7, .3), [1, -1].map(s => at(mesh(plate([[0, 0], [.5, 0], [.42, .5], [0, 1.3]], s, .05), mats.steel), 0, .05, s * (R - .02))), [.3, 2.3, 4.2].map(a => rod([Math.cos(a) * .24, .1, Math.sin(a) * .24], [Math.cos(a) * .3, -.02, Math.sin(a) * .3], .04, mats.dark))), dome = lathe([[R, 0], [R * .86, .1], [R * .5, .17], [.001, .2]], mats.dull); return { low: bake(low), dome: bake(grp(dome)) }; }
 
 // ---- the launch site
-export function pad(second) { return bake(grp(box(1.7, .5, 1.7, mats.ink, 0, -.24), [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => box(.17, 1.3, .17, mats.ink, x * .55, .4, z * .55)), mesh(new T.TorusGeometry(.5, .11, 8, 28), mats.mid, 0, 1.02).rotateX(Math.PI / 2), second ? box(2.6, .12, 1, mats.mid, .8, .06) : null)); }
+// Pad 1 is a ring on six legs over flat ground. Pad 2 is a square table over a trench that lets the fire out on both sides.
+export const legs1 = () => Array.from({ length: 6 }, (_, i) => { const a = (i + .5) / 6 * Math.PI * 2; return rod([Math.cos(a) * .62, 0, Math.sin(a) * .62], [Math.cos(a) * .52, .9, Math.sin(a) * .52], .07, mats.ink, 12); });
+const clamps = () => Array.from({ length: 20 }, (_, i) => { const a = i / 20 * Math.PI * 2; return at(rot(box(.1, .08, .05, mats.dark), 0, -a), Math.cos(a) * .36, 1.09, Math.sin(a) * .36); });
+export const ring1 = () => grp(lathe([[.37, .88], [.64, .88], [.64, 1.06], [.37, 1.06], [.37, .88]], mats.mid), ring(.645, .02, mats.ink, 1.05), clamps());
+export const plate1 = () => grp(cyl(.6, .05, mats.steel, 0, .025), [0, .14, .27, .4, .52].flatMap((r, k) => Array.from({ length: Math.max(1, k * 7) }, (_, i) => { const a = i / Math.max(1, k * 7) * Math.PI * 2; return cyl(.014, .004, mats.hole, Math.cos(a) * r, .052, Math.sin(a) * r, .014, 8); })));
+// `open` leaves out the front wall, to look inside, and reaches down to the floor of the trench
+export const mount2 = open => grp([[0, -.56, 1.6, .5], [0, .56, 1.6, .5], [-.59, 0, .42, .62], [.59, 0, .42, .62]].map(([x, z, w, d]) => box(w, .24, d, mats.mid, x, .94, z)), open ? [box(1.5, 1.56, .16, mats.ink, 0, .05, -.7), [-.69, .69].map(x => box(.12, 1.56, .12, mats.ink, x, .05, .72))] : [-1, 1].map(z => box(1.5, .84, .16, mats.ink, 0, .41, z * .7)), clamps());
+export function pad(second, { plate } = {}) { return bake(grp(box(1.8, .06, 1.8, mats.mid, 0, .03), second ? mount2() : [legs1(), ring1(), plate ? at(plate1(), 0, .06) : null])); }
 export const PAD = 1.1; // how high the rocket stands on the mount
-export function tower(second) {
-  const h = 10, w = .42, L = [[-w, -w], [w, -w], [w, w], [-w, w]], g = [], n = 9;
-  L.forEach(([a, b], i) => { g.push(rod([a, 0, b], [a, h, b], .07, mats.ink)); const [c, d] = L[(i + 1) % 4]; for (let k = 0; k < n; k++) { g.push(rod([a, h * k / n, b], [c, h * k / n, d], .035, mats.mid, 5)); g.push(rod([k % 2 ? a : c, h * k / n, k % 2 ? b : d], [k % 2 ? c : a, h * (k + 1) / n, k % 2 ? d : b], .035, mats.mid, 5)); } });
-  g.push(box(1.1, .14, 1.1, mats.ink, 0, h), rod([0, h, 0], [0, h + 1, 0], .03, mats.mid, 5), box(.5, .3, .5, mats.mid, 0, h + .2)); if (second) g.push(box(.5, h * .9, .1, mats.mid, -.1, h * .45, -.55));
+// `parts` keeps the sections apart, so that a scene can stack them
+export function tower(second, { parts } = {}) {
+  const h = 10, w = .42, L = [[-w, -w], [w, -w], [w, w], [-w, w]], n = 9, y = k => h * k / n;
+  const g = Array.from({ length: n }, (_, k) => grp(L.map(([a, b], i) => { const [c, d] = L[(i + 1) % 4]; return [rod([a, y(k), b], [a, y(k + 1), b], .07, mats.ink), rod([a, y(k), b], [c, y(k), d], .035, mats.mid, 5), rod([k % 2 ? a : c, y(k), k % 2 ? b : d], [k % 2 ? c : a, y(k + 1), k % 2 ? d : b], .035, mats.mid, 5)]; }), second ? box(.5, h / n * .96, .1, mats.mid, -.1, y(k + .5), -.55) : null));
+  g.push(grp(box(1.1, .14, 1.1, mats.ink, 0, h), rod([0, h, 0], [0, h + 1, 0], .03, mats.mid, 5), box(.5, .3, .5, mats.mid, 0, h + .2)));
   const len = second ? 1.75 : 2, arm = s => { const a = bake(grp(box(len, .2, .13, mats.mid, len / 2, 0, 0), box(len, .06, .05, mats.ink, len / 2, .19, 0), Array.from({ length: 6 }, (_, i) => rod([len * i / 6, .1, 0], [len * (i + .5) / 6, .19, 0], .02, mats.ink, 5)), box(len * .5, .05, .06, mats.pale, len * .72, .06, -s * .08))); const p = grp(a); p.position.z = s * .43; return p; };
-  const arms = grp(box(1, .5, 1.05, mats.ink, 0, .05), arm(1), arm(-1)); arms.name = 'arms'; const t = grp(bake(grp(g)), arms); t.userData = { arms, open(q) { arms.children[1].rotation.y = -.62 * q; arms.children[2].rotation.y = .62 * q; } }; return t;
+  const arms = grp(box(1, .5, 1.05, mats.ink, 0, .05), arm(1), arm(-1)); arms.name = 'arms'; const baked = parts ? g.map(bake) : [bake(grp(g))], t = grp(baked, arms); t.userData = { arms, parts: baked, open(q) { arms.children[1].rotation.y = -.62 * q; arms.children[2].rotation.y = .62 * q; } }; return t;
 }
 export function stand() { return bake(grp(box(1.5, .3, 1.5, mats.ink, 0, .15), [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => rod([x * .5, .3, z * .5], [x * .28, .6, z * .28], .05, mats.mid)), rod([-1.2, 0, -.5], [-1.2, 2.6, -.5], .06, mats.ink), rod([-1.2, 1.9, -.5], [-.3, 1.9, -.1], .035, mats.mid))); }
 export function satellite() { return bake(grp(box(.3, .035, .16, mats.sat), box(.34, .012, .15, mats.panel, .34, .02), box(.34, .012, .15, mats.panel, -.34, .02))); }

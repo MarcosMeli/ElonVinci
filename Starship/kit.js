@@ -17,6 +17,7 @@ export const mats = {
   tile: new T.MeshStandardMaterial({ color: 0x1b1c1f, roughness: .8 }), cable: new T.MeshStandardMaterial({ color: 0x151515, roughness: .65 }), hole: flat(0x050505),
   flame: flat(0xff3b1f, { transparent: true, opacity: .8, depthWrite: false }), core: flat(0xfff1dc, { transparent: true, opacity: .95, depthWrite: false }), green: flat(0x5be08a, { transparent: true, opacity: .85, depthWrite: false }),
   plasma: flat(0xff5a3c, { transparent: true, opacity: .34, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide }), glow: flat(0xffd9b0),
+  soil: toon(0xb3aca1), slab: toon(0xd9d9d6), ghost: new T.MeshToonMaterial({ color: 0x9a9a9a, transparent: true, opacity: .4, depthWrite: false }),
   earth: toon(0x7d8790), land: toon(0xe9e9e9), banana: toon(0xf3cf2e), sat: metal(0xd9dcdf, .3), panel: metal(0x2c3440, .35, .6),
 };
 export function shade(light) {

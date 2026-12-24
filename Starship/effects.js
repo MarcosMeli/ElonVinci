@@ -30,8 +30,8 @@ export function burst(kind, { n = 60, size = 1, life = 2.4, seed = 1, x = 0, y =
 }
 
 // pieces of steel. `floor` is where they come to rest, null in space, and `sink` lets the sea take them
-export function debris({ n = 26, size = 1, seed = 5, x = 0, y = 0, z = 0, floor = 0, sink, push = [0, 0], g = 4.5, scale = .2, tile = .35 } = {}) {
-  const r = random(seed), a = new T.InstancedMesh(scrap, mats.steel, n), b = new T.InstancedMesh(scrap, mats.tile, n), o = new T.Group(); o.add(a, b); [a, b].forEach(k => { k.frustumCulled = false; k.castShadow = true; });
+export function debris({ n = 26, size = 1, seed = 5, x = 0, y = 0, z = 0, floor = 0, sink, push = [0, 0], g = 4.5, scale = .2, tile = .35, mat = mats.steel } = {}) {
+  const r = random(seed), a = new T.InstancedMesh(scrap, mat, n), b = new T.InstancedMesh(scrap, mats.tile, n), o = new T.Group(); o.add(a, b); [a, b].forEach(k => { k.frustumCulled = false; k.castShadow = true; });
   const bits = Array.from({ length: n }, () => ({ v: [(r() - .5) * 4.4, r() * 3.6 - .4, (r() - .5) * 2.2], s: .35 + r() * .9, w: [r() * 9, r() * 9, r() * 9], dark: r() < tile, at: [(r() - .5) * .4, (r() - .5) * 1.6, (r() - .5) * .3] }));
   o.position.set(x, y, z);
   o.userData.age = t => {
@@ -58,4 +58,20 @@ export function splash({ x = 0, size = 1, seed = 3 } = {}) {
   const s = burst('splash', { n: 70, size, life: 1.5, seed }), v = burst('vapour', { n: 26, size: size * .8, life: 2, seed: seed + 1 }), rings = [0, 1].map(() => { const o = mesh(new T.RingGeometry(.9, 1, 48), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false })); o.rotation.x = -Math.PI / 2; o.position.y = .1; return o; }), g = new T.Group();
   g.add(s, v, ...rings); g.position.x = x; g.userData.age = t => { s.userData.age(t); v.userData.age(t); rings.forEach((o, i) => { const q = (t - i * .3) / 1.8; o.visible = q > 0 && q < 1; o.scale.set(size * (.4 + q * 2), size * Math.min(1.5, .4 + q * 2), 1); o.material.opacity = 1 - q; }); };
   g.userData.age(-1); return g;
+}
+
+// A steady flow: water jets, exhaust, steam. path(u, r) gives the place of a drop at u of its life, r is its own random numbers.
+const DROP = { water: () => C.set(0xdcebf4), steam: () => C.set(0xffffff), dust: (u, r) => C.setScalar(.6 + r[3] * .3), fire: (u, r) => fire(clamp(u * .5 + r[3] * .12)) };
+export function stream(kind, { n = 120, life = 1, last = 2, size = .2, seed = 1, path }) {
+  const r = random(seed), o = cloud(n, kind === 'fire' ? lit : soft), own = Array.from({ length: n }, () => [r(), r(), r(), r()]);
+  o.userData.age = t => {
+    o.visible = t > 0 && t < last + life; if (!o.visible) return;
+    own.forEach((k, i) => {
+      const lag = i / n * life, born = Math.min(Math.floor((t - lag) / life), Math.floor((last - lag) / life)) * life + lag, u = (t - born) / life; let s = 0;
+      if (born >= 0 && u >= 0 && u < 1) { P.set(...path(u, k)); s = size * (.6 + k[3] * .7) * (kind === 'water' ? 1 : (.35 + 1.1 * u) * (1 - u ** 4)); o.setColorAt(i, DROP[kind](u, k)); }
+      M.compose(P, Q.identity(), S.setScalar(Math.max(1e-4, s))); o.setMatrixAt(i, M);
+    });
+    o.instanceMatrix.needsUpdate = true; o.instanceColor.needsUpdate = true;
+  };
+  o.userData.age(-1); return o;
 }
