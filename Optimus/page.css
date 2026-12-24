@@ -1,0 +1,9 @@
+/* Only what the Optimus page has of its own: who is in control, and the versions and promises on the first screen */
+#who{position:absolute;right:4vw;top:82px;display:flex;gap:12px;align-items:center;background:var(--bg);padding:10px 14px 10px 12px;pointer-events:none;max-width:260px}#who[hidden],.over #who{display:none}
+#who svg{width:40px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6}#who p{margin:0}#who b,#who span{display:block;line-height:1.2}#who b{font-size:17px;font-weight:800}#who span{font-size:14px;margin-top:2px}#who.person{background:var(--red);color:#fff}
+#facts{display:none;flex:none;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--fg)}.over #facts{display:grid}#facts table{border-collapse:collapse;width:100%;font-size:16px;align-self:start}#facts{background:linear-gradient(90deg,var(--panel) 50%,var(--bg) 50%)}#facts caption{text-align:left;font-weight:800;font-size:20px;padding:14px 4vw 6px}#facts .ver caption,#facts .ver{background:var(--panel);color:#fff}
+#facts td,#facts th{padding:6px 10px;text-align:left;border-top:1.5px solid var(--fg);line-height:1.25;font-weight:500}#facts th{font-weight:800;font-size:17px;white-space:nowrap}#facts tr>:first-child{padding-left:4vw}#facts .ver td,#facts .ver th{border-color:#ffffff55}#facts .bad{color:var(--red);font-weight:800}
+@media(prefers-color-scheme:dark){#facts .bad{color:#ff4a63}}
+@media(max-height:820px) and (min-width:621px){#facts td,#facts th{padding-block:2px;font-size:15px}#facts caption{padding-top:9px;font-size:18px}}
+@media(max-width:1000px){#facts th{white-space:normal}}
+@media(max-width:620px){#facts{background:none}.over #facts{grid-template-columns:minmax(0,1fr)}#facts caption{padding-inline:20px}#facts tr>:first-child{padding-left:20px}#facts tr>:last-child{padding-right:20px}#who{top:auto;bottom:64px;right:12px;padding:6px 10px;gap:8px}#who svg{width:26px}#who b{font-size:14px}#who span{font-size:12px}}

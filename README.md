@@ -26,6 +26,28 @@ https://marcosmeli.github.io/ElonVinci/Tesla/ has 50 scenes: every car, the cris
 
 Add `#flight-5` (or any other id) to the address to open one entry directly.
 
+## The Optimus page
+
+https://marcosmeli.github.io/ElonVinci/Optimus/ is a separate page with every version of Tesla's robot, from the dancer in a suit to the first production line. It is in English only.
+
+- `entries.js`: every entry, with its text, sources, captions and who was in control of the robot (`who`)
+- `scenes.js`: one animation per entry, and the walking versions of the first screen (`intro`)
+- `robots.js`: the versions, the people and the large hands. `pose()` places the hands and feet, and the elbows and knees follow. `walk()` gives the pose after a distance walked
+- `props.js`: tables, cars, factory arms and the red signal between an operator and a robot
+- `main.js` and `page.css`: what only this page has, the sign that says who is in control and the two tables
+
+V3 has not been shown, so it is drawn under a sheet. Where a source does not name the version, the entry says which one is drawn.
+
+## The Neuralink page
+
+https://marcosmeli.github.io/ElonVinci/Neuralink/ is a separate page, with every step of Neuralink, the setbacks, and each version of the implant and the robot. It is in English only.
+
+- `entries.js`: every entry, with its text, sources and captions, and the two tables on the first screen
+- `scenes.js`: one animation per entry. `dive()` goes from the room into the brain, and `thr` in a scene feeds the thread counter
+- `body.js`: the brain, a slice of skull and brain, neurons, the threads, people and animals
+- `hardware.js`: the implants, needle, robots, robotic arm and screens
+- `land.js`: a coarse map of the land, for the globe
+
 ## The workshop page
 
 https://marcosmeli.github.io/ElonVinci/Workshop/ is a table with one sheet per topic: a drawing after Leonardo, and on it the matching object. It opens the other pages. It is in English only, and uses the objects, movements and entries in `src/`.
@@ -36,6 +58,16 @@ https://marcosmeli.github.io/ElonVinci/Workshop/ is a table with one sheet per t
 - `main.js` and `page.css`: the page and its look
 
 Add `#falcon` (or any other id in `pages.js`) to the address to pick one directly.
+
+## The Falcon page
+
+https://marcosmeli.github.io/ElonVinci/Falcon/ is a separate page about Falcon 1, Falcon 9 and Falcon Heavy: the flights that did something first, failed in a new way or set a record, and the Merlin engine versions. It is in English only.
+
+- `flights.js`: every entry, in the same form as on the Starship page, and the numbers for the results table
+- `scenes.js`: one animation per entry. `fly({...})` builds a whole Falcon 9 flight, `heavy({...})` a Falcon Heavy one, `deck(...)` a landing on a drone ship, and `small(...)` a Falcon 1 flight
+- `engines.js` and `merlin.js`: the scenes about the engines, and the engines themselves
+- `vehicles.js`: rockets, Dragon, payloads, pads and the drone ship, all to one scale (one unit is 10 metres)
+- `handover.js`: the last entry, which uses the Starship models from `Starship/vehicles.js`
 
 ## What the pages share
 
@@ -48,7 +80,7 @@ Everything in `shared/` is used by every page, so a change there changes them al
 - `world.js`: the 3D view, the line, and how a visitor zooms, turns and moves
 - `shapes.js`: simple solids, time curves and text for models
 
-Pages made of animated scenes, like Starship, share more:
+Pages made of animated scenes, like Starship and Neuralink, share more:
 
 - `scene-page.js`, `scene-page.css`: the whole page, with its play buttons, panel, filters and tour
 - `scene-world.js`: the stages on the line, the camera and the clock
@@ -74,7 +106,7 @@ An entry, in order of date:
 ```
 
 - `kind`: `win` and `mixed` (with `lift`, how far the line climbs), `loss` (with `drop`), `plan` (dashed, with `lift`), or a kind of the page's own named in `quiet`, like the engines and pads of Starship
-- `when` replaces the date shown, and `first` adds a line under the result
+- `when` replaces the date shown, `year` replaces the large year for a plan without a date, and `first` adds a line under the result
 - `beats`: captions, each with the second it appears
 
 A scene is a function that returns what `stage(left, right)` gives, plus:
@@ -83,6 +115,10 @@ A scene is a function that returns what `stage(left, right)` gives, plus:
 - `pose(t)`: puts everything where it is at time `t`, so it can be paused and dragged
 - `cam(t)`: `[x, y, height, width]` of what the camera should show
 - `rest`: the time it is shown at when it is not playing
+- `deep`: true when it reaches far behind the line, so the red area behind losses leaves room for it
+- `loop`: true for a scene that starts again by itself
+
+Pass `intro` to `scenePage` with the id of a scene to show that scene on the first screen instead of the line.
 
 ## Run it
 
