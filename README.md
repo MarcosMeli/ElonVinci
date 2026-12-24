@@ -37,6 +37,16 @@ https://marcosmeli.github.io/ElonVinci/Workshop/ is a table with one sheet per t
 
 Add `#falcon` (or any other id in `pages.js`) to the address to pick one directly.
 
+## The Falcon page
+
+https://marcosmeli.github.io/ElonVinci/Falcon/ is a separate page about Falcon 1, Falcon 9 and Falcon Heavy: the flights that did something first, failed in a new way or set a record, and the Merlin engine versions. It is in English only.
+
+- `flights.js`: every entry, in the same form as on the Starship page, and the numbers for the results table
+- `scenes.js`: one animation per entry. `fly({...})` builds a whole Falcon 9 flight, `heavy({...})` a Falcon Heavy one, `deck(...)` a landing on a drone ship, and `small(...)` a Falcon 1 flight
+- `engines.js` and `merlin.js`: the scenes about the engines, and the engines themselves
+- `vehicles.js`: rockets, Dragon, payloads, pads and the drone ship, all to one scale (one unit is 10 metres)
+- `handover.js`: the last entry, which uses the Starship models from `Starship/vehicles.js`
+
 ## What the pages share
 
 Everything in `shared/` is used by every page, so a change there changes them all. Check each page after one.

@@ -13,7 +13,7 @@ export const PAGES = [
   { id: 'optimus', model: 'optimus', name: 'Optimus',
     leo: ['1495', 'He designed a mechanical knight', 'Pulleys let it sit up, move its arms and open its jaw. No complete drawing survives, and nobody knows if he finished one.', 'Wikipedia: Leonardo’s robot', 'https://en.wikipedia.org/wiki/Leonardo%27s_robot'],
     musk: ['It began as a person in a suit', 'Each robot generation since then, walking side by side.'] },
-  { id: 'falcon', model: 'landing', name: 'Falcon',
+  { id: 'falcon', model: 'landing', name: 'Falcon', href: '../Falcon/',
     leo: ['1505', 'He studied birds to build wings for people', 'He wrote more than 35,000 words and drew 500 sketches on flight. A practical flying machine was still centuries away.', 'Smithsonian: Codex on the Flight of Birds', 'https://airandspace.si.edu/exhibitions/codex'],
     musk: ['Three failures, then routine landings', 'The first three Falcon 1 launches were lost. Later boosters crashed on drone ships before landing became normal.'] },
   { id: 'starship', model: 'starship', name: 'Starship', href: '../Starship/',
