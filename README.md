@@ -16,6 +16,18 @@ https://marcosmeli.github.io/ElonVinci/Starship/ is a separate page, with every 
 
 Add `#flight-5` (or any other id) to the address to open one entry directly.
 
+## The Optimus page
+
+https://marcosmeli.github.io/ElonVinci/Optimus/ is a separate page with every version of Tesla's robot, from the dancer in a suit to the first production line. It is in English only.
+
+- `entries.js`: every entry, with its text, sources, captions and who was in control of the robot (`who`)
+- `scenes.js`: one animation per entry, and the walking versions of the first screen (`intro`)
+- `robots.js`: the versions, the people and the large hands. `pose()` places the hands and feet, and the elbows and knees follow. `walk()` gives the pose after a distance walked
+- `props.js`: tables, cars, factory arms and the red signal between an operator and a robot
+- `main.js` and `page.css`: what only this page has, the sign that says who is in control and the two tables
+
+V3 has not been shown, so it is drawn under a sheet. Where a source does not name the version, the entry says which one is drawn.
+
 ## What the pages share
 
 Everything in `shared/` is used by every page, so a change there changes them all. Check each page after one.
@@ -62,6 +74,10 @@ A scene is a function that returns what `stage(left, right)` gives, plus:
 - `pose(t)`: puts everything where it is at time `t`, so it can be paused and dragged
 - `cam(t)`: `[x, y, height, width]` of what the camera should show
 - `rest`: the time it is shown at when it is not playing
+- `deep`: true when it reaches far behind the line, so the red area behind losses leaves room for it
+- `loop`: true for a scene that starts again by itself
+
+Pass `intro` to `scenePage` with the id of a scene to show that scene on the first screen instead of the line.
 
 ## Run it
 

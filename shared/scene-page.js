@@ -11,8 +11,9 @@ const flying = (s, x, y) => `<circle class="dot" cx="${x}" cy="${y}" r="${s.m.ki
 // entries: what the page shows, in order. scenes: a function for every entry id.
 // filters: [value, name, test], the first one shows everything. newest: the entry that a #newest button opens.
 // quiet: kinds that are neither a success nor a loss, shown without colour. marks: how those look on the timeline, as { kind: (x, y) => svg }.
-// onClock({ scene, t }): called whenever the clock of the scene that is showing moves.
-export async function scenePage({ entries, scenes, filters, newest, quiet = [], marks = {}, onClock }) {
+// intro: the id of a scene that loops on the first screen. Without it the first screen shows the line.
+// onClock({ scene, t, entry }): called whenever the clock of the scene that is showing moves.
+export async function scenePage({ entries, scenes, intro, filters, newest, quiet = [], marks = {}, onClock }) {
   await speak();
   const S = { id: entries[0].id, over: true, show: filters[0][0], tour: false }; let plan, world, next, shownBeat;
   const list = () => entries.filter(filters.find(f => f[0] === S.show)[2]), idx = () => Math.max(0, plan.stops.findIndex(s => s.m.id === S.id)), sizes = id => world ? world.stage(id) : { l: 6, r: 6 };
@@ -30,7 +31,7 @@ export async function scenePage({ entries, scenes, filters, newest, quiet = [], 
     const scene = world?.now, m = plan.stops[idx()]?.m; document.body.classList.toggle('noplay', !scene?.dur); if (!scene) return;
     $('#seek').max = scene.dur; $('#seek').value = world.t; const state = world.t >= scene.dur ? 'again' : world.playing ? 'pause' : 'play', label = t(state === 'again' ? 'replay' : state), play = $('#play'); if (play.getAttribute('aria-label') !== label || !play.title) { play.setAttribute('aria-label', label); play.title = label; play.querySelector('path').setAttribute('d', PATHS[state]); }
     const b = m.beats.findLast(b => world.t >= b[0]), key = b ? m.id + b[0] : ''; if (key !== shownBeat) { shownBeat = key; $('#beat').hidden = !b; if (b) { $('#beat b').textContent = b[1]; $('#beat span').textContent = b[2]; } }
-    onClock?.({ scene, t: world.t });
+    onClock?.({ scene, t: world.t, entry: m });
   }
 
   function draw() { const b = document.body.classList; b.toggle('over', S.over); b.toggle('tour', S.tour); $('#tour').textContent = t(S.tour ? 'tourStop' : 'tour'); $('#flt').innerHTML = choices('show', filters, S.show); panel(); mini(); world?.size(); clock(); }
@@ -47,7 +48,7 @@ export async function scenePage({ entries, scenes, filters, newest, quiet = [], 
   });
   $('#seek').addEventListener('input', e => world.seek(+e.target.value));
 
-  world = await start3D(gl => new SceneWorld(gl, i => { const id = plan.stops[i].m.id; if (S.over || id !== S.id) go(id); }, scenes));
+  world = await start3D(gl => new SceneWorld(gl, i => { const id = plan.stops[i].m.id; if (S.over || id !== S.id) go(id); }, scenes, intro));
   if (world) {
     world.onClock = clock;
     world.onEnd = () => { if (!S.tour) return; clearTimeout(next); next = setTimeout(() => { if (!S.tour) return; const s = plan.stops[idx() + 1]; if (s && s.m.kind !== 'plan') go(s.m.id); else { S.tour = false; if (s) go(s.m.id); else draw(); } }, 2600); };
