@@ -29,6 +29,10 @@ English, Spanish, German and French. The page takes the first of these in the br
 
 English entries stay in `src/milestones.json` and `src/leonardo.json`, and the rest of the English text is in `src/i18n/en.json`. Each other language is one file in `src/i18n/` with the same ids, and anything missing there shows in English. After adding or changing English text, update the three files; `npm run check-i18n` lists what is missing.
 
+## Visitor counts
+
+Page visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies. The numbers are at https://marcosmeli.goatcounter.com. The script is at the end of `index.html`, and it skips visits from `localhost`.
+
 ## Where things are
 
 - `src/milestones.json`: every entry, with dates, text, importance (`imp`: 3 defining, 2 major, 1 minor, 0 idea) and sources. `kind` is `milestone`, `failure`, `idea` or `future` (planned, drawn see-through, with `dateText` for the stated date)
