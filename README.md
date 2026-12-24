@@ -37,7 +37,7 @@ The page is dark unless the device asks for light. Page colours are at the top o
 
 ## Languages
 
-English, Spanish, German and French. The page takes the first of these in the browser's language list, and English if there is none. Add `?lang=es` (or `de`, `fr`, `en`) to the address to see one directly.
+English, Spanish, German and French. The page takes the first of these in the browser's language list, and English if there is none. The selector in the corner of the 3D view changes it, and the browser remembers the choice. Add `?lang=es` (or `de`, `fr`, `en`) to the address to see one directly.
 
 English entries stay in `src/milestones.json` and `src/leonardo.json`, and the rest of the English text is in `src/i18n/en.json`. Each other language is one file in `src/i18n/` with the same ids, and anything missing there shows in English. After adding or changing English text, update the three files; `npm run check-i18n` lists what is missing.
 

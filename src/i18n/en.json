@@ -13,7 +13,7 @@
     "pause": "Pause", "resume": "Resume", "again": "Ride again", "speed": "2× speed", "full": "Full story", "endRide": "End ride",
     "prev": "Previous", "next": "Next", "closeStory": "Close the full story",
     "importance": "Importance", "kind": "Kind",
-    "everything": "Everything", "major": "Major", "defining": "Defining", "ideas": "Ideas", "future": "Future", "all": "All", "milestones": "Milestones", "failures": "Failures",
+    "language": "Language", "everything": "Everything", "major": "Major", "defining": "Defining", "ideas": "Ideas", "future": "Future", "all": "All", "milestones": "Milestones", "failures": "Failures",
     "to": "{a} to {b}", "and": "{a} and {b}",
     "day1": "{n} day", "dayN": "{n} days", "month1": "{n} month", "monthN": "{n} months", "year1": "{n} year", "yearN": "{n} years",
     "elon": "Elon Musk", "leo": "Leonardo da Vinci", "credited": "Credited to Leonardo", "translated": "",
