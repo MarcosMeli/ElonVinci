@@ -5,7 +5,7 @@
     "canvas": "La ligne des réussites et des échecs en 3D",
     "heroTitle": "Voir grand", "heroSub": "Léonard de Vinci et Elon Musk, à cinq siècles d’écart",
     "heroText": "Tous deux ont imaginé des machines qui n’existaient pas encore, et tous deux ont vu échouer de grands projets. Les voici comparés ci-dessous, avant de suivre la ligne de Musk. Elle monte avec ce qui est devenu réalité et chute avec ce qui a échoué. La fin en pointillés est seulement prévue. La hauteur est dessinée, pas mesurée.",
-    "start": "Commencer en 2002", "ride": "Parcourir le voyage d’Elon",
+    "start": "Commencer en 2002", "ride": "Parcourir le voyage d’Elon", "workshop": "Voir l’atelier",
     "hintMouse": "Molette pour zoomer, glisser pour tourner, Maj et glisser pour déplacer, clic droit pour réinitialiser", "hintTouch": "Pincer pour zoomer, glisser pour tourner",
     "compared": "Comparaison entre Léonard et Musk", "move": "Se déplacer sur la ligne",
     "resume": "Reprendre", "again": "Recommencer", "speed": "Vitesse 2×", "full": "Toute l’histoire", "endRide": "Quitter le voyage",
