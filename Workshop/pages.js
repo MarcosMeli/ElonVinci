@@ -10,7 +10,7 @@ export const PAGES = [
   { id: 'neuralink', model: 'neuralink', name: 'Neuralink', href: '../Neuralink/',
     leo: ['1509', 'He looked inside the brain', 'He injected molten wax into its hollows to learn their true shape. In all he dissected perhaps thirty bodies.', 'Royal Collection Trust: Leonardo’s study of anatomy', 'https://www.rct.uk/collection/stories/leonardo-in-the-royal-collection/leonardos-study-of-anatomy'],
     musk: ['A journey inside the brain', 'Follow the threads to the implant, and see what the patients can do with it.'] },
-  { id: 'optimus', model: 'optimus', name: 'Optimus',
+  { id: 'optimus', model: 'optimus', name: 'Optimus', href: '../Optimus/',
     leo: ['1495', 'He designed a mechanical knight', 'Pulleys let it sit up, move its arms and open its jaw. No complete drawing survives, and nobody knows if he finished one.', 'Wikipedia: Leonardo’s robot', 'https://en.wikipedia.org/wiki/Leonardo%27s_robot'],
     musk: ['It began as a person in a suit', 'Each robot generation since then, walking side by side.'] },
   { id: 'falcon', model: 'landing', name: 'Falcon',
