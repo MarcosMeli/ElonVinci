@@ -4,6 +4,18 @@ Elon Musk's milestones and failures as one 3D line, from 2002 to today, and what
 
 Live page: https://marcosmeli.github.io/ElonVinci/
 
+## The Starship page
+
+https://marcosmeli.github.io/ElonVinci/Starship/ is a separate page, with every Starship flight, every vehicle lost on the ground and the Raptor engine versions. All of it is in `Starship/`, and it shares no code or text with the main page. It is in English only.
+
+- `flights.js`: every entry, with its text, vehicle versions, sources and the captions (`beats`) shown during its animation
+- `scenes.js`: one animation per entry. Each is a function of time, so it can be paused and dragged. `flight({...})` builds a full flight from a few options
+- `raptor.js` and `vehicles.js`: the engines, ships, boosters, prototypes and tower
+- `effects.js`: explosions, vapour, debris and splashes
+- `world.js`, `main.js`, `page.css`: the line and camera, the page, and its look
+
+Add `#flight-5` (or any other id) to the address to open one entry directly.
+
 ## Run it
 
 ```
