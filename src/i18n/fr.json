@@ -13,7 +13,7 @@
     "pause": "Pause", "resume": "Reprendre", "again": "Recommencer", "speed": "Vitesse 2×", "full": "Toute l’histoire", "endRide": "Quitter le voyage",
     "prev": "Précédent", "next": "Suivant", "closeStory": "Fermer l’histoire complète",
     "importance": "Importance", "kind": "Type",
-    "everything": "Tout", "major": "Majeurs", "defining": "Décisifs", "ideas": "Idées", "future": "Futur", "all": "Tous", "milestones": "Réussites", "failures": "Échecs",
+    "language": "Langue", "everything": "Tout", "major": "Majeurs", "defining": "Décisifs", "ideas": "Idées", "future": "Futur", "all": "Tous", "milestones": "Réussites", "failures": "Échecs",
     "to": "{a} au {b}", "and": "{a} et {b}",
     "day1": "{n} jour", "dayN": "{n} jours", "month1": "{n} mois", "monthN": "{n} mois", "year1": "{n} an", "yearN": "{n} ans",
     "leo": "Léonard de Vinci", "credited": "Attribué à Léonard", "translated": " (traduction)",

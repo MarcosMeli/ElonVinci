@@ -13,7 +13,7 @@
     "pause": "Pausar", "resume": "Seguir", "again": "Repetir viaje", "speed": "Velocidad 2×", "full": "Historia completa", "endRide": "Terminar viaje",
     "prev": "Anterior", "next": "Siguiente", "closeStory": "Cerrar la historia completa",
     "importance": "Importancia", "kind": "Tipo",
-    "everything": "Todo", "major": "Importantes", "defining": "Decisivos", "ideas": "Ideas", "future": "Futuro", "all": "Todos", "milestones": "Hitos", "failures": "Fracasos",
+    "language": "Idioma", "everything": "Todo", "major": "Importantes", "defining": "Decisivos", "ideas": "Ideas", "future": "Futuro", "all": "Todos", "milestones": "Hitos", "failures": "Fracasos",
     "to": "{a} al {b}", "and": "{a} y {b}",
     "day1": "{n} día", "dayN": "{n} días", "month1": "{n} mes", "monthN": "{n} meses", "year1": "{n} año", "yearN": "{n} años",
     "credited": "Atribuida a Leonardo", "translated": " (traducción)",

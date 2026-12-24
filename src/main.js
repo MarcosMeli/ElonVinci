@@ -1,5 +1,5 @@
 import './app.css';
-import { DATA, PAIRS, QUOTES, t, count, day, lower } from './i18n.js';
+import { DATA, PAIRS, QUOTES, t, count, day, lower, onLanguage, kept } from './i18n.js';
 import { World, layout, time } from './world.js';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const TODAY = '2026-12-23';
@@ -100,7 +100,7 @@ addEventListener('click', e => { const b = e.target.closest('button,g[data-go]')
   if (d.go) { if (!plan.stops.some(s => s.m.id === d.go)) { S.lv = '1'; S.kd = 'all'; if (DATA.find(m => m.id === d.go).kind === 'future') S.future = true; S.id = d.go; S.over = false; rebuild(); } else go(d.go); }
   else if (d.step) step(+d.step); else if (d.lv) { S.lv = d.lv; if (d.lv === '0') S.kd = 'all'; rebuild(); } else if (d.kd) { S.kd = d.kd; if (S.lv === '0') S.lv = '1'; rebuild(); } else if (id === 'start') go(plan.stops[0].m.id); else if (id === 'home') home();
   if (id && (S.story || e.detail === 0)) document.getElementById(id)?.focus(); });
-addEventListener('keydown', e => { const k = e.key; if (k.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) return void (document.fullscreenEnabled && toggleScreen()); if (world && !e.ctrlKey && !e.metaKey && '+=-_0'.includes(k) && k) return k === '0' ? world.resetView() : world.zoomBy('+='.includes(k) ? .7 : 1.45); if (k === 'Escape') { if (S.story) closeStory(); else if (S.ride) rideOff(); return; } if (k === ' ' && S.ride && !e.target.closest?.('button,g,a')) { e.preventDefault(); return $('#ride-pause').click(); } if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); step(k === 'ArrowRight' ? 1 : -1); } else if (k === 'Home') home(); else if ((k === 'Enter' || k === ' ') && e.target.matches?.('g[data-go]')) { e.preventDefault(); const id = e.target.dataset.go; go(id); document.querySelector(`#mini [data-go="${id}"]`)?.focus(); } });
+addEventListener('keydown', e => { if (e.target.matches?.('select')) return; const k = e.key; if (k.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) return void (document.fullscreenEnabled && toggleScreen()); if (world && !e.ctrlKey && !e.metaKey && '+=-_0'.includes(k) && k) return k === '0' ? world.resetView() : world.zoomBy('+='.includes(k) ? .7 : 1.45); if (k === 'Escape') { if (S.story) closeStory(); else if (S.ride) rideOff(); return; } if (k === ' ' && S.ride && !e.target.closest?.('button,g,a')) { e.preventDefault(); return $('#ride-pause').click(); } if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); step(k === 'ArrowRight' ? 1 : -1); } else if (k === 'Home') home(); else if ((k === 'Enter' || k === ' ') && e.target.matches?.('g[data-go]')) { e.preventDefault(); const id = e.target.dataset.go; go(id); document.querySelector(`#mini [data-go="${id}"]`)?.focus(); } });
 
 // Full screen, where the browser allows it (iPhones do not)
 const screenBtn = $('#screen'); screenBtn.hidden = !document.fullscreenEnabled;
@@ -108,6 +108,9 @@ const screenIcon = () => { const on = !!document.fullscreenElement; screenBtn.qu
 const toggleScreen = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
 document.addEventListener('fullscreenchange', screenIcon); screenIcon();
 
+// After a language change, come back to the same entry and filters
+const place = kept(); if (place && DATA.some(m => m.id === place.id)) for (const k of ['lv', 'kd', 'future', 'id', 'over', 'duo']) S[k] = place[k];
+onLanguage(() => ({ lv: S.lv, kd: S.kd, future: S.future, id: S.id, over: S.over, duo: S.duo }));
 plan = layout(pick()); draw();
 await Promise.race([document.fonts.load('800 60px Archivo', '2008'), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
 try { world = new World($('#gl'), i => { const id = plan.stops[i].m.id; if (S.ride) { pause(true); S.id = id; world.skip(i); } else go(id); openStory(); });

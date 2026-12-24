@@ -102,3 +102,9 @@ body.sheet:not(.over):not(.riding):not(.reading) #view{flex:none;height:auto}.sh
 @media(min-width:1001px){html:not(:lang(en)) #panel{height:clamp(250px,36vh,316px);padding-block:16px;column-gap:2.4vw}html:not(:lang(en)) .more{font-size:14px;line-height:1.36;column-gap:18px}html:not(:lang(en)) .more h3{font-size:14px}}
 @media(min-width:1250px){.over:lang(es) #hero h1{font-size:clamp(54px,5.4vw,96px)}}
 @media(max-width:620px){#hero h1:lang(es){font-size:min(10.4vw,54px)}#hero h1:lang(de){font-size:min(11.6vw,60px)}#hero h1:lang(fr){font-size:min(15vw,62px)}}
+/* Language selector: bottom right of the 3D view, top right on phones. The real select lies invisible over the small box. */
+#lang{position:absolute;right:4vw;bottom:19px;height:34px;padding:0 8px 0 10px;display:flex;align-items:center;gap:5px;background:var(--bg);border:1.5px solid var(--fg);font-size:14px;font-weight:600}
+#lang svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3}#lang select{position:absolute;inset:-6px;width:calc(100% + 12px);opacity:0;cursor:pointer;font-size:16px}#lang option{color:#000;background:#fff}
+#tools{right:calc(4vw + 78px)}
+#lang:has(select:focus-visible){outline:3px solid var(--fg);outline-offset:2px}.riding #lang,.reading #lang{display:none}
+@media(max-width:620px){#lang{top:12px;right:12px;bottom:auto}.scene #lang,.sheet:not(.over) #lang{display:none}}

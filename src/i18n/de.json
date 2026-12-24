@@ -13,7 +13,7 @@
     "pause": "Pause", "resume": "Fortsetzen", "again": "Nochmal fahren", "speed": "Tempo 2×", "full": "Ganze Geschichte", "endRide": "Fahrt beenden",
     "prev": "Zurück", "next": "Weiter", "closeStory": "Ganze Geschichte schließen",
     "importance": "Bedeutung", "kind": "Art",
-    "everything": "Alles", "major": "Wichtig", "defining": "Prägend", "ideas": "Ideen", "future": "Zukunft", "all": "Alle", "milestones": "Meilensteine", "failures": "Fehlschläge",
+    "language": "Sprache", "everything": "Alles", "major": "Wichtig", "defining": "Prägend", "ideas": "Ideen", "future": "Zukunft", "all": "Alle", "milestones": "Meilensteine", "failures": "Fehlschläge",
     "to": "{a} bis {b}", "and": "{a} und {b}",
     "day1": "{n} Tag", "dayN": "{n} Tage", "month1": "{n} Monat", "monthN": "{n} Monate", "year1": "{n} Jahr", "yearN": "{n} Jahre",
     "credited": "Leonardo zugeschrieben", "translated": " (übersetzt)",
