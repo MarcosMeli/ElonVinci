@@ -6,6 +6,7 @@ import { RINGS } from './raptor.js';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const day = m => m.when || new Date(m.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const SHOW = [['all', 'Everything', () => true], ['flights', 'Flights', m => m.kind !== 'engine' && !m.ground], ['engines', 'Raptor', m => m.kind === 'engine'], ['losses', 'Losses', m => m.kind === 'loss' || m.kind === 'mixed']];
+const address = to => { try { history.replaceState(null, '', to); } catch { /* some embedded views do not allow it */ } };
 const S = { id: FLIGHTS[0].id, over: true, show: 'all', tour: false }; let plan, world;
 const list = () => FLIGHTS.filter(SHOW.find(s => s[0] === S.show)[2]), idx = () => Math.max(0, plan.stops.findIndex(s => s.m.id === S.id));
 const sizes = id => world ? world.stage(id) : { l: 6, r: 6 };
@@ -40,9 +41,9 @@ function clock() {
 }
 
 function draw() { const b = document.body.classList; b.toggle('over', S.over); b.toggle('tour', S.tour); $('#tour').textContent = S.tour ? 'Stop the tour' : 'Play it all'; filters(); panel(); mini(); world?.size(); clock(); }
-function go(id, o) { S.id = id; S.over = false; draw(); world?.go(idx(), o); history.replaceState(null, '', '#' + id); }
+function go(id, o) { S.id = id; S.over = false; draw(); world?.go(idx(), o); address('#' + id); }
 const step = d => { if (S.over) return d > 0 && go(plan.stops[0].m.id); const s = plan.stops[idx() + d]; if (s) go(s.m.id); else if (d < 0) home(); };
-function home(jump) { S.over = true; S.tour = false; draw(); world?.overview(jump); history.replaceState(null, '', location.pathname + location.search); }
+function home(jump) { S.over = true; S.tour = false; draw(); world?.overview(jump); address(location.pathname + location.search); }
 function rebuild() { const l = list(); if (!l.some(m => m.id === S.id)) { const at = Date.parse(FLIGHTS.find(m => m.id === S.id).date); S.id = l.reduce((a, m) => Math.abs(Date.parse(m.date) - at) < Math.abs(Date.parse(a.date) - at) ? m : a).id; } plan = layout(l, sizes); world?.set(plan); draw(); S.over ? world?.overview(true) : world?.go(idx(), { jump: true }); }
 let next; const tour = on => { clearTimeout(next); S.tour = on; if (on) go(S.over || idx() === plan.stops.length - 1 ? plan.stops[0].m.id : S.id); else draw(); };
 
